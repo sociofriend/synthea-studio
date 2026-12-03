@@ -3,7 +3,7 @@
 **Concept, brand and product, designed as one system and built.**
 *Not less human. More self-defined.*
 
-Live at **https://sociofriend.github.io/synthea-studio**
+Live at **https://syntheastudio.com**
 
 This is the home of Synthéa (say it *sin-THAY-uh*, /sɪnˈθeɪ.ə/). The site leads with the apps, makes a promise to clients, and shows Synthéa's own identity as a case study. Copy stays client-facing and non-technical: the site's own quality is the proof, so it shows rather than explains how things are built.
 
@@ -88,7 +88,7 @@ ES modules need to be served over HTTP; they won't load from `file://`.
 
 ## Deploy
 
-GitHub Pages publishes the `main` branch of this repository (Settings → Pages → Deploy from a branch → `main` / root). Push to `main`, and the site updates within a minute or two. Absolute URLs (canonical, Open Graph, `404.html`) use the `/synthea-studio/` base path.
+Cloudflare Pages builds nothing: it publishes the repository root of `main` (no build command, output directory `/`) at https://syntheastudio.com; `www` redirects to the apex. Push to `main`, and the site updates within a minute or two. Absolute URLs (canonical, Open Graph, `sitemap.xml`) use `https://syntheastudio.com/`.
 
 ---
 
