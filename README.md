@@ -86,6 +86,10 @@ ES modules need to be served over HTTP; they won't load from `file://`.
 - **Palette, versions, contact email:** `js/model/content.js`. Setting `contact.email` turns the main call to action into an email link.
 - After a release, bump `VERSION` in `sw.js` so returning visitors get the new files.
 
+## App sites
+
+`aethea/` and `prep-and-go/` are the app sites (copied from the apps' old `gh-pages` branches). `sanivo/`, `my-clean-mac/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md`. `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
+
 ## Deploy
 
 Cloudflare Pages builds nothing: it publishes the repository root of `main` (no build command, output directory `/`) at https://syntheastudio.com; `www` redirects to the apex. Push to `main`, and the site updates within a minute or two. Absolute URLs (canonical, Open Graph, `sitemap.xml`) use `https://syntheastudio.com/`.
