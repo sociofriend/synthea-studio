@@ -1,39 +1,426 @@
-{"version": 1, "files": {
-".mcp.json": {"sha256": "01d15480fc9cf196", "purpose": "Project MCP servers for Claude Code: graphify (code graph from graphify-out/graph.json)."},
-"404.html": {"sha256": "e3dbae32aba648eb", "purpose": "Not-found page."},
-"CLAUDE.md": {"sha256": "45a740612c2b8b8b", "purpose": "Synthéa studio site"},
-"README.md": {"sha256": "8571cc6c1a224813", "purpose": "What the site shows, how it is engineered (no build step, MVVM, pearl, sound) and how to run it."},
-"css/base.css": {"sha256": "f14dfd8f1b548aa5", "purpose": "Reset, typography and layout primitives."},
-"css/components.css": {"sha256": "e8e14c29d6152dc9", "purpose": "Reusable components: navigation, buttons, links, chips, swatches, toast, lightbox."},
-"css/fonts.css": {"sha256": "985e8d3d0f446140", "purpose": "Self-hosted brand faces (SIL Open Font License)."},
-"css/sections.css": {"sha256": "71ac0ff0f6451b6f", "purpose": "Page sections, in page order."},
-"css/tokens.css": {"sha256": "3a8a6bba2e15d15a", "purpose": "Design tokens."},
-"index.html": {"sha256": "670d3dab698c2e69", "purpose": "The single-page site: all sections in page order."},
-"js/app.js": {"sha256": "c449f2df26d9b026", "purpose": "Composition root: builds the view models and binds them to their views.", "imports": ["./audio/calm-ocean-engine.js", "./model/content.js", "./viewmodels/ambience-view-model.js", "./viewmodels/appearance-view-model.js", "./viewmodels/selection-view-model.js", "./viewmodels/toast-view-model.js", "./views/ambience-toggle-view.js", "./views/appearance-toggle-view.js", "./views/contact-view.js", "./views/evolution-view.js", "./views/gallery-view.js", "./views/hero-view.js", "./views/palette-view.js", "./views/pronounce-view.js", "./views/toast-view.js"]},
-"js/audio/calm-ocean-engine.js": {"sha256": "18e39b5ddd698403", "purpose": "Plays \"Calm Ocean\" from Aethéa: the generators run in an AudioWorklet, and this file builds the rest of the app's graph (Audio/SoundscapeEng", "types": ["CalmOceanEngine", "makeCalmOcean", "largeHall"]},
-"js/audio/calm-ocean-processor.js": {"sha256": "01151bcd33cf09b9", "purpose": "\"Calm Ocean\" from Aethéa, ported line for line from the app's Swift generators.", "types": ["RandomSource", "OnePoleLowpass", "StateVariableFilter", "PinkNoise", "BrownNoise", "makeTable", "read", "scaleMidi", "Ocean", "WarmPad", "WindChimes", "CalmOceanProcessor"]},
-"js/core/storage.js": {"sha256": "ab21e186a72ba517", "purpose": "Best-effort preference storage: private windows and blocked site data must not break the page."},
-"js/core/subject.js": {"sha256": "fd26faa8a2860cc0", "purpose": "A minimal value publisher, in the spirit of Combine's CurrentValueSubject.", "types": ["Subject"]},
-"js/core/tabs.js": {"sha256": "009acb13294bb2df", "purpose": "ARIA tabs bound to a SelectionViewModel: click or arrow keys select, Home and End jump.", "types": ["bindTabs"]},
-"js/model/content.js": {"sha256": "e8fea73ee70fbd09", "purpose": "Content model: the data behind the interactive parts of the page."},
-"js/render/pearl.js": {"sha256": "216993d29c84e456", "purpose": "The Synthetic Pearl, rendered with Canvas 2D.", "types": ["rng", "lissajous", "lissajousPoint", "ring", "glow", "drawUnder", "drawSignal", "drawOver", "drawOrbit", "drawSignalLine", "drawGround", "drawPearl"]},
-"js/viewmodels/ambience-view-model.js": {"sha256": "0641008eb3c6163b", "purpose": "The site's ambient sound: \"Calm Ocean\" from Aethéa.", "types": ["AmbienceViewModel"], "imports": ["../core/subject.js"]},
-"js/viewmodels/appearance-view-model.js": {"sha256": "61c70050af084cf2", "purpose": "Resolves the appearance from an explicit choice, else the device setting, and publishes it.", "types": ["AppearanceViewModel"], "imports": ["../core/storage.js", "../core/subject.js"]},
-"js/viewmodels/selection-view-model.js": {"sha256": "a4813ecfd2b49a00", "purpose": "Holds which item of a list is selected, wrapping at both ends.", "types": ["SelectionViewModel"], "imports": ["../core/subject.js"]},
-"js/viewmodels/toast-view-model.js": {"sha256": "d60ebb338c2a120c", "purpose": "Short confirmations (\"Copied #9CCBFF\") that clear themselves.", "types": ["ToastViewModel"], "imports": ["../core/subject.js"]},
-"js/views/ambience-toggle-view.js": {"sha256": "11859bad8f8f9937", "purpose": "The header sound switch: plays or pauses \"Calm Ocean\".", "types": ["AmbienceToggleView"]},
-"js/views/appearance-toggle-view.js": {"sha256": "f4bcc74c5f85e51d", "purpose": "Header light/dark appearance switch.", "types": ["AppearanceToggleView"]},
-"js/views/contact-view.js": {"sha256": "63ff648d76d463cb", "purpose": "Turns the main call to action into an email link once an address is configured.", "types": ["ContactView"]},
-"js/views/evolution-view.js": {"sha256": "e499b78bc1176a87", "purpose": "Version timeline as an accessible tab list: arrow keys move between versions, Home and End jump.", "types": ["EvolutionView"], "imports": ["../core/tabs.js"]},
-"js/views/gallery-view.js": {"sha256": "62125d5b443129b0", "purpose": "Opens gallery images in a native <dialog>; Escape and the close button dismiss it.", "types": ["GalleryView"]},
-"js/views/hero-view.js": {"sha256": "02a37d52a7b71780", "purpose": "The live hero pearl: static layers cached, only the signal moves; pauses off-screen.", "types": ["HeroView"], "imports": ["../render/pearl.js"]},
-"js/views/palette-view.js": {"sha256": "f11b837b9bac7811", "purpose": "Colour swatches; selecting one copies its hex value.", "types": ["PaletteView"]},
-"js/views/pronounce-view.js": {"sha256": "9d2baeb2d813e606", "purpose": "\"Hear it\": reads the name aloud with the device's speech engine, when there is one.", "types": ["PronounceView"]},
-"js/views/toast-view.js": {"sha256": "839185deacea5d02", "purpose": "Shows the toast view model's message, hidden when empty.", "types": ["ToastView"]},
-"native/Synthea/Rendering/GraphicsContext+Pearl.swift": {"sha256": "3e08cfb6d90e450a", "purpose": "GraphicsContext drawing of the pearl (body, sheen, rim, signal) for PearlView.", "types": ["+GraphicsContext"], "imports": ["SwiftUI"]},
-"native/Synthea/ViewModels/PearlViewModel.swift": {"sha256": "0aa26732bcc9c0a1", "purpose": "Drives the pearl.", "types": ["PearlViewModel"], "imports": ["Combine", "Foundation"]},
-"native/Synthea/Views/PearlView.swift": {"sha256": "476e4b20d16377d5", "purpose": "The live Synthetic Pearl: drawn every frame while visible, still for Reduce Motion.", "types": ["PearlView"], "imports": ["SwiftUI"], "uses": ["PearlViewModel"]},
-"sw.js": {"sha256": "75e7645000c43c53", "purpose": "Offline support: the page shell is cached on install; images and fonts are cached as they are used."},
-"tools/codemap.py": {"sha256": "8c47f27d3a230efa", "purpose": "Keeps .claude/codemap/index.json in step with the repo's files.", "types": ["files", "digest", "header", "title", "first_doc", "tests_of", "scan", "main"], "imports": ["hashlib"]},
-"tools/highlight-swift.py": {"sha256": "1d7ca87764255017", "purpose": "Refreshes the Swift shown on the page from native/.", "types": ["highlight", "main"], "imports": ["html", "pathlib", "re"]}
-}}
+{
+ "version": 1,
+ "files": {
+  ".mcp.json": {
+   "sha256": "01d15480fc9cf196",
+   "purpose": "Project MCP servers for Claude Code: graphify (code graph from graphify-out/graph.json)."
+  },
+  "404.html": {
+   "sha256": "e3dbae32aba648eb",
+   "purpose": "Not-found page."
+  },
+  "CLAUDE.md": {
+   "sha256": "45a740612c2b8b8b",
+   "purpose": "Synthéa studio site"
+  },
+  "README.md": {
+   "sha256": "ed1c400eb1645c0b",
+   "purpose": "What the site shows, how it is engineered (no build step, MVVM, pearl, sound) and how to run it."
+  },
+  "aethea/404.html": {
+   "sha256": "6d7b26e226700ae7",
+   "purpose": "Not found · Aethéa"
+  },
+  "aethea/assets/css/site.css": {
+   "sha256": "fad539527e908be0",
+   "purpose": "Aethéa site: Synthéa \"Quiet Futurism\" on obsidian."
+  },
+  "aethea/assets/js/giveaway.js": {
+   "sha256": "ea9e8e725b92ec1c",
+   "purpose": "Free-month giveaway form."
+  },
+  "aethea/assets/js/i18n.js": {
+   "sha256": "a52dbf596e5daa15",
+   "purpose": "Aethéa site strings."
+  },
+  "aethea/assets/js/site.js": {
+   "sha256": "82df133cd5be8107",
+   "purpose": "Aethéa site behaviour: language, reveal, hero sky, layer lanes, lightbox."
+  },
+  "aethea/assets/js/synth.js": {
+   "sha256": "7be99cda29ddc84d",
+   "purpose": "Tiny Web Audio voices for the live screenshots."
+  },
+  "aethea/index.html": {
+   "sha256": "d421e9558dcf70c7",
+   "purpose": "Aethéa · Listen, create and learn music"
+  },
+  "aethea/privacy-policy.html": {
+   "sha256": "16b2ec485de48e74",
+   "purpose": "Privacy Policy · Aethéa"
+  },
+  "aethea/privacy.html": {
+   "sha256": "27cdbd5390cea065",
+   "purpose": "Privacy Policy · Aethéa"
+  },
+  "aethea/terms-of-service.html": {
+   "sha256": "bcb79d4e5d6bd599",
+   "purpose": "Terms of Use · Aethéa"
+  },
+  "aethea/terms.html": {
+   "sha256": "7fd0e8317bbbde60",
+   "purpose": "Terms of Use · Aethéa"
+  },
+  "css/base.css": {
+   "sha256": "f14dfd8f1b548aa5",
+   "purpose": "Reset, typography and layout primitives."
+  },
+  "css/components.css": {
+   "sha256": "e8e14c29d6152dc9",
+   "purpose": "Reusable components: navigation, buttons, links, chips, swatches, toast, lightbox."
+  },
+  "css/doc.css": {
+   "sha256": "87ee5ee4dd747cfa",
+   "purpose": "App document pages (support, privacy, terms) built by tools/build-docs.py."
+  },
+  "css/fonts.css": {
+   "sha256": "985e8d3d0f446140",
+   "purpose": "Self-hosted brand faces (SIL Open Font License)."
+  },
+  "css/sections.css": {
+   "sha256": "71ac0ff0f6451b6f",
+   "purpose": "Page sections, in page order."
+  },
+  "css/tokens.css": {
+   "sha256": "3a8a6bba2e15d15a",
+   "purpose": "Design tokens."
+  },
+  "index.html": {
+   "sha256": "e349b970d56e9414",
+   "purpose": "The single-page site: all sections in page order."
+  },
+  "js/app.js": {
+   "sha256": "c449f2df26d9b026",
+   "purpose": "Composition root: builds the view models and binds them to their views.",
+   "imports": [
+    "./audio/calm-ocean-engine.js",
+    "./model/content.js",
+    "./viewmodels/ambience-view-model.js",
+    "./viewmodels/appearance-view-model.js",
+    "./viewmodels/selection-view-model.js",
+    "./viewmodels/toast-view-model.js",
+    "./views/ambience-toggle-view.js",
+    "./views/appearance-toggle-view.js",
+    "./views/contact-view.js",
+    "./views/evolution-view.js",
+    "./views/gallery-view.js",
+    "./views/hero-view.js",
+    "./views/palette-view.js",
+    "./views/pronounce-view.js",
+    "./views/toast-view.js"
+   ]
+  },
+  "js/audio/calm-ocean-engine.js": {
+   "sha256": "18e39b5ddd698403",
+   "purpose": "Plays \"Calm Ocean\" from Aethéa: the generators run in an AudioWorklet, and this file builds the rest of the app's graph (Audio/SoundscapeEng",
+   "types": [
+    "CalmOceanEngine",
+    "makeCalmOcean",
+    "largeHall"
+   ]
+  },
+  "js/audio/calm-ocean-processor.js": {
+   "sha256": "01151bcd33cf09b9",
+   "purpose": "\"Calm Ocean\" from Aethéa, ported line for line from the app's Swift generators.",
+   "types": [
+    "RandomSource",
+    "OnePoleLowpass",
+    "StateVariableFilter",
+    "PinkNoise",
+    "BrownNoise",
+    "makeTable",
+    "read",
+    "scaleMidi",
+    "Ocean",
+    "WarmPad",
+    "WindChimes",
+    "CalmOceanProcessor"
+   ]
+  },
+  "js/core/storage.js": {
+   "sha256": "ab21e186a72ba517",
+   "purpose": "Best-effort preference storage: private windows and blocked site data must not break the page."
+  },
+  "js/core/subject.js": {
+   "sha256": "fd26faa8a2860cc0",
+   "purpose": "A minimal value publisher, in the spirit of Combine's CurrentValueSubject.",
+   "types": [
+    "Subject"
+   ]
+  },
+  "js/core/tabs.js": {
+   "sha256": "009acb13294bb2df",
+   "purpose": "ARIA tabs bound to a SelectionViewModel: click or arrow keys select, Home and End jump.",
+   "types": [
+    "bindTabs"
+   ]
+  },
+  "js/model/content.js": {
+   "sha256": "e8fea73ee70fbd09",
+   "purpose": "Content model: the data behind the interactive parts of the page."
+  },
+  "js/render/pearl.js": {
+   "sha256": "216993d29c84e456",
+   "purpose": "The Synthetic Pearl, rendered with Canvas 2D.",
+   "types": [
+    "rng",
+    "lissajous",
+    "lissajousPoint",
+    "ring",
+    "glow",
+    "drawUnder",
+    "drawSignal",
+    "drawOver",
+    "drawOrbit",
+    "drawSignalLine",
+    "drawGround",
+    "drawPearl"
+   ]
+  },
+  "js/viewmodels/ambience-view-model.js": {
+   "sha256": "0641008eb3c6163b",
+   "purpose": "The site's ambient sound: \"Calm Ocean\" from Aethéa.",
+   "types": [
+    "AmbienceViewModel"
+   ],
+   "imports": [
+    "../core/subject.js"
+   ]
+  },
+  "js/viewmodels/appearance-view-model.js": {
+   "sha256": "61c70050af084cf2",
+   "purpose": "Resolves the appearance from an explicit choice, else the device setting, and publishes it.",
+   "types": [
+    "AppearanceViewModel"
+   ],
+   "imports": [
+    "../core/storage.js",
+    "../core/subject.js"
+   ]
+  },
+  "js/viewmodels/selection-view-model.js": {
+   "sha256": "a4813ecfd2b49a00",
+   "purpose": "Holds which item of a list is selected, wrapping at both ends.",
+   "types": [
+    "SelectionViewModel"
+   ],
+   "imports": [
+    "../core/subject.js"
+   ]
+  },
+  "js/viewmodels/toast-view-model.js": {
+   "sha256": "d60ebb338c2a120c",
+   "purpose": "Short confirmations (\"Copied #9CCBFF\") that clear themselves.",
+   "types": [
+    "ToastViewModel"
+   ],
+   "imports": [
+    "../core/subject.js"
+   ]
+  },
+  "js/views/ambience-toggle-view.js": {
+   "sha256": "11859bad8f8f9937",
+   "purpose": "The header sound switch: plays or pauses \"Calm Ocean\".",
+   "types": [
+    "AmbienceToggleView"
+   ]
+  },
+  "js/views/appearance-toggle-view.js": {
+   "sha256": "f4bcc74c5f85e51d",
+   "purpose": "Header light/dark appearance switch.",
+   "types": [
+    "AppearanceToggleView"
+   ]
+  },
+  "js/views/contact-view.js": {
+   "sha256": "63ff648d76d463cb",
+   "purpose": "Turns the main call to action into an email link once an address is configured.",
+   "types": [
+    "ContactView"
+   ]
+  },
+  "js/views/evolution-view.js": {
+   "sha256": "e499b78bc1176a87",
+   "purpose": "Version timeline as an accessible tab list: arrow keys move between versions, Home and End jump.",
+   "types": [
+    "EvolutionView"
+   ],
+   "imports": [
+    "../core/tabs.js"
+   ]
+  },
+  "js/views/gallery-view.js": {
+   "sha256": "62125d5b443129b0",
+   "purpose": "Opens gallery images in a native <dialog>; Escape and the close button dismiss it.",
+   "types": [
+    "GalleryView"
+   ]
+  },
+  "js/views/hero-view.js": {
+   "sha256": "02a37d52a7b71780",
+   "purpose": "The live hero pearl: static layers cached, only the signal moves; pauses off-screen.",
+   "types": [
+    "HeroView"
+   ],
+   "imports": [
+    "../render/pearl.js"
+   ]
+  },
+  "js/views/palette-view.js": {
+   "sha256": "f11b837b9bac7811",
+   "purpose": "Colour swatches; selecting one copies its hex value.",
+   "types": [
+    "PaletteView"
+   ]
+  },
+  "js/views/pronounce-view.js": {
+   "sha256": "9d2baeb2d813e606",
+   "purpose": "\"Hear it\": reads the name aloud with the device's speech engine, when there is one.",
+   "types": [
+    "PronounceView"
+   ]
+  },
+  "js/views/toast-view.js": {
+   "sha256": "839185deacea5d02",
+   "purpose": "Shows the toast view model's message, hidden when empty.",
+   "types": [
+    "ToastView"
+   ]
+  },
+  "kill-the-cockroach/privacy.html": {
+   "sha256": "9d9086b5366d8bf1",
+   "purpose": "Kill The Cockroach Privacy Policy · Synthéa"
+  },
+  "my-clean-mac/privacy.html": {
+   "sha256": "e4dc75ba47c00fc7",
+   "purpose": "My Clean Mac privacy policy · Synthéa"
+  },
+  "native/Synthea/Rendering/GraphicsContext+Pearl.swift": {
+   "sha256": "3e08cfb6d90e450a",
+   "purpose": "GraphicsContext drawing of the pearl (body, sheen, rim, signal) for PearlView.",
+   "types": [
+    "+GraphicsContext"
+   ],
+   "imports": [
+    "SwiftUI"
+   ]
+  },
+  "native/Synthea/ViewModels/PearlViewModel.swift": {
+   "sha256": "0aa26732bcc9c0a1",
+   "purpose": "Drives the pearl.",
+   "types": [
+    "PearlViewModel"
+   ],
+   "imports": [
+    "Combine",
+    "Foundation"
+   ]
+  },
+  "native/Synthea/Views/PearlView.swift": {
+   "sha256": "476e4b20d16377d5",
+   "purpose": "The live Synthetic Pearl: drawn every frame while visible, still for Reduce Motion.",
+   "types": [
+    "PearlView"
+   ],
+   "imports": [
+    "SwiftUI"
+   ],
+   "uses": [
+    "PearlViewModel"
+   ]
+  },
+  "prep-and-go/index.html": {
+   "sha256": "0f397ef4eb7d226d",
+   "purpose": "Prep & Go — Armenian Driving Exam Prep"
+  },
+  "prep-and-go/privacy-policy.html": {
+   "sha256": "2d131755f698c7fd",
+   "purpose": "Privacy Policy — Prep & Go"
+  },
+  "prep-and-go/style.css": {
+   "sha256": "be4b5cd0962be3dd",
+   "purpose": "Prep&Go app site styles."
+  },
+  "prep-and-go/terms-of-service.html": {
+   "sha256": "4e7404390f0a2976",
+   "purpose": "Terms of Service — Prep & Go"
+  },
+  "sanivo/index.html": {
+   "sha256": "5835cafac7eb7e34",
+   "purpose": "Sanivo User Guide · Synthéa"
+  },
+  "sanivo/privacy.html": {
+   "sha256": "64b16b150abcc020",
+   "purpose": "Sanivo Privacy Policy · Synthéa"
+  },
+  "sanivo/terms.html": {
+   "sha256": "60ba040fa8194c5d",
+   "purpose": "Sanivo Terms of Use · Synthéa"
+  },
+  "sw.js": {
+   "sha256": "a8379fd0d8390737",
+   "purpose": "Offline support: the page shell is cached on install; images and fonts are cached as they are used."
+  },
+  "tools/build-docs.py": {
+   "sha256": "46c03164b23d57fa",
+   "purpose": "Builds the app document pages (support, privacy, terms) from tools/docs-src/*.md. Needs `pip install markdown`.",
+   "imports": [
+    "html"
+   ]
+  },
+  "tools/codemap.py": {
+   "sha256": "8c47f27d3a230efa",
+   "purpose": "Keeps .claude/codemap/index.json in step with the repo's files.",
+   "types": [
+    "files",
+    "digest",
+    "header",
+    "title",
+    "first_doc",
+    "tests_of",
+    "scan",
+    "main"
+   ],
+   "imports": [
+    "hashlib"
+   ]
+  },
+  "tools/doc-template.html": {
+   "sha256": "94f4e5daf66de48f",
+   "purpose": "{title} · Synthéa"
+  },
+  "tools/docs-src/kill-the-cockroach-privacy.md": {
+   "sha256": "ae5f31d27922c499",
+   "purpose": "Kill The Cockroach Privacy Policy"
+  },
+  "tools/docs-src/my-clean-mac-privacy.md": {
+   "sha256": "133fdff5296bd894",
+   "purpose": "My Clean Mac privacy policy"
+  },
+  "tools/docs-src/sanivo-privacy.md": {
+   "sha256": "4b0756ff6b8987e3",
+   "purpose": "Sanivo Privacy Policy"
+  },
+  "tools/docs-src/sanivo-support.md": {
+   "sha256": "3187fb10bbd12391",
+   "purpose": "Sanivo User Guide"
+  },
+  "tools/docs-src/sanivo-terms.md": {
+   "sha256": "f3cc64b4b50ae74a",
+   "purpose": "Sanivo Terms of Use"
+  },
+  "tools/highlight-swift.py": {
+   "sha256": "1d7ca87764255017",
+   "purpose": "Refreshes the Swift shown on the page from native/.",
+   "types": [
+    "highlight",
+    "main"
+   ],
+   "imports": [
+    "html",
+    "pathlib",
+    "re"
+   ]
+  }
+ }
+}

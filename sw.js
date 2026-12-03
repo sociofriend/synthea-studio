@@ -1,6 +1,6 @@
 // Offline support: the page shell is cached on install; images and fonts are cached as they are used.
 // Bump VERSION whenever files change, so returning visitors get the new release.
-const VERSION = 'synthea-2026-12-03a';
+const VERSION = 'synthea-2026-12-03b';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/fonts.css', 'css/tokens.css', 'css/base.css', 'css/components.css', 'css/sections.css',
@@ -22,6 +22,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // app sites and documents under /<app>/ are left to the network
+  if (new URL(req.url).pathname.split('/').length > 2 && !/^\/(css|js|assets)\//.test(new URL(req.url).pathname)) return;
   // pages, scripts and styles: network first, so HTML and code always come from the same release
   if (req.mode === 'navigate' || /\.(js|css|webmanifest)$/.test(new URL(req.url).pathname)) {
     e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => { const copy = res.clone(); if (res.ok) caches.open(VERSION).then(c => c.put(req, copy)); return res; })
