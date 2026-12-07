@@ -28,6 +28,7 @@
       <a href="#listen" data-i="nav.listen">Listen</a>
       <a href="#create" data-i="nav.create">Create</a>
       <a href="#learn" data-i="nav.learn">Learn</a>
+      <a href="#try" data-i="nav.try">Try</a>
       <a href="#pearl" data-i="nav.pearl">Pearl</a>
       <a href="privacy.html" data-i="nav.privacy">Privacy</a>
       <a href="terms.html" data-i="nav.termsShort">Terms</a>
@@ -270,6 +271,44 @@
     </ol>
   </section>
 
+  <!-- Try it free: the app's own rooms, sounds and engine on the web (assets/js/try/) -->
+  <section id="try" aria-labelledby="try-title">
+    <div class="wrap section-head reveal">
+      <span class="label" data-i="try.label">Try it free</span>
+      <h2 id="try-title" data-i="try.h">Play the free part of Aethéa right here.</h2>
+      <p data-i="try.p">The same melodies, sounds and pictures as in the app. Anything with a lock is part of Aethéa Pearl.</p>
+    </div>
+    <div class="wrap try">
+      <div class="try-stage">
+        <div class="try-visual"><canvas aria-hidden="true"></canvas></div>
+        <div class="try-now"><div><b></b><span></span></div><button type="button" class="btn btn-primary try-play" aria-pressed="false" hidden>Play</button></div>
+        <div class="try-code" data-code-box>
+        <form novalidate><label><span data-i="try.code">Have a code?</span> <input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX" aria-describedby="tryCodeHint"></label><button class="btn btn-ghost" type="submit" data-i="try.codeBtn">Open everything</button></form>
+        <p class="try-code-msg" data-code-msg role="status" aria-live="polite"></p>
+        <p class="try-code-done" data-code-done hidden><b data-code-until></b> <a data-redeem-app href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6829156718" rel="noopener" data-i="try.redeemApp">Open it in the app too</a></p>
+        <p class="try-code-hint" id="tryCodeHint" data-i="try.codeHint">A code from our free-month gift, or one we sent you, opens everything here on the web.</p>
+      </div>
+      </div>
+      <div class="try-panel">
+        <div class="try-tabs" role="tablist" aria-label="Three rooms" data-i-aria="rooms.label">
+          <button type="button" role="tab" data-tab="listen" aria-selected="true" style="--c:var(--icy)"><i aria-hidden="true"></i><span data-i="nav.listen">Listen</span></button>
+          <button type="button" role="tab" data-tab="create" aria-selected="false" style="--c:var(--violet)"><i aria-hidden="true"></i><span data-i="nav.create">Create</span></button>
+          <button type="button" role="tab" data-tab="learn" aria-selected="false" style="--c:var(--nacre)"><i aria-hidden="true"></i><span data-i="nav.learn">Learn</span></button>
+        </div>
+        <div class="try-body" aria-live="polite"><p class="try-note" data-i="try.loading">Loading the sounds…</p></div>
+      </div>
+    </div>
+    <dialog class="try-sheet" aria-labelledby="try-sheet-title">
+      <img src="assets/img/favicon-64.png" alt="" width="64" height="64">
+      <h3 id="try-sheet-title"></h3>
+      <p class="try-sheet-msg"></p>
+      <p data-i="try.continue">Continue in the app to open it.</p>
+      <div class="cta-row try-badges"><a class="store-badge" href="https://apps.apple.com/app/id6829156718" rel="noopener"><img src="assets/img/app-store-badge.svg" alt="Download on the App Store" data-i-alt="cta.get" width="120" height="40"></a><a class="store-badge" href="https://apps.apple.com/app/id6829156718?platform=mac" rel="noopener"><img src="assets/img/mac-app-store-badge.svg" alt="Download on the Mac App Store" data-i-alt="cta.getMac" width="156" height="40"></a></div>
+      <button type="button" class="btn btn-ghost" data-close data-i="try.keep">Keep exploring</button>
+      <p class="try-fine" data-i="try.fine">Aethéa is free to download. Already have it? The App Store page opens it.</p>
+    </dialog>
+  </section>
+
   <!-- Details -->
   <section aria-labelledby="care-title">
     <div class="wrap section-head reveal">
@@ -392,5 +431,6 @@
 <script src="assets/js/synth.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/giveaway.js"></script>
+<script type="module" src="assets/js/try/try.js"></script>
 </body>
 </html>
