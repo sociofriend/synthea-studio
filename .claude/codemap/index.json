@@ -47,14 +47,17 @@
 "native/Synthea/Rendering/GraphicsContext+Pearl.swift": {"sha256": "3e08cfb6d90e450a", "purpose": "GraphicsContext drawing of the pearl (body, sheen, rim, signal) for PearlView.", "types": ["+GraphicsContext"], "imports": ["SwiftUI"]},
 "native/Synthea/ViewModels/PearlViewModel.swift": {"sha256": "0aa26732bcc9c0a1", "purpose": "Drives the pearl.", "types": ["PearlViewModel"], "imports": ["Combine", "Foundation"]},
 "native/Synthea/Views/PearlView.swift": {"sha256": "476e4b20d16377d5", "purpose": "The live Synthetic Pearl: drawn every frame while visible, still for Reduce Motion.", "types": ["PearlView"], "imports": ["SwiftUI"], "uses": ["PearlViewModel"]},
-"prep-and-go/index.html": {"sha256": "0f397ef4eb7d226d", "purpose": "Prep & Go — Armenian Driving Exam Prep"},
+"prep-and-go/free/free.json": {"sha256": "6f3ee55fd88aa04f", "purpose": "Prep&Go free web content: group 1 questions (ABC, DT) in 5 languages, first 5 signs per category, official counts; generated from DrivePrep questions.json"},
+"prep-and-go/index.html": {"sha256": "3af4482effd3c4d0", "purpose": "Prep & Go — Armenian Driving Exam Prep"},
 "prep-and-go/privacy-policy.html": {"sha256": "2d131755f698c7fd", "purpose": "Privacy Policy — Prep & Go"},
-"prep-and-go/style.css": {"sha256": "be4b5cd0962be3dd", "purpose": "Prep&Go app site styles."},
+"prep-and-go/strings.js": {"sha256": "7edff84ef888ef5b", "purpose": "Page copy in the five app languages."},
+"prep-and-go/style.css": {"sha256": "17b8e371cc189481", "purpose": "Prep&Go app site styles."},
 "prep-and-go/terms-of-service.html": {"sha256": "4e7404390f0a2976", "purpose": "Terms of Service — Prep & Go"},
+"prep-and-go/try.js": {"sha256": "f3b6b8c144f5d9c8", "purpose": "Prep&Go page: language switch and the free \"Try it\" section.", "types": ["pickLang", "applyCopy", "setLang", "renderFacts", "renderGroups", "renderQuestion", "step", "renderSigns", "renderAppOnly", "openSheet", "renderStore", "redeem", "selectTab", "render", "bind"], "imports": ["./strings.js"]},
 "sanivo/index.html": {"sha256": "5835cafac7eb7e34", "purpose": "Sanivo User Guide · Synthéa"},
 "sanivo/privacy.html": {"sha256": "64b16b150abcc020", "purpose": "Sanivo Privacy Policy · Synthéa"},
 "sanivo/terms.html": {"sha256": "60ba040fa8194c5d", "purpose": "Sanivo Terms of Use · Synthéa"},
-"sw.js": {"sha256": "12b2d44ffd2db09e", "purpose": "Offline support: the page shell is cached on install; images and fonts are cached as they are used."},
+"sw.js": {"sha256": "dd91b384c653f94b", "purpose": "Offline support: the page shell is cached on install; images and fonts are cached as they are used."},
 "tools/build-docs.py": {"sha256": "46c03164b23d57fa", "purpose": "Builds the app document pages (support, privacy, terms) from tools/docs-src/*.md. Needs `pip install markdown`.", "imports": ["html"]},
 "tools/codemap.py": {"sha256": "8c47f27d3a230efa", "purpose": "Keeps .claude/codemap/index.json in step with the repo's files.", "types": ["files", "digest", "header", "title", "first_doc", "tests_of", "scan", "main"], "imports": ["hashlib"]},
 "tools/doc-template.html": {"sha256": "94f4e5daf66de48f", "purpose": "{title} · Synthéa"},
@@ -63,5 +66,6 @@
 "tools/docs-src/sanivo-privacy.md": {"sha256": "4b0756ff6b8987e3", "purpose": "Sanivo Privacy Policy"},
 "tools/docs-src/sanivo-support.md": {"sha256": "3187fb10bbd12391", "purpose": "Sanivo User Guide"},
 "tools/docs-src/sanivo-terms.md": {"sha256": "f3cc64b4b50ae74a", "purpose": "Sanivo Terms of Use"},
-"tools/highlight-swift.py": {"sha256": "1d7ca87764255017", "purpose": "Refreshes the Swift shown on the page from native/.", "types": ["highlight", "main"], "imports": ["html", "pathlib", "re"]}
+"tools/highlight-swift.py": {"sha256": "1d7ca87764255017", "purpose": "Refreshes the Swift shown on the page from native/.", "types": ["highlight", "main"], "imports": ["html", "pathlib", "re"]},
+"tools/prepgo-free.py": {"sha256": "a02327bcf87926c3", "purpose": "Rebuild prep-and-go/free/ (free.json, question and sign images) from a DrivePrep checkout.", "imports": ["PIL", "glob"]}
 }}
