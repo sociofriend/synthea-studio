@@ -5,6 +5,11 @@ export const LANG_NAMES = { hy: 'Հայերեն', en: 'English', ru: 'Русск
 
 export const STRINGS = {
   hy: {
+    'code.sub': 'Ունե՞ք կոդ։ Այն կարող է բացել ամեն ինչ այս կայքում կամ հավելվածը՝ App Store-ում։', 'code.btn': 'Օգտագործել կոդը',
+    'code.ok': 'Բաց է մինչև {date}։ Այս էջում ամեն ինչ հասանելի է։', 'code.bad': 'Սա կայքի կոդ չէ։ Եթե այն App Store-ի կոդ է, օգտագործեք այն App Store-ում։',
+    'code.net': 'Չհաջողվեց ստուգել կոդը։ Ստուգեք կապը և փորձեք կրկին։', 'code.rate': 'Չափազանց շատ փորձեր։ Սպասեք մեկ րոպե։',
+    unlocked: 'Լիարժեք հասանելիություն մինչև {date}', lock: 'Հեռացնել հասանելիությունը',
+    'exam.pass': 'Հանձնված է՝ {a} / {b}', 'exam.fail': 'Չհանձնված՝ {a} / {b}։ Պետք է առնվազն 18։', 'exam.again': 'Նոր քննություն', 'exam.back': 'Վերադառնալ պարապմունքին',
     title: 'Prep & Go — վարորդական տեսական քննության նախապատրաստում',
     desc: 'Պատրաստվեք վարորդական տեսական քննությանը. 2 430 պաշտոնական հարց, ճանապարհային նշանների սկաներ և խելացի թեստեր՝ 5 լեզվով։',
     'nav.try': 'Փորձել անվճար', 'nav.privacy': 'Գաղտնիություն', 'nav.terms': 'Պայմաններ', 'nav.lang': 'Լեզու',
@@ -38,6 +43,11 @@ export const STRINGS = {
     'f.rights': '© 2026 Prep & Go։ Բոլոր իրավունքները պաշտպանված են։', 'f.privacy': 'Գաղտնիության քաղաքականություն', 'f.terms': 'Օգտագործման պայմաններ', 'f.contact': 'Կապ'
   },
   en: {
+    'code.sub': 'Have a code? It can unlock everything here on the website, or the app in the App Store.', 'code.btn': 'Use code',
+    'code.ok': 'Unlocked until {date}. Everything on this page is open.', 'code.bad': 'This isn’t a website code. If it’s an App Store code, redeem it in the App Store.',
+    'code.net': 'Couldn’t check the code. Check your connection and try again.', 'code.rate': 'Too many tries. Please wait a minute.',
+    unlocked: 'Full access until {date}', lock: 'Remove access',
+    'exam.pass': 'Passed: {a} of {b}', 'exam.fail': 'Not passed: {a} of {b}. You need at least 18.', 'exam.again': 'New exam', 'exam.back': 'Back to practice',
     title: 'Prep & Go — Armenian Driving Theory Exam Prep',
     desc: 'Prepare for the Armenian driving theory exam: 2,430 official questions, a road sign scanner and smart practice tests, in 5 languages.',
     'nav.try': 'Try free', 'nav.privacy': 'Privacy', 'nav.terms': 'Terms', 'nav.lang': 'Language',
@@ -71,6 +81,11 @@ export const STRINGS = {
     'f.rights': '© 2026 Prep & Go. All rights reserved.', 'f.privacy': 'Privacy Policy', 'f.terms': 'Terms of Service', 'f.contact': 'Contact'
   },
   ru: {
+    'code.sub': 'Есть код? Он может открыть всё на этом сайте или приложение в App Store.', 'code.btn': 'Применить код',
+    'code.ok': 'Открыто до {date}. Всё на этой странице доступно.', 'code.bad': 'Это не код сайта. Если это код App Store, активируйте его в App Store.',
+    'code.net': 'Не удалось проверить код. Проверьте подключение и попробуйте снова.', 'code.rate': 'Слишком много попыток. Подождите минуту.',
+    unlocked: 'Полный доступ до {date}', lock: 'Убрать доступ',
+    'exam.pass': 'Сдано: {a} из {b}', 'exam.fail': 'Не сдано: {a} из {b}. Нужно не меньше 18.', 'exam.again': 'Новый экзамен', 'exam.back': 'Вернуться к практике',
     title: 'Prep & Go — подготовка к теоретическому экзамену на права в Армении',
     desc: 'Подготовка к теоретическому экзамену на права в Армении: 2 430 официальных вопросов, сканер дорожных знаков и умные тесты на 5 языках.',
     'nav.try': 'Попробовать', 'nav.privacy': 'Конфиденциальность', 'nav.terms': 'Условия', 'nav.lang': 'Язык',
@@ -104,6 +119,11 @@ export const STRINGS = {
     'f.rights': '© 2026 Prep & Go. Все права защищены.', 'f.privacy': 'Политика конфиденциальности', 'f.terms': 'Условия использования', 'f.contact': 'Связаться'
   },
   ar: {
+    'code.sub': 'هل لديك رمز؟ يمكنه فتح كل شيء هنا على الموقع، أو فتح التطبيق في App Store.', 'code.btn': 'استخدام الرمز',
+    'code.ok': 'مفتوح حتى {date}. كل ما في هذه الصفحة متاح.', 'code.bad': 'هذا ليس رمزًا للموقع. إن كان رمزًا لـ App Store، فاستخدمه في App Store.',
+    'code.net': 'تعذّر التحقق من الرمز. تحقّق من الاتصال وحاول مجددًا.', 'code.rate': 'محاولات كثيرة جدًا. انتظر دقيقة من فضلك.',
+    unlocked: 'وصول كامل حتى {date}', lock: 'إزالة الوصول',
+    'exam.pass': 'ناجح: {a} من {b}', 'exam.fail': 'غير ناجح: {a} من {b}. تحتاج إلى 18 على الأقل.', 'exam.again': 'امتحان جديد', 'exam.back': 'العودة إلى التدريب',
     title: 'Prep & Go — التحضير للامتحان النظري لرخصة القيادة في أرمينيا',
     desc: 'استعد للامتحان النظري لرخصة القيادة في أرمينيا: 2,430 سؤالًا رسميًا وماسح إشارات الطريق واختبارات ذكية بـ5 لغات.',
     'nav.try': 'جرّب مجانًا', 'nav.privacy': 'الخصوصية', 'nav.terms': 'الشروط', 'nav.lang': 'اللغة',
@@ -137,6 +157,11 @@ export const STRINGS = {
     'f.rights': '© 2026 Prep & Go. جميع الحقوق محفوظة.', 'f.privacy': 'سياسة الخصوصية', 'f.terms': 'شروط الخدمة', 'f.contact': 'تواصل معنا'
   },
   fa: {
+    'code.sub': 'کد دارید؟ می‌تواند همه‌چیز را در همین وب‌سایت یا اپ را در App Store باز کند.', 'code.btn': 'استفاده از کد',
+    'code.ok': 'تا {date} باز است. همه‌چیز در این صفحه در دسترس است.', 'code.bad': 'این کد وب‌سایت نیست. اگر کد App Store است، آن را در App Store وارد کنید.',
+    'code.net': 'بررسی کد ممکن نشد. اتصال را بررسی کنید و دوباره امتحان کنید.', 'code.rate': 'تلاش‌های زیادی انجام شد. لطفاً یک دقیقه صبر کنید.',
+    unlocked: 'دسترسی کامل تا {date}', lock: 'حذف دسترسی',
+    'exam.pass': 'قبول: {a} از {b}', 'exam.fail': 'مردود: {a} از {b}. دست‌کم ۱۸ لازم است.', 'exam.again': 'آزمون جدید', 'exam.back': 'بازگشت به تمرین',
     title: 'Prep & Go — آمادگی برای آزمون آیین‌نامه رانندگی ارمنستان',
     desc: 'برای آزمون آیین‌نامه رانندگی ارمنستان آماده شوید: ۲٬۴۳۰ پرسش رسمی، اسکنر علائم راهنمایی و آزمون‌های هوشمند به ۵ زبان.',
     'nav.try': 'امتحان رایگان', 'nav.privacy': 'حریم خصوصی', 'nav.terms': 'شرایط', 'nav.lang': 'زبان',
