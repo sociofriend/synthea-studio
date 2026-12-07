@@ -29,6 +29,7 @@
 "js/core/tabs.js": {"sha256": "009acb13294bb2df", "purpose": "ARIA tabs bound to a SelectionViewModel: click or arrow keys select, Home and End jump.", "types": ["bindTabs"]},
 "js/model/content.js": {"sha256": "e8fea73ee70fbd09", "purpose": "Content model: the data behind the interactive parts of the page."},
 "js/render/pearl.js": {"sha256": "216993d29c84e456", "purpose": "The Synthetic Pearl, rendered with Canvas 2D.", "types": ["rng", "lissajous", "lissajousPoint", "ring", "glow", "drawUnder", "drawSignal", "drawOver", "drawOrbit", "drawSignalLine", "drawGround", "drawPearl"]},
+"js/unlock.js": {"sha256": "a76d41efe12d0953", "purpose": "Web access codes shared by the app pages (Aethéa, Prep&Go): a code unlocks the full preview on this site, not the app.", "types": ["unlocked", "redeem", "lock"]},
 "js/viewmodels/ambience-view-model.js": {"sha256": "0641008eb3c6163b", "purpose": "The site's ambient sound: \"Calm Ocean\" from Aethéa.", "types": ["AmbienceViewModel"], "imports": ["../core/subject.js"]},
 "js/viewmodels/appearance-view-model.js": {"sha256": "61c70050af084cf2", "purpose": "Resolves the appearance from an explicit choice, else the device setting, and publishes it.", "types": ["AppearanceViewModel"], "imports": ["../core/storage.js", "../core/subject.js"]},
 "js/viewmodels/selection-view-model.js": {"sha256": "a4813ecfd2b49a00", "purpose": "Holds which item of a list is selected, wrapping at both ends.", "types": ["SelectionViewModel"], "imports": ["../core/subject.js"]},
