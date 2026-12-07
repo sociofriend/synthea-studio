@@ -81,7 +81,8 @@
     form.hidden = true; say("");
     done.hidden = false;
     done.querySelector(".gift-code").textContent = out.code;
-    done.querySelector(".gift-open").href = out.link;
+    // Built here from the known app ID, so the link works even if the Worker sends none.
+    done.querySelector(".gift-open").href = "https://apps.apple.com/redeem?ctx=offercodes&id=6829156718&code=" + encodeURIComponent(out.code);
     const note = done.querySelector(".gift-note");
     const parts = [];
     if (out.status === "again") parts.push(t("gift.again"));
