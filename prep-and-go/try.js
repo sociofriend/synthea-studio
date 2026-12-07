@@ -57,8 +57,8 @@ function setLang(l) {
 // ---- free (or unlocked) content ----
 function renderFacts() {
   const d = state.data;
-  $('facts').replaceChildren(...[[d.total, 'fact.total'], [20, 'fact.groups'], [d.withImage, 'fact.images'], [d.signTotal, 'fact.signs']]
-    .map(([v, k]) => el('li', {}, el('b', { textContent: num(v) }), el('span', { textContent: t(k) }))));
+  $('facts').replaceChildren(...[[d.total, 'fact.total'], ['10 + 10', 'fact.groups'], [d.withImage, 'fact.images'], [d.signTotal, 'fact.signs']]
+    .map(([v, k]) => el('li', {}, el('b', { textContent: typeof v === 'number' ? num(v) : v, dir: 'ltr' }), el('span', { textContent: t(k) }))));
   $('unlockBar').hidden = !state.full;
   if (state.full) $('unlockText').textContent = fill(t('unlocked'), { date: day(state.unlock.expiresOn) });
 }
