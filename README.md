@@ -96,6 +96,8 @@ ES modules need to be served over HTTP; they won't load from `file://`.
 
 `aethea/` and `prep-and-go/` are the app sites (copied from the apps' old `gh-pages` branches). `sanivo/`, `my-clean-mac/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md`. `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
 
+`aethea/` follows the visitor's light or dark system look, live, until they pick one with the header button (saved as `aethea.appearance` only while it differs from the system). Its pages declare `color-scheme: light dark` in the HTML and on `:root`, so Safari's Adaptive Dark Mode leaves them alone; keep that declaration static.
+
 ## Prep&Go web content
 
 `prep-and-go/` shows the app's free tier (group 1, first 5 signs per category) from `free.json`. A web access code (shared `js/unlock.js`, checked by the Aethéa giveaway Worker with `app: "prepgo"`) returns the key that decrypts `bank.bin`, the whole bank. After the app's question bank is synced, rebuild both with `PREPGO_CONTENT_KEY=<key> tools/prepgo-free.py <DrivePrep checkout>`, using the same key as the Worker's `PREPGO_CONTENT_KEY` secret. Never commit the key.

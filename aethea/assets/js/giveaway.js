@@ -50,6 +50,11 @@
     s.async = true; s.defer = true;
     document.head.appendChild(s);
   }
+  // A new page theme redraws the check in the same look.
+  addEventListener("aethea:theme", () => {
+    if (widget === null || !window.turnstile) return;
+    window.turnstile.remove(widget); widget = null; token = ""; window.aetheaTurnstile();
+  });
   form.addEventListener("focusin", loadTurnstile, { once: true });
   form.addEventListener("pointerdown", loadTurnstile, { once: true });
 
