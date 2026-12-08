@@ -435,3 +435,31 @@ button.btn-ghost { background: none; color: var(--pearl); }
 .try-3d, .try-3d canvas { width: 100%; height: 100%; display: block; }
 .try-inst-tongue { height: clamp(300px, 46vw, 420px); }
 .try-inst-tongue canvas { width: 100%; height: 100%; display: block; touch-action: manipulation; }
+.try-tile.sel { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c), 0 0 18px -6px var(--c); }
+.try-play.hint { animation: try-hint 1.6s var(--ease) 4; }
+@keyframes try-hint { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--icy) 25%, transparent), 0 10px 40px -10px rgba(156,203,255,.7); transform: scale(1.04); } }
+/* "Try" is the one call to action in the bar */
+.bar nav a.nav-try { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 12px; margin: -2px 0; border-radius: 999px; font-weight: 700; letter-spacing: .14em; color: #0b0d14; background: linear-gradient(120deg, var(--icy), var(--violet)); box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 6px 22px -6px color-mix(in srgb, var(--violet) 80%, transparent); transition: transform .2s var(--ease), box-shadow .2s; animation: nav-try 2.4s var(--ease) 1s 3; }
+.bar nav a.nav-try svg { width: 9px; height: 9px; }
+.bar nav a.nav-try:hover, .bar nav a.nav-try:focus-visible { color: #0b0d14; transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255,255,255,.3) inset, 0 10px 30px -6px var(--violet); }
+@keyframes nav-try { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--icy) 22%, transparent), 0 6px 26px -4px var(--violet); } }
+@media (prefers-reduced-motion: reduce) { .bar nav a.nav-try { animation: none; } }
+@media (max-width: 760px) { .bar nav a.nav-try { padding: 5px 12px 5px 10px; } }
+:root[data-theme="light"] .bar nav a.nav-try, :root[data-theme="light"] .bar nav a.nav-try:hover { color: #fff; }
+/* Create: the app's three parts, Atmosphere, Pulse and Aria */
+.try-parts-lead { margin: 22px 0 10px; font: 600 16px/1.35 var(--f-body); color: var(--pearl); }
+.try-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.try-part { --c: var(--icy); position: relative; display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 4px 10px; padding: 14px; min-height: 44px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--c) 7%, var(--graphite)); color: var(--soft); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s, transform .2s var(--ease); }
+.try-part-pulse { --c: var(--violet); } .try-part-aria { --c: var(--nacre); }
+.try-part:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); transform: translateY(-1px); }
+.try-part[aria-selected="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, var(--graphite)); box-shadow: inset 0 0 0 1px var(--c), 0 10px 30px -14px var(--c); }
+.try-part svg { grid-row: span 2; width: 26px; height: 26px; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.try-part b { font: 700 18px/1.2 var(--f-body); color: var(--pearl); }
+.try-part span { grid-column: 2; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.try-part i { grid-column: 1 / -1; margin-top: 6px; font: 500 11px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: var(--c); }
+.try-shelf { margin-top: 4px; padding: 12px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 16px 16px; }
+.try-shelf .try-group:first-child { margin-top: 0; }
+.try-tag { position: relative; margin-right: 8px; padding: 2px 7px; border-radius: 999px; font: 500 10px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; --t: var(--icy); color: var(--t); border: 1px solid color-mix(in srgb, var(--t) 60%, transparent); background: color-mix(in srgb, var(--t) 14%, var(--graphite)); }
+.try-tag-pulse { --t: var(--violet); } .try-tag-aria { --t: var(--nacre); }
+@media (max-width: 560px) { .try-parts { grid-template-columns: 1fr; } .try-part svg { grid-row: span 1; } .try-part span { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .try-layer-name { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 6px 10px; } .try-tag { margin: 0; } }
