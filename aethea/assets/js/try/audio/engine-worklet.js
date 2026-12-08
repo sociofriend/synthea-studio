@@ -50,9 +50,11 @@ class LayerVoice {
 }
 
 class Engine extends AudioWorkletProcessor {
-  constructor() { super(); this.voices = []; this.g = { mood: "bright", root: 0, tempo: 72, blocks: 16, fade: 0, seeks: 0 }; this.fadeTarget = 0; this.clock = 0; this.L = new Float32Array(128); this.R = new Float32Array(128); this.report = 0;
+  constructor(options) { super(); this.voices = []; this.g = { mood: "bright", root: 0, tempo: 72, blocks: 16, fade: 0, seeks: 0 }; this.fadeTarget = 0; this.clock = 0; this.L = new Float32Array(128); this.R = new Float32Array(128); this.report = 0;
     this.live = { piano: new StrikePool(sampleRate), pluck: new PluckPool(sampleRate), held: new SustainPool(sampleRate), drums: new DrumGenerator(sampleRate) };
-    this.port.onmessage = e => this.on(e.data); }
+    this.port.onmessage = e => this.on(e.data);
+    // An export starts playing at once, at full level (SoundscapeEngine's offline render sets fade to 1).
+    const c = options?.processorOptions?.composition; if (c) { this.on({ type: "play", composition: c }); this.g.fade = 1; } }
   on(m) {
     if (m.type === "play") { const c = m.composition; Object.assign(this.g, { mood: c.mood, root: c.root, tempo: c.tempo, blocks: c.blocks }); this.clock = 0; this.g.seeks++;
       this.voices = c.layers.map(L => new LayerVoice(L, sampleRate)); this.fadeTarget = 1; }
@@ -73,7 +75,7 @@ class Engine extends AudioWorkletProcessor {
     for (let i = 0; i < n; i++) { dL[i] += L[i] * .65; dR[i] += R[i] * .65; wL[i] += L[i] * .35; wR[i] += R[i] * .35; }
     this.clock += n;
     if ((this.report += n) >= sampleRate / 30) { this.report = 0; const spb = sampleRate * 240 / Math.max(this.g.tempo, 1);
-      this.port.postMessage({ levels: this.voices.map(v => v.peak), steps: this.voices.map(v => v.step), playhead: (this.clock % (spb * Math.max(this.g.blocks, 1))) / spb, fade: this.g.fade }); }
+      this.port.postMessage({ levels: this.voices.map(v => v.peak), steps: this.voices.map(v => v.step), playhead: (this.clock % (spb * Math.max(this.g.blocks, 1))) / spb, fade: this.g.fade, clock: this.clock }); }
     return true;
   }
 }

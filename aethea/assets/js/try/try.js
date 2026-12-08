@@ -3,6 +3,7 @@
 import { draw as drawVisual } from "./visualizer.js";
 import { drawSound } from "./sound-visual.js";
 import { GROUPS, TITLE, FREE, tint, usesGrid } from "./kinds.js";
+import { Follower } from "./follow.js";
 import { DRUMS, KITS, GRID_ORDER } from "./audio/drums.js";
 import { player } from "./audio/player.js";
 import { Music, SCALES, MOODS as ENGINE_MOODS } from "./audio/dsp.js";
@@ -60,20 +61,17 @@ const board = () => ({ name: "", mood: state.mood, root: 0, tempo: 72, blocks: 1
 function play(melody, source, label) {
   document.dispatchEvent(new CustomEvent("aethea:play-try"));
   state.playing = { melody, label, group: visualGroup(melody, source === "listen" ? lists[state.list].id : null) };
-  state.source = source; events.length = 0; lastSteps.clear();
+  state.source = source; follow.reset();
   player.play(melody).catch(e => { console.error("try: audio", e); note(ui("try.noAudio", "This browser can't play the sound engine.")); });
   loop();
 }
+const note = msg => { $(".try-now span").textContent = msg; };
 function stop() { player.stop(); state.source = null; render(); }
 document.addEventListener("aethea:stop-try", () => { if (state.source) stop(); });
 
 // ---------- Visualizer stage (the app's Listen picture) ----------
-const smoothed = [], events = [], lastSteps = new Map();
-let raf = 0, lastT = 0, visible = false;
-function visualLayers(m) {
-  return m.layers.map((l, i) => ({ id: i, kind: l.kind, tint: tint(l.kind), drum: l.kind === "beats",
-    grid: usesGrid(l.kind) ? Array.from({ length: l.kind === "beats" ? 11 : ROWS }, (_, r) => Array.from({ length: STEPS }, (_, s) => l.cells.includes(r * STEPS + s))) : null }));
-}
+const follow = new Follower();
+let raf = 0, visible = false;
 function frame(now) {
   raf = 0;
   const cv = $(".try-visual canvas"), m = state.playing?.melody;
@@ -81,17 +79,8 @@ function frame(now) {
   const dpr = Math.min(devicePixelRatio || 1, 1.5), w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-  const moving = !!state.source && !reduce, t = moving ? now / 1000 : 0, f = player.frame, layers = m ? visualLayers(m) : [];
-  // Levels: quick to rise, slow to fall (VisualizerViewModel.smoothedLevels).
-  const dt = lastT ? Math.min(Math.max(t - lastT, 0), .25) : 0; lastT = t;
-  layers.forEach((_, i) => { const target = state.source ? Math.min(1, Math.sqrt(Math.max(f.levels[i] || 0, 0))) : 0, cur = smoothed[i] ?? target;
-    smoothed[i] = cur + (target - cur) * (1 - Math.exp(-(target > cur ? 4 : 1.2) * dt)); });
-  const steps = layers.map((_, i) => state.source ? (f.steps[i] ?? -1) : -1);
-  if (moving) { m.layers.forEach((l, i) => { const s = steps[i]; if (!usesGrid(l.kind) || s < 0 || s === lastSteps.get(i)) return; lastSteps.set(i, s);
-      const rows = l.kind === "beats" ? 11 : ROWS; for (let r = 0; r < rows; r++) if (l.cells.includes(r * STEPS + s)) events.push({ layer: i, row: Math.min(r, ROWS - 1), time: t, drum: l.kind === "beats" }); });
-    while (events.length && t - events[0].time > 2.4) events.shift(); if (events.length > 96) events.splice(0, events.length - 96); }
-  drawVisual(ctx, { w, h, layers, levels: smoothed.slice(0, layers.length), steps, notes: moving ? events : [], group: state.playing?.group || "standard",
-    mood: m?.mood || state.mood, time: t, moving });
+  const moving = !!state.source && !reduce, t = moving ? now / 1000 : 0;
+  drawVisual(ctx, { w, h, ...follow.frame(m, player.frame, t, !!state.source, moving), group: state.playing?.group || "standard", mood: m?.mood || state.mood });
   if (moving && visible && !document.hidden) raf = requestAnimationFrame(frame);
   // Board cards' small pictures follow the music.
   if (state.tab === "create") root.querySelectorAll(".try-layer canvas").forEach(c => paintSound(c, c.dataset.kind, t));
@@ -110,6 +99,24 @@ function staged() {
   return state.pick && { melody: state.pick, label: app(state.pick.name), group: visualGroup(state.pick, state.pickList), source: "listen" };
 }
 
+// ---------- MP4: a minute of what Play plays, with its picture (export-mp4.js loads on the first tap) ----------
+const canVideo = typeof VideoEncoder === "function" && typeof AudioEncoder === "function" && typeof OfflineAudioContext === "function";
+let exporting = null;
+async function exportVideo() {
+  if (exporting) return exporting.abort();
+  const st = state.source ? state.playing : staged(); if (!st) return;
+  const ctl = exporting = new AbortController(), btn = $(".try-export"), name = st.label || ui("try.mine", "My melody");
+  const show = p => { btn.textContent = ui("try.exporting", "Making the video… {p}%", { p: Math.round(p * 100) }); };
+  show(0); btn.setAttribute("aria-busy", "true");
+  try {
+    const { exportMp4 } = await import("./export-mp4.js");
+    const { blob } = await exportMp4(structuredClone(st.melody), { seconds: 60, group: st.group, title: name, progress: show, signal: ctl.signal });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name.replace(/[\\/:*?"<>|]/g, "-") + ".mp4" });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+  } catch (e) { if (e.name !== "AbortError") { console.error("try: export", e); note(ui("try.exportFailed", "The video couldn't be made in this browser.")); } }
+  finally { exporting = null; btn.removeAttribute("aria-busy"); btn.textContent = ui("try.export", "Save as MP4"); }
+}
+
 // ---------- Views ----------
 function render() {
   root.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
@@ -118,6 +125,7 @@ function render() {
   $(".try-now b").textContent = m ? (m.label || ui("try.mine", "My melody")) : ui("try.empty", "Tap a melody or add a sound to start.");
   $(".try-now span").textContent = m ? app(MOOD_TITLE[m.melody.mood]) + (state.fresh ? " · " + ui("try.start", "Press Play, then tap anything to change it.") : "") : "";
   const pb = $(".try-play"); pb.hidden = !m; pb.textContent = state.source ? ui("try.stop", "Stop") : ui("try.play", "Play");
+  const eb = $(".try-export"); eb.hidden = !m || !canVideo; if (!exporting) eb.textContent = ui("try.export", "Save as MP4");
   pb.setAttribute("aria-pressed", String(!!state.source)); pb.classList.toggle("hint", state.fresh && !reduce);
   $(".try-body").innerHTML = { listen: listenView, create: createView, learn: learnView }[state.tab]();
   if (state.tab === "create") { root.querySelectorAll(".try-shelf canvas, .try-layer canvas").forEach(c => paintSound(c, c.dataset.kind, 0)); }
@@ -293,6 +301,7 @@ function onClick(e) {
   else if (d.list) { state.list = +d.list; render(); }
   else if (d.melody) { const m = lists[state.list].melodies[+d.melody]; state.fresh = false;
     if (state.source === "listen" && state.playing?.melody === m) stop(); else { state.pick = m; state.pickList = lists[state.list].id; play(m, "listen", app(m.name)); render(); } }
+  else if (t.classList.contains("try-export")) exportVideo();
   else if (t.classList.contains("try-play")) { state.fresh = false; if (state.source) stop(); else { const st = staged(); if (st) { play(st.melody, st.source, st.label); render(); } } }
   else if (d.part) { state.part = d.part; state.fresh = false;
     if (!state.layers[state.selected] || partOf(state.layers[state.selected].kind) !== d.part) state.selected = PART_GRID[d.part] ? state.layers.findIndex(l => partOf(l.kind) === d.part) : -1;
