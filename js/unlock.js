@@ -13,7 +13,8 @@ export function unlocked(app) {
   return null;
 }
 
-/** Checks `code` for `app` ("aethea" | "prepgo"); on success saves and returns {ok, expiresOn, key?}, else {ok:false, status}. */
+/** Checks `code` for `app` ("aethea" | "prepgo"); on success saves and returns {ok, expiresOn, source, key?, code?}, else {ok:false, status}.
+ *  source "web": opens this site only; "appstore": a real offer code Apple also redeems (its `code` is kept for the redeem link). */
 export async function redeem(app, code) {
   let out;
   try {
@@ -23,7 +24,8 @@ export async function redeem(app, code) {
     return { ok: false, status: "network" };
   }
   if (!out || out.ok !== true) return { ok: false, status: out?.status || "unknown" };
-  const saved = { expiresOn: out.expiresOn, ...(out.key ? { key: out.key } : {}) };
+  const source = out.source === "appstore" ? "appstore" : "web";
+  const saved = { expiresOn: out.expiresOn, source, ...(out.key ? { key: out.key } : {}), ...(source === "appstore" ? { code: String(code).trim().toUpperCase() } : {}) };
   try { localStorage.setItem(slot(app), JSON.stringify(saved)); } catch (e) { console.warn("unlock: not saved", e); }
   return { ok: true, ...saved };
 }
