@@ -238,7 +238,12 @@ function renderCode() {
   root.querySelectorAll("[data-code-box]").forEach(box => {
     const done = $("[data-code-done]", box), form = $("form", box);
     form.hidden = !!access; done.hidden = !access;
-    if (access) $("[data-code-until]", box).textContent = ui("try.codeOk", "Full preview open until {d}.", { d: date(access.expiresOn) });
+    if (!access) return;
+    $("[data-code-until]", box).textContent = ui("try.codeOk", "Full preview open until {d}.", { d: date(access.expiresOn) });
+    // Only real App Store offer codes can be redeemed in the app; web codes are site-only.
+    const store = access.source === "appstore" && access.code, link = $("[data-redeem-app]", box);
+    link.hidden = !store; $("[data-web-only]", box).hidden = !!store;
+    if (store) link.href = `https://apps.apple.com/redeem?ctx=offercodes&id=${APP_ID}&code=${encodeURIComponent(access.code)}`;
   });
 }
 async function submitCode(form) {
@@ -249,7 +254,6 @@ async function submitCode(form) {
   btn.disabled = false;
   if (out.ok) {
     access = out; msg.textContent = ""; input.value = "";
-    root.querySelectorAll("[data-redeem-app]").forEach(a => { a.href = `https://apps.apple.com/redeem?ctx=offercodes&id=${APP_ID}&code=${encodeURIComponent(code.trim().toUpperCase())}`; });
     render();
   } else msg.textContent = out.status === "network" ? ui("try.codeNet", "We couldn't check the code. Please try again in a moment.")
     : out.status === "rate" ? ui("try.codeRate", "Too many tries for today. Please try again tomorrow.")
