@@ -16,7 +16,7 @@ const $ = (sel, el = root) => el.querySelector(sel);
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 
 let data, lists, defaults, lang = "en", access = unlocked(APP);
-const state = { inst: "piano", tab: "listen", list: 0, source: null, playing: null, mood: "bright", layers: [], selected: -1, max: false };
+const state = { pick: null, fresh: true, inst: "piano", tab: "learn", list: 0, source: null, playing: null, mood: "bright", layers: [], selected: -1, max: false };
 
 // ---------- Words: the app's own translations for its names, the site's i18n for the section's words ----------
 const app = en => (lang !== "en" && data?.i18n[lang]?.[en]) || en;
@@ -92,14 +92,21 @@ function paintSound(cv, kind, t) {
 }
 document.addEventListener("visibilitychange", loop);
 
+// What Play starts when nothing plays: the picked melody, or the Create board in Create (the app's first preset to begin with).
+function staged() {
+  if (state.tab === "create" && state.layers.length) return { melody: board(), label: null, group: "standard", source: "create" };
+  return state.pick && { melody: state.pick, label: app(state.pick.name), group: visualGroup(state.pick, state.pickList), source: "listen" };
+}
+
 // ---------- Views ----------
 function render() {
   root.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
+  if (!state.source) state.playing = staged();
   const m = state.playing;
   $(".try-now b").textContent = m ? (m.label || ui("try.mine", "My melody")) : ui("try.empty", "Tap a melody or add a sound to start.");
-  $(".try-now span").textContent = m ? app(MOOD_TITLE[m.melody.mood]) : "";
+  $(".try-now span").textContent = m ? app(MOOD_TITLE[m.melody.mood]) + (state.fresh ? " · " + ui("try.start", "Press Play, then tap anything to change it.") : "") : "";
   const pb = $(".try-play"); pb.hidden = !m; pb.textContent = state.source ? ui("try.stop", "Stop") : ui("try.play", "Play");
-  pb.setAttribute("aria-pressed", String(!!state.source));
+  pb.setAttribute("aria-pressed", String(!!state.source)); pb.classList.toggle("hint", state.fresh && !reduce);
   $(".try-body").innerHTML = { listen: listenView, create: createView, learn: learnView }[state.tab]();
   if (state.tab === "create") { root.querySelectorAll(".try-shelf canvas, .try-layer canvas").forEach(c => paintSound(c, c.dataset.kind, 0)); }
   if (state.tab === "learn") mountInstrument();
@@ -111,8 +118,8 @@ function listenView() {
   return `<p class="try-note"><b>${esc(ui("try.listenFree", "Every built-in melody is free."))}</b> ${esc(ui("try.listenCount", "{n} melodies in {p} playlists.", { n: total, p: lists.length }))}</p>
   <div class="try-chips" role="group" aria-label="${esc(ui("try.playlists", "Playlists"))}">${lists.map((l, i) =>
     `<button type="button" aria-pressed="${i === state.list}" data-list="${i}">${esc(app(l.name))}</button>`).join("")}</div>
-  <div class="try-grid">${list.melodies.map((m, i) => { const on = state.source === "listen" && state.playing?.melody === m;
-    return `<button type="button" class="try-tile${on ? " on" : ""}" data-melody="${i}" aria-pressed="${on}" style="--c:${cssTint(m.layers[0]?.kind)}">
+  <div class="try-grid">${list.melodies.map((m, i) => { const on = state.source === "listen" && state.playing?.melody === m, sel = !on && state.pick === m;
+    return `<button type="button" class="try-tile${on ? " on" : sel ? " sel" : ""}" data-melody="${i}" aria-pressed="${on}" style="--c:${cssTint(m.layers[0]?.kind)}">
     <b>${esc(app(m.name))}</b><span>${m.layers.map(l => esc(app(TITLE[l.kind]))).join(" · ")}</span></button>`; }).join("")}</div>`;
 }
 
@@ -132,8 +139,8 @@ function createView() {
   </div>
   ${sel && usesGrid(sel.kind) ? gridView(sel) : ""}
   <div class="try-shelf">${GROUPS.map(([id, title, kinds]) => `<div class="try-group"><h3>${esc(app(id === "beats" ? "Pulse" : title))}</h3><div class="try-grid">${kinds.map(k => {
-    const free = k !== "voice" && isFree(k);
-    return `<button type="button" class="try-tile ${free ? "free" : "lock"}" data-${free ? "add" : "locked"}="${k}" style="--c:${cssTint(k)}"><canvas data-kind="${k}" aria-hidden="true"></canvas>
+    const free = k !== "voice" && isFree(k), inBoard = state.layers.some(l => l.kind === k);
+    return `<button type="button" class="try-tile ${free ? "free" : "lock"}${inBoard ? " sel" : ""}" data-${free ? "add" : "locked"}="${k}" style="--c:${cssTint(k)}"><canvas data-kind="${k}" aria-hidden="true"></canvas>
       <b>${esc(app(TITLE[k]))}</b>${free ? "" : `<span>${esc(k === "voice" ? ui("try.inApp", "In the app") : "Aethéa Pearl")}</span>`}</button>`; }).join("")}</div></div>`).join("")}</div>`;
 }
 
@@ -239,11 +246,11 @@ function onClick(e) {
   if (d.tab) { state.tab = d.tab; render(); }
   else if (d.inst) { state.inst = d.inst; render(); }
   else if (d.list) { state.list = +d.list; render(); }
-  else if (d.melody) { const m = lists[state.list].melodies[+d.melody];
-    if (state.source === "listen" && state.playing?.melody === m) stop(); else { play(m, "listen", app(m.name)); render(); } }
-  else if (t.classList.contains("try-play")) { if (state.source) stop(); else if (state.playing) { play(state.playing.melody, state.playing.label ? "listen" : "create", state.playing.label); render(); } }
+  else if (d.melody) { const m = lists[state.list].melodies[+d.melody]; state.fresh = false;
+    if (state.source === "listen" && state.playing?.melody === m) stop(); else { state.pick = m; state.pickList = lists[state.list].id; play(m, "listen", app(m.name)); render(); } }
+  else if (t.classList.contains("try-play")) { state.fresh = false; if (state.source) stop(); else { const st = staged(); if (st) { play(st.melody, st.source, st.label); render(); } } }
   else if (d.mood) { state.mood = d.mood; if (state.source === "create") player.send({ type: "update", composition: board() }); if (state.playing && !state.playing.label) state.playing.melody = board(); render(); }
-  else if (d.add) addLayer(d.add);
+  else if (d.add) { state.fresh = false; addLayer(d.add); }
   else if (d.locked) { const k = d.locked;
     if (k === "voice") locked(app(TITLE.voice), ui("try.voice", "My Voice records your singing, so it lives in the app."));
     else locked(app("%@ Is in Aethéa Pearl").replace("%@", app(TITLE[k])), app(`The free app has ${FREE.size} sounds to play with. Aethéa Pearl opens every sound and instrument.`)); }
@@ -268,6 +275,9 @@ async function init() {
     if (!r.ok) throw new Error(f + " " + r.status); return r.json(); })));
   lang = document.documentElement.lang || "en";
   new MutationObserver(() => { lang = document.documentElement.lang || "en"; render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  // Something is picked from the start, so Play always plays: the first melody, and the first two sounds of the app's first preset on the board (room left to add one).
+  state.pick = lists[0].melodies[0]; state.pickList = lists[0].id;
+  state.layers = lists[0].melodies[0].layers.slice(0, 2).map(l => structuredClone(l)); state.mood = lists[0].melodies[0].mood;
   root.classList.add("ready");
   root.addEventListener("click", onClick);
   root.addEventListener("input", e => { const v = e.target.dataset.volume; if (v == null) return; state.layers[+v].volume = +e.target.value;
