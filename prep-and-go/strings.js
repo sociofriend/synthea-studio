@@ -5,6 +5,12 @@ export const LANG_NAMES = { hy: 'Հայերեն', en: 'English', ru: 'Русск
 
 export const STRINGS = {
   hy: {
+    'tools.h': 'Ավելին՝ պարապելու համար', 'build.h': 'Ստեղծել թեստ', 'build.sub': 'Ընտրեք խմբերը ցանկում, ապա սկսեք', 'build.selected': 'Ընտրված է՝ {n}',
+    'build.count': 'Հարցերի քանակը', 'build.all': 'Բոլորը', 'build.start': 'Սկսել թեստը', 'build.selectAll': 'Ընտրել բոլորը', 'build.clear': 'Մաքրել', 'build.none': 'Ընտրեք առնվազն մեկ խումբ', 'build.pick': 'Ավելացնել թեստին',
+    'result.score': 'Ճիշտ՝ {a} / {b}', 'mistakes.toFix': 'Ուղղելու՝ {n}', 'mistakes.none': 'Ուղղելու սխալներ դեռ չկան։ Սխալ պատասխանները կհայտնվեն այստեղ։',
+    'mistakes.rule': 'Հարցը դուրս է գալիս ցանկից, երբ երկու անգամ անընդմեջ ճիշտ եք պատասխանում։',
+    'find.h': 'Գտնել նշան', 'find.sub': 'Որոնեք բոլոր նշանները՝ անունով կամ համարով', 'find.ph': 'Նշանի անունը կամ համարը (օր.՝ 4.1.1)', 'find.none': 'Արդյունքներ չեն գտնվել',
+    'find.scan': 'Տեսախցիկով սկաները հավելվածում է։',
     'code.sub': 'Ունե՞ք կոդ։ Այն կարող է բացել ամեն ինչ այս կայքում կամ հավելվածը՝ App Store-ում։', 'code.btn': 'Օգտագործել կոդը',
     'code.ok': 'Բաց է մինչև {date}։ Այս էջում ամեն ինչ հասանելի է։', 'code.bad': 'Սա կայքի կոդ չէ։ Եթե այն App Store-ի կոդ է, օգտագործեք այն App Store-ում։',
     'code.net': 'Չհաջողվեց ստուգել կոդը։ Ստուգեք կապը և փորձեք կրկին։', 'code.rate': 'Չափազանց շատ փորձեր։ Սպասեք մեկ րոպե։',
@@ -43,6 +49,12 @@ export const STRINGS = {
     'f.rights': '© 2026 Prep & Go։ Բոլոր իրավունքները պաշտպանված են։', 'f.privacy': 'Գաղտնիության քաղաքականություն', 'f.terms': 'Օգտագործման պայմաններ', 'f.contact': 'Կապ'
   },
   en: {
+    'tools.h': 'More ways to practise', 'build.h': 'Build a test', 'build.sub': 'Tick groups in the list, then start', 'build.selected': 'Selected: {n}',
+    'build.count': 'Number of questions', 'build.all': 'All', 'build.start': 'Start test', 'build.selectAll': 'Select All', 'build.clear': 'Deselect All', 'build.none': 'Choose at least one group', 'build.pick': 'Add to the test',
+    'result.score': 'Correct: {a} of {b}', 'mistakes.toFix': '{n} to fix', 'mistakes.none': 'No mistakes to fix yet. Wrong answers will appear here.',
+    'mistakes.rule': 'A question leaves the list once you answer it correctly twice in a row.',
+    'find.h': 'Find a sign', 'find.sub': 'Search all signs by name or number', 'find.ph': 'Sign name or number (e.g. 4.1.1)', 'find.none': 'No Results',
+    'find.scan': 'The camera scanner is in the app.',
     'code.sub': 'Have a code? It can unlock everything here on the website, or the app in the App Store.', 'code.btn': 'Use code',
     'code.ok': 'Unlocked until {date}. Everything on this page is open.', 'code.bad': 'This isn’t a website code. If it’s an App Store code, redeem it in the App Store.',
     'code.net': 'Couldn’t check the code. Check your connection and try again.', 'code.rate': 'Too many tries. Please wait a minute.',
@@ -81,6 +93,12 @@ export const STRINGS = {
     'f.rights': '© 2026 Prep & Go. All rights reserved.', 'f.privacy': 'Privacy Policy', 'f.terms': 'Terms of Service', 'f.contact': 'Contact'
   },
   ru: {
+    'tools.h': 'Больше способов практики', 'build.h': 'Составить тест', 'build.sub': 'Отметьте группы в списке и начните', 'build.selected': 'Выбрано: {n}',
+    'build.count': 'Количество вопросов', 'build.all': 'Все', 'build.start': 'Начать тест', 'build.selectAll': 'Выбрать все', 'build.clear': 'Снять выбор', 'build.none': 'Выберите хотя бы одну группу', 'build.pick': 'Добавить в тест',
+    'result.score': 'Верно: {a} из {b}', 'mistakes.toFix': 'Исправить: {n}', 'mistakes.none': 'Ошибок пока нет. Неверные ответы появятся здесь.',
+    'mistakes.rule': 'Вопрос уходит из списка, когда вы дважды подряд отвечаете на него верно.',
+    'find.h': 'Найти знак', 'find.sub': 'Ищите все знаки по названию или номеру', 'find.ph': 'Название или номер знака (напр. 4.1.1)', 'find.none': 'Ничего не найдено',
+    'find.scan': 'Сканер с камерой — в приложении.',
     'code.sub': 'Есть код? Он может открыть всё на этом сайте или приложение в App Store.', 'code.btn': 'Применить код',
     'code.ok': 'Открыто до {date}. Всё на этой странице доступно.', 'code.bad': 'Это не код сайта. Если это код App Store, активируйте его в App Store.',
     'code.net': 'Не удалось проверить код. Проверьте подключение и попробуйте снова.', 'code.rate': 'Слишком много попыток. Подождите минуту.',
@@ -119,6 +137,12 @@ export const STRINGS = {
     'f.rights': '© 2026 Prep & Go. Все права защищены.', 'f.privacy': 'Политика конфиденциальности', 'f.terms': 'Условия использования', 'f.contact': 'Связаться'
   },
   ar: {
+    'tools.h': 'طرق أخرى للتدرّب', 'build.h': 'إنشاء اختبار', 'build.sub': 'حدّد المجموعات في القائمة ثم ابدأ', 'build.selected': 'المحدّد: {n}',
+    'build.count': 'عدد الأسئلة', 'build.all': 'الكل', 'build.start': 'ابدأ الاختبار', 'build.selectAll': 'تحديد الكل', 'build.clear': 'إلغاء التحديد', 'build.none': 'اختر مجموعة واحدة على الأقل', 'build.pick': 'أضف إلى الاختبار',
+    'result.score': 'إجابات صحيحة: {a} من {b}', 'mistakes.toFix': 'للتصحيح: {n}', 'mistakes.none': 'لا توجد أخطاء للتصحيح بعد. ستظهر الإجابات الخاطئة هنا.',
+    'mistakes.rule': 'يخرج السؤال من القائمة عندما تجيب عنه بشكل صحيح مرتين متتاليتين.',
+    'find.h': 'ابحث عن إشارة', 'find.sub': 'ابحث في كل الإشارات بالاسم أو الرقم', 'find.ph': 'اسم الإشارة أو رقمها (مثل 4.1.1)', 'find.none': 'لا توجد نتائج',
+    'find.scan': 'الماسح بالكاميرا متاح في التطبيق.',
     'code.sub': 'هل لديك رمز؟ يمكنه فتح كل شيء هنا على الموقع، أو فتح التطبيق في App Store.', 'code.btn': 'استخدام الرمز',
     'code.ok': 'مفتوح حتى {date}. كل ما في هذه الصفحة متاح.', 'code.bad': 'هذا ليس رمزًا للموقع. إن كان رمزًا لـ App Store، فاستخدمه في App Store.',
     'code.net': 'تعذّر التحقق من الرمز. تحقّق من الاتصال وحاول مجددًا.', 'code.rate': 'محاولات كثيرة جدًا. انتظر دقيقة من فضلك.',
@@ -157,6 +181,12 @@ export const STRINGS = {
     'f.rights': '© 2026 Prep & Go. جميع الحقوق محفوظة.', 'f.privacy': 'سياسة الخصوصية', 'f.terms': 'شروط الخدمة', 'f.contact': 'تواصل معنا'
   },
   fa: {
+    'tools.h': 'راه‌های بیشتر برای تمرین', 'build.h': 'ساخت آزمون', 'build.sub': 'گروه‌ها را در فهرست علامت بزنید و شروع کنید', 'build.selected': 'انتخاب‌شده: {n}',
+    'build.count': 'تعداد سؤال‌ها', 'build.all': 'همه', 'build.start': 'شروع آزمون', 'build.selectAll': 'انتخاب همه', 'build.clear': 'لغو انتخاب', 'build.none': 'دست‌کم یک گروه انتخاب کنید', 'build.pick': 'افزودن به آزمون',
+    'result.score': 'درست: {a} از {b}', 'mistakes.toFix': 'برای اصلاح: {n}', 'mistakes.none': 'هنوز اشتباهی برای اصلاح نیست. پاسخ‌های نادرست اینجا نمایش داده می‌شوند.',
+    'mistakes.rule': 'وقتی دو بار پشت‌سرهم درست پاسخ دهید، سؤال از فهرست خارج می‌شود.',
+    'find.h': 'یافتن علامت', 'find.sub': 'همه علائم را با نام یا شماره جستجو کنید', 'find.ph': 'نام یا شماره علامت (مثلاً 4.1.1)', 'find.none': 'نتیجه‌ای یافت نشد',
+    'find.scan': 'اسکنر با دوربین در اپ است.',
     'code.sub': 'کد دارید؟ می‌تواند همه‌چیز را در همین وب‌سایت یا اپ را در App Store باز کند.', 'code.btn': 'استفاده از کد',
     'code.ok': 'تا {date} باز است. همه‌چیز در این صفحه در دسترس است.', 'code.bad': 'این کد وب‌سایت نیست. اگر کد App Store است، آن را در App Store وارد کنید.',
     'code.net': 'بررسی کد ممکن نشد. اتصال را بررسی کنید و دوباره امتحان کنید.', 'code.rate': 'تلاش‌های زیادی انجام شد. لطفاً یک دقیقه صبر کنید.',

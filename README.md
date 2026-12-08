@@ -100,7 +100,7 @@ ES modules need to be served over HTTP; they won't load from `file://`.
 
 ## Prep&Go web content
 
-`prep-and-go/` shows the app's free tier (group 1, first 5 signs per category) from `free.json`. A web access code (shared `js/unlock.js`, checked by the Aethéa giveaway Worker with `app: "prepgo"`) returns the key that decrypts `bank.bin`, the whole bank. After the app's question bank is synced, rebuild both with `PREPGO_CONTENT_KEY=<key> tools/prepgo-free.py <DrivePrep checkout>`, using the same key as the Worker's `PREPGO_CONTENT_KEY` secret. Never commit the key.
+`prep-and-go/` shows the app's free tier (group 1, first 5 signs per category) from `free.json`. A web access code (shared `js/unlock.js`, checked by the Aethéa giveaway Worker with `app: "prepgo"`) returns the key that decrypts `bank.bin`, the whole bank, and opens every group, all signs, sign search, the exam, reading with answers, building a test from several groups and mistakes review (kept in `localStorage`; a question leaves after two correct answers in a row, as in the app). Only the camera sign scanner stays in the app. After the app's question bank is synced, rebuild both with `PREPGO_CONTENT_KEY=<key> tools/prepgo-free.py <DrivePrep checkout>`, using the same key as the Worker's `PREPGO_CONTENT_KEY` secret. Never commit the key.
 
 ## Deploy
 
