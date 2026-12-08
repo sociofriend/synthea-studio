@@ -469,3 +469,13 @@ button.btn-ghost { background: none; color: var(--pearl); }
 .try-tag-pulse { --t: var(--violet); } .try-tag-aria { --t: var(--nacre); }
 @media (max-width: 560px) { .try-parts { grid-template-columns: 1fr; } .try-part svg { grid-row: span 1; } .try-part span { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .try-layer-name { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 6px 10px; } .try-tag { margin: 0; } }
+/* The grid's playhead: the column that sounds now, and its notes, light up */
+.try-cells button { transition: background .18s, border-color .18s, box-shadow .18s, transform .18s var(--ease); }
+.try-cells button.now { background: color-mix(in srgb, var(--n) 20%, var(--graphite-2)); border-color: color-mix(in srgb, var(--n) 70%, var(--line)); }
+.try-cells button.on.now { background: color-mix(in srgb, var(--n) 70%, #fff); transform: scale(1.12); box-shadow: 0 0 16px var(--n), 0 0 0 1px color-mix(in srgb, var(--n) 60%, #fff); transition-duration: .05s; }
+@media (prefers-reduced-motion: reduce) { .try-cells button, .try-cells button.on.now { transition: none; transform: none; } }
+/* A part's first pattern, shown before it is on the board */
+.try-preview-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px; }
+.try-preview-bar span { color: var(--soft); font-size: 14px; }
+.try-preview-bar .btn-ghost { min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--violet); color: var(--soft); font: 600 14px var(--f-body); cursor: pointer; }
+.try-pattern.preview { border-style: dashed; }

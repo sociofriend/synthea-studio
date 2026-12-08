@@ -2,7 +2,7 @@
    smoothing as in LayerVoice.swift), a shared sample clock, and two stereo outputs: dry and the reverb send (Depth). */
 import { Music, SCALES, LADDERS, MOODS, STEPS } from "./dsp.js";
 import { NoiseGenerator, DroneGenerator, CreatureGenerator } from "./textures.js";
-import { StrikeGenerator, InstrumentGenerator, StrikePool, PluckPool } from "./instruments.js";
+import { StrikeGenerator, InstrumentGenerator, StrikePool, PluckPool, SustainPool } from "./instruments.js";
 import { DrumGenerator } from "./drums.js";
 
 const KIND = {
@@ -51,7 +51,7 @@ class LayerVoice {
 
 class Engine extends AudioWorkletProcessor {
   constructor() { super(); this.voices = []; this.g = { mood: "bright", root: 0, tempo: 72, blocks: 16, fade: 0, seeks: 0 }; this.fadeTarget = 0; this.clock = 0; this.L = new Float32Array(128); this.R = new Float32Array(128); this.report = 0;
-    this.live = { piano: new StrikePool(sampleRate), pluck: new PluckPool(sampleRate), drums: new DrumGenerator(sampleRate) };
+    this.live = { piano: new StrikePool(sampleRate), pluck: new PluckPool(sampleRate), held: new SustainPool(sampleRate), drums: new DrumGenerator(sampleRate) };
     this.port.onmessage = e => this.on(e.data); }
   on(m) {
     if (m.type === "play") { const c = m.composition; Object.assign(this.g, { mood: c.mood, root: c.root, tempo: c.tempo, blocks: c.blocks }); this.clock = 0; this.g.seeks++;
@@ -59,6 +59,7 @@ class Engine extends AudioWorkletProcessor {
     else if (m.type === "update") { const c = m.composition; Object.assign(this.g, { mood: c.mood, root: c.root, tempo: c.tempo, blocks: c.blocks }); c.layers.forEach((L, i) => { if (this.voices[i]) { this.voices[i].L = L; this.voices[i].cells = new Set(L.cells.map(Number)); } }); }
     else if (m.type === "stop") this.fadeTarget = 0;
     else if (m.type === "strike") this.live.piano.strike(Music.frequency(m.midi), m.velocity ?? .8, m.pan ?? 0, m.instrument || "piano", m.tone ?? .5, m.sustain ?? 1.2);
+    else if (m.type === "hold") this.live.held.start(Music.frequency(m.midi), m.velocity ?? .8, m.pan ?? 0, m.instrument, m.tone ?? .5, Math.trunc(sampleRate * (m.seconds ?? 1.5)));
     else if (m.type === "pluck") this.live.pluck.pluck(Music.frequency(m.midi), m.velocity ?? .8, m.pan ?? 0, m.tone ?? .5, m.ring ?? .5);
     else if (m.type === "drum") { const iv = SCALES[Math.max(0, MOODS.indexOf(m.mood || "calm"))]; this.live.drums.hit(m.row, m.velocity ?? 1, { kit: m.kit || "classic", tone: m.tone ?? .5, pitchRatio: 1, root: m.root || 0, third: iv.includes(4) ? 4 : 3, character: 0 }); }
   }
@@ -68,7 +69,7 @@ class Engine extends AudioWorkletProcessor {
     this.g.fade += (this.fadeTarget - this.g.fade) * (1 - Math.exp(-n / (sampleRate * .6)));
     for (const v of this.voices) { v.render(n, L, R, this.g, this.clock); const d = Math.min(Math.max(v.L.depth, 0), 1);
       for (let i = 0; i < n; i++) { dL[i] += L[i] * (1 - d); dR[i] += R[i] * (1 - d); wL[i] += L[i] * d; wR[i] += R[i] * d; } }
-    L.fill(0); R.fill(0); this.live.piano.render(n, L, R); this.live.pluck.render(n, L, R); this.live.drums.renderVoices(n, L, R, 0);
+    L.fill(0); R.fill(0); this.live.piano.render(n, L, R); this.live.pluck.render(n, L, R); this.live.held.render(n, L, R); this.live.drums.renderVoices(n, L, R, 0);
     for (let i = 0; i < n; i++) { dL[i] += L[i] * .65; dR[i] += R[i] * .65; wL[i] += L[i] * .35; wR[i] += R[i] * .35; }
     this.clock += n;
     if ((this.report += n) >= sampleRate / 30) { this.report = 0; const spb = sampleRate * 240 / Math.max(this.g.tempo, 1);
