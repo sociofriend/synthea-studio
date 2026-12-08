@@ -214,7 +214,10 @@
     if (except !== "hero") stopHeroSound();
     if (except !== "lanes") stopLanesSound();
     if (except !== "live") stopLiveSounds();
+    if (except !== "try") document.dispatchEvent(new CustomEvent("aethea:stop-try"));
   }
+  // The Try section (try/try.js) plays through its own engine: one sound source at a time.
+  document.addEventListener("aethea:play-try", () => stopAllSound("try"));
 
   // ---------- Hero sky: Aethéa logo note (pearl, stem, 3 flowing flag ribbons), orbit, hanging pearls ----------
   const sky = document.getElementById("sky");
