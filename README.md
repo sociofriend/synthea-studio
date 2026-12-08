@@ -51,6 +51,7 @@ css/
   tokens.css               colour, type, space and motion tokens, both appearances
   base.css                 reset, typography, layout primitives
   components.css           navigation, buttons, chips, swatches, toast, lightbox
+  doc.css                  app document pages (support, privacy, terms)
   sections.css             page sections, in page order
 js/
   app.js                   composition root
@@ -58,12 +59,17 @@ js/
   core/storage.js          best-effort preference storage
   core/tabs.js             ARIA tab behaviour shared by the code viewer and the version list
   model/content.js         data behind the interactive parts: palette, versions, contact
-  viewmodels/              appearance, selection (any tab list), toast
-  views/                   hero, appearance switch, palette, code, evolution, gallery, pronunciation, contact, toast
+  viewmodels/              ambience (Calm Ocean), appearance, selection (any tab list), toast
+  views/                   hero, ambience and appearance toggles, palette, evolution, gallery, pronunciation, contact, toast
   render/pearl.js          the Synthetic Pearl renderer
   audio/                   Calm Ocean: AudioWorklet port of Aethéa's generators, and the mix around it
 native/Synthea/            the pearl in SwiftUI: Views, ViewModels, Rendering
+js/unlock.js               web access codes shared by the app pages
 tools/highlight-swift.py   refreshes the highlighted Swift in index.html from native/
+tools/build-docs.py        builds app support, privacy and terms pages from tools/docs-src/*.md
+tools/prepgo-free.py       rebuilds prep-and-go/ free content from a DrivePrep checkout
+tools/aethea_*.py          read Aethéa's melodies and courses from the app's sources for the web player
+aethea/, prep-and-go/      app sites; sanivo/, my-clean-mac/, kill-the-cockroach/: document pages
 assets/
   img/                     production assets from the identity kit (WebP)
   icons/                   favicon, touch icon, app icons

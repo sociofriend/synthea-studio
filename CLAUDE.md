@@ -1,6 +1,6 @@
 # Synthéa studio site
 
-Static site (semantic HTML, CSS, native ES modules, no build step) served by GitHub Pages from `main`.
+Static site (semantic HTML, CSS, native ES modules, no build step) served by Cloudflare Pages from `main` at https://syntheastudio.com.
 What it is and how it is engineered: `README.md`.
 
 ## Code map (read first)
@@ -14,3 +14,7 @@ SHA-256 prefix, one-line purpose, types, imports, project types it uses; `+T` = 
    the change. Fix a `purpose` by hand when a file's role changes; new files with no header comment are listed.
 4. Everything in the repo is published by Pages, the map included: keep secrets out of purposes.
 - Structure questions (who uses what, dependencies): ask the graphify MCP (`.mcp.json`; graph in git-ignored `graphify-out/`). Re-run `graphify` after big changes.
+
+## README
+
+Update `README.md` when a change affects features, setup, architecture or public API, in the same commit or PR.
