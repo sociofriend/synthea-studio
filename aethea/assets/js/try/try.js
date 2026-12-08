@@ -16,7 +16,7 @@ const $ = (sel, el = root) => el.querySelector(sel);
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 
 let data, lists, defaults, lang = "en", access = unlocked(APP);
-const state = { tab: "listen", list: 0, source: null, playing: null, mood: "bright", layers: [], selected: -1, max: false };
+const state = { inst: "piano", tab: "listen", list: 0, source: null, playing: null, mood: "bright", layers: [], selected: -1, max: false };
 
 // ---------- Words: the app's own translations for its names, the site's i18n for the section's words ----------
 const app = en => (lang !== "en" && data?.i18n[lang]?.[en]) || en;
@@ -102,6 +102,7 @@ function render() {
   pb.setAttribute("aria-pressed", String(!!state.source));
   $(".try-body").innerHTML = { listen: listenView, create: createView, learn: learnView }[state.tab]();
   if (state.tab === "create") { root.querySelectorAll(".try-shelf canvas, .try-layer canvas").forEach(c => paintSound(c, c.dataset.kind, 0)); }
+  if (state.tab === "learn") mountInstrument();
   renderCode(); loop();
 }
 
@@ -148,8 +149,13 @@ function gridView(l) {
 }
 
 function learnView() {
-  return `<p class="try-note"><b>${esc(ui("try.learnFree", "The first pages of every course are free in the app."))}</b> ${esc(ui("try.learnPlay", "Play the piano right here."))}</p>
-  ${pianoView()}
+  const insts = [["piano", "Piano"], ["guitar", "Guitar"], ["dhol", "Dhol"], ["tongue", "Tongue Drum"]];
+  const hint = { piano: ui("try.pianoHint", "Tap the keys, or press A to K on your keyboard."), guitar: ui("try.guitarHint", "Tap a string, or drag across them to strum. Higher up the neck sounds higher. Drag the wood to turn it."),
+    dhol: ui("try.dholHint", "The middle plays Dum, the skin Slap and Tak, the hoop Tik. Drag around it to turn it."), tongue: ui("try.tongueHint", "Tap a petal. The big ones are low, the small ones are high.") }[state.inst];
+  return `<p class="try-note"><b>${esc(ui("try.learnFree", "The first pages of every course are free in the app."))}</b> ${esc(ui("try.learnPlay", "Play the instruments right here."))}</p>
+  <div class="try-chips" role="group" aria-label="${esc(ui("try.instruments", "Instruments"))}">${insts.map(([k, en]) => `<button type="button" aria-pressed="${k === state.inst}" data-inst="${k}">${esc(app(en))}</button>`).join("")}</div>
+  <div class="try-inst try-inst-${state.inst}">${state.inst === "piano" ? pianoView() : state.inst === "tongue" ? `<canvas aria-label="${esc(app("Tongue Drum"))}"></canvas>` : `<div class="try-3d" aria-label="${esc(app(state.inst === "guitar" ? "Guitar" : "Dhol"))}"></div>`}</div>
+  <p class="try-hint">${esc(hint)}</p>
   ${data.families.map(f => `<div class="try-family"><h3>${esc(app(f.title))}</h3><p>${esc(app(f.tagline))}</p>${f.courses.map(id => { const c = data.courses[id], k = freeCount(c.pages);
     return `<button type="button" class="try-course" data-course="${id}"><b>${esc(app(c.title))}</b><small>${esc(app(c.subtitle))}</small>
       <span class="try-meter">${esc(access ? ui("try.allPages", "{n} pages", { n: c.pages }) : ui("try.freePages", "{k} of {n} pages free", { k, n: c.pages }))}<i style="--p:${access ? 1 : k / c.pages}"></i></span></button>`; }).join("")}</div>`).join("")}`;
@@ -167,6 +173,19 @@ function strike(midi, el) {
   document.dispatchEvent(new CustomEvent("aethea:play-try"));
   player.send({ type: "strike", midi, instrument: "piano", velocity: .8, tone: .5, sustain: 1.2 }).catch(e => console.error("try: piano", e));
   if (el) { el.classList.add("down"); setTimeout(() => el.classList.remove("down"), 180); }
+}
+
+// The guitar, dhol and tongue drum load only when picked (the 3D ones bring three.js).
+let mounted = null;
+const live = msg => { document.dispatchEvent(new CustomEvent("aethea:play-try")); player.send(msg).catch(e => console.error("try: instrument", e)); };
+async function mountInstrument() {
+  mounted?.stage?.dispose(); mounted = null;
+  const k = state.inst, host = $(".try-inst"); if (!host || k === "piano") return;
+  try {
+    if (k === "tongue") mounted = (await import("./tongue.js")).mountTongue($("canvas", host), row => live({ type: "drum", row, kit: "tongueDrum", mood: "calm", root: 0 }));
+    else if (k === "guitar") mounted = (await import("./guitar3d.js")).mountGuitar($(".try-3d", host), midi => live({ type: "pluck", midi, velocity: .8 }));
+    else mounted = (await import("./dhol3d.js")).mountDhol($(".try-3d", host), row => live({ type: "drum", row, kit: "dhol", mood: "calm", root: 0 }));
+  } catch (e) { console.error("try: instrument", e); host.textContent = ui("try.no3d", "This browser can't show the 3D instrument."); }
 }
 
 const cssTint = k => { const c = tint(k); return `rgb(${c.map(v => Math.round(v * 255)).join(",")})`; };
@@ -218,6 +237,7 @@ function onClick(e) {
   const t = e.target.closest("button, a"); if (!t || !root.contains(t)) return;
   const d = t.dataset;
   if (d.tab) { state.tab = d.tab; render(); }
+  else if (d.inst) { state.inst = d.inst; render(); }
   else if (d.list) { state.list = +d.list; render(); }
   else if (d.melody) { const m = lists[state.list].melodies[+d.melody];
     if (state.source === "listen" && state.playing?.melody === m) stop(); else { play(m, "listen", app(m.name)); render(); } }
