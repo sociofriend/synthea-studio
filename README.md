@@ -96,7 +96,7 @@ ES modules need to be served over HTTP; they won't load from `file://`.
 
 `aethea/` and `prep-and-go/` are the app sites (copied from the apps' old `gh-pages` branches). `sanivo/`, `my-clean-mac/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md`. `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
 
-`aethea/` follows the visitor's light or dark system look, live, until they pick one with the header button (saved as `aethea.appearance` only while it differs from the system). Its pages declare `color-scheme: light dark` in the HTML and on `:root`, so Safari's Adaptive Dark Mode leaves them alone; keep that declaration static.
+`aethea/` follows the visitor's light or dark system look, live, until they pick one with the header button (saved as `aethea.appearance` only while it differs from the system). Every page with both looks (home, `aethea/`, `prep-and-go/`) declares `color-scheme: light dark` statically, in the HTML or on `:root`, so Safari's Adaptive Dark Mode leaves it alone; keep that declaration static and let `body` carry the chosen look.
 
 ## Prep&Go web content
 
