@@ -1,8 +1,8 @@
 {"version": 1, "files": {
 ".mcp.json": {"sha256": "01d15480fc9cf196", "purpose": "Project MCP servers for Claude Code: graphify (code graph from graphify-out/graph.json)."},
 "404.html": {"sha256": "e3dbae32aba648eb", "purpose": "Not-found page."},
-"CLAUDE.md": {"sha256": "45a740612c2b8b8b", "purpose": "Synthéa studio site"},
-"README.md": {"sha256": "90d3ff96e96e8f67", "purpose": "What the site shows, how it is engineered (no build step, MVVM, pearl, sound) and how to run it."},
+"CLAUDE.md": {"sha256": "f29f2a62f5696fc6", "purpose": "Synthéa studio site"},
+"README.md": {"sha256": "f4a25f9fa877855b", "purpose": "What the site shows, how it is engineered (no build step, MVVM, pearl, sound) and how to run it."},
 "aethea/404.html": {"sha256": "6d7b26e226700ae7", "purpose": "Not found · Aethéa"},
 "aethea/assets/css/site.css": {"sha256": "c8fe240fea76decc", "purpose": "Aethéa site: Synthéa \"Quiet Futurism\" on obsidian."},
 "aethea/assets/js/giveaway.js": {"sha256": "4d1b066203671410", "purpose": "Free-month giveaway form."},
