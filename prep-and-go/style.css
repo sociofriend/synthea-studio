@@ -53,6 +53,11 @@ nav {
 @media (prefers-color-scheme: dark) {
   .logo-icon { background-image: url('icon-dark.png'); }
 }
+.home { display: grid; place-items: center; width: 44px; height: 44px; padding-inline-end: 10px; margin-inline-end: 6px; border-inline-end: 1px solid var(--line); flex-shrink: 0; }
+.home:hover { opacity: .8; }
+.home img { width: 30px; height: 30px; }
+.home .on-dark { display: none; }
+@media (prefers-color-scheme: dark) { .home .on-dark { display: block; } .home .on-light { display: none; } }
 .nav-links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
 .nav-links a:hover { color: var(--ink); }
