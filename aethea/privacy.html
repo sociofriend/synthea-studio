@@ -6,10 +6,12 @@
 <title>Privacy Policy · Aethéa</title>
 <meta name="description" content="Aethéa Privacy Policy: Aethéa for Mac, iPhone and iPad.">
 <meta name="theme-color" content="#090B10">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>(function(){try{var t=localStorage.getItem("aethea.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(_){}})();</script>
+<script>/* Follow the system look until the visitor picks one with the toggle. */
+(function(){var t;try{t=localStorage.getItem("aethea.appearance");}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;var m=document.querySelector("meta[name=theme-color]");if(m)m.content=t==="light"?"#F5F6FA":"#090B10";})();</script>
 </head>
 <body data-doc="privacy">
 <a class="skip" href="#main" data-i="nav.skip">Skip to content</a>

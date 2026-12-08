@@ -5,7 +5,7 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const LANGS = ["en", "ru", "hy"];
   const KEY = "aethea.lang";
-  const THEME_KEY = "aethea.theme";
+  const THEME_KEY = "aethea.appearance"; // only set while the visitor's pick differs from the system look
   let currentLang = "en";
 
   // ---------- Language ----------
@@ -74,9 +74,12 @@
     });
   })();
 
-  // ---------- Light / Dark theme ----------
+  // ---------- Light / Dark theme: follows the system, live, until the visitor picks one ----------
   const themeBtn = document.getElementById("themeToggle");
   const themeMeta = document.querySelector("meta[name=theme-color]");
+  const systemLight = matchMedia("(prefers-color-scheme: light)");
+  const systemTheme = () => systemLight.matches ? "light" : "dark";
+  const savedTheme = () => { try { const t = localStorage.getItem(THEME_KEY); return t === "light" || t === "dark" ? t : null; } catch (_) { return null; } };
   const getTheme = () => document.documentElement.dataset.theme === "light" ? "light" : "dark";
   function syncThemeLabel() {
     if (!themeBtn) return;
@@ -90,14 +93,21 @@
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
     if (themeMeta) themeMeta.content = t === "light" ? "#F5F6FA" : "#090B10";
-    try { localStorage.setItem(THEME_KEY, t); } catch (_) {}
     syncThemeLabel();
+    dispatchEvent(new Event("aethea:theme"));
     dispatchEvent(new Event("resize"));
   }
   if (themeBtn) {
-    themeBtn.addEventListener("click", () => applyTheme(getTheme() === "light" ? "dark" : "light"));
+    themeBtn.addEventListener("click", () => {
+      const t = getTheme() === "light" ? "dark" : "light";
+      // Picking the system's own look goes back to following the system.
+      try { if (t === systemTheme()) localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch (_) {}
+      applyTheme(t);
+    });
   }
-  applyTheme(getTheme());
+  systemLight.addEventListener("change", () => { if (!savedTheme()) applyTheme(systemTheme()); });
+  try { localStorage.removeItem("aethea.theme"); } catch (_) {} // old key: it was saved on every visit, not only on a pick
+  applyTheme(savedTheme() || systemTheme());
   applyLang(pickLang());
   // Legal pages repeat section ids per language: jump to the one in the visible article (e.g. privacy.html#giveaway).
   if (/^#[\w-]+$/.test(location.hash)) {
@@ -755,9 +765,10 @@
         ctx.restore();
       }
       ctx.font = `700 ${Math.max(12, h * 0.052)}px Manrope, system-ui, sans-serif`; ctx.textAlign = "center";
-      ctx.fillStyle = dumAge < 0.4 ? "#ffd99b" : "rgba(246,247,251,.68)";
+      const light = getTheme() === "light", idle = light ? "rgba(12,17,27,.62)" : "rgba(246,247,251,.68)";
+      ctx.fillStyle = dumAge < 0.4 ? (light ? "#B4641C" : "#ffd99b") : idle;
       ctx.fillText("Dum", dumX, h * 0.94);
-      ctx.fillStyle = takAge < 0.4 ? "#9ccbff" : "rgba(246,247,251,.68)";
+      ctx.fillStyle = takAge < 0.4 ? (light ? "#2B6CB0" : "#9ccbff") : idle;
       ctx.fillText("Tak", takX, h * 0.94);
       return ripples.length > 0 || Math.min(dumAge, takAge) < 1.0;
     }
@@ -841,7 +852,9 @@
       const r = cv.getBoundingClientRect(); userUntil = now() + 3;
       inst.tapAt(e.clientX - r.left, e.clientY - r.top, r.width, r.height); kick();
     });
-    new ResizeObserver(() => { const { ctx, w, h } = fit(cv); inst.draw(ctx, w, h, now()); }).observe(cv);
+    const redraw = () => { const { ctx, w, h } = fit(cv); inst.draw(ctx, w, h, now()); };
+    new ResizeObserver(redraw).observe(cv);
+    addEventListener("aethea:theme", redraw);
     whenVisible(host, v => {
       visible = v;
       if (v && !reduceMotion && !timer) timer = setInterval(() => { if (now() < userUntil) return; const n = inst.step(); if (n) play(host, n.kind, n.hz); }, INST[kind].ms);

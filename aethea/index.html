@@ -6,6 +6,7 @@
 <title>Aethéa · Listen, create and learn music</title>
 <meta name="description" data-i-content="meta.desc" content="Aethéa is three music rooms in one app for Mac, iPhone and iPad: listen to calm, endless music, make your own songs layer by layer, and learn music with 15 playful courses.">
 <meta name="theme-color" content="#090B10">
+<meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Aethéa · Listen, create and learn music">
 <meta property="og:description" content="Listen to endless music, make your own songs layer by layer, and learn music through play. On Mac, iPhone and iPad.">
 <meta property="og:image" content="assets/img/listen-mac.webp">
@@ -14,7 +15,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<script>(function(){try{var t=localStorage.getItem("aethea.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(_){}})();</script>
+<script>/* Follow the system look until the visitor picks one with the toggle. */
+(function(){var t;try{t=localStorage.getItem("aethea.appearance");}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;var m=document.querySelector("meta[name=theme-color]");if(m)m.content=t==="light"?"#F5F6FA":"#090B10";})();</script>
 <script data-legacy>/* Old links (index.html#contact, #subscriptions) from the first site keep working. */
 (function () { var m = { contact: "privacy.html#contact", subscriptions: "terms.html#subscriptions" }[location.hash.slice(1)]; if (m) location.replace(m); })();</script>
 </head>

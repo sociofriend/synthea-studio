@@ -42,7 +42,8 @@
   --syn-com: #7D869E;
   --syn-attr: #D9A6F2;
   --syn-mem: #A5D8CF;
-  color-scheme: dark;
+  /* Both looks declared up front, so Safari's Adaptive Dark Mode leaves the page alone; body carries the chosen one. */
+  color-scheme: light dark;
 
   /* type */
   --f-wordmark: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -98,7 +99,6 @@
     --syn-com: #6B7489;
     --syn-attr: #8A3FAE;
     --syn-mem: #2F6F66;
-    color-scheme: light;
   }
 }
 
@@ -131,5 +131,8 @@
   --syn-com: #6B7489;
   --syn-attr: #8A3FAE;
   --syn-mem: #2F6F66;
-  color-scheme: light;
 }
+
+body { color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) body { color-scheme: light; } }
+:root[data-theme="light"] body { color-scheme: light; }
