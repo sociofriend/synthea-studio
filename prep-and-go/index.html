@@ -61,6 +61,18 @@
           </span>
         </div>
         <ol id="groupList"></ol>
+        <div class="build" id="buildBar" hidden>
+          <div class="build-head"><b data-i18n="build.h">Ստեղծել թեստ</b><small id="buildSelected"></small></div>
+          <small class="muted" data-i18n="build.sub">Ընտրեք խմբերը ցանկում, ապա սկսեք</small>
+          <div class="build-row">
+            <button type="button" class="link-btn" id="buildAll" data-i18n="build.selectAll">Ընտրել բոլորը</button>
+            <button type="button" class="link-btn" id="buildNone" data-i18n="build.clear">Մաքրել</button>
+          </div>
+          <label class="build-row"><span data-i18n="build.count">Հարցերի քանակը</span>
+            <select id="buildCount"><option value="20">20</option><option value="40">40</option><option value="0" data-i18n="build.all">Բոլորը</option></select>
+          </label>
+          <button type="button" class="btn" id="buildStart" data-i18n="build.start">Սկսել թեստը</button>
+        </div>
       </section>
       <article class="panel question" aria-live="polite">
         <div class="q-meta"><span id="qGroup"></span><span id="qOf"></span></div>
@@ -77,11 +89,15 @@
     </div>
 
     <div id="signs" role="tabpanel" aria-labelledby="tabSigns" hidden>
+      <div class="find" id="findBox" hidden>
+        <label for="signSearch" data-i18n="find.h">Գտնել նշան</label>
+        <input type="search" id="signSearch" autocomplete="off" data-i18n-placeholder="find.ph">
+      </div>
       <div class="chips" id="signCats"></div>
       <ul class="sign-grid" id="signGrid"></ul>
     </div>
 
-    <h3 data-i18n="onlyApp">Միայն հավելվածում</h3>
+    <h3 id="toolsTitle" data-i18n="onlyApp">Միայն հավելվածում</h3>
     <div class="app-only" id="appOnly"></div>
 
     <section class="panel redeem" aria-labelledby="redeemTitle" id="redeem">

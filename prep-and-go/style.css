@@ -256,3 +256,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .redeem .btn-ghost { text-align: center; text-decoration: none; color: var(--ink); background: transparent; }
 .result { font-size: 22px; font-weight: 700; }
 .result.ok { color: #1a7f45; } .result.bad { color: #c2410c; }
+.group-row { display: flex; align-items: center; }
+.group-row .group { flex: 1; min-width: 0; }
+.group-row input { width: 20px; height: 20px; margin-inline-start: 14px; flex: none; accent-color: var(--amber); cursor: pointer; }
+.build { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.build-head { display: flex; justify-content: space-between; gap: 8px; }
+.build-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; }
+.build-row .link-btn { min-height: 32px; padding: 0; font-size: 14px; }
+.build select { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; min-height: 32px; }
+.build .btn { border: 0; cursor: pointer; min-height: 44px; }
+.find { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.find label { font-weight: 600; }
+.find input { font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+.result.info { color: var(--ink); font-size: 17px; font-weight: 600; }

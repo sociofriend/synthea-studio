@@ -1,16 +1,18 @@
 // Prep&Go page: language switch and the "Try it" section. Free content mirrors the app's EntitlementManager
-// (group 1 of each category, first 5 signs per category); a web access code decrypts the whole bank (bank.bin).
+// (group 1 of each category, first 5 signs per category); a web access code decrypts the whole bank (bank.bin)
+// and opens what the app adds: every group, all signs, exam, read with answers, build a test, mistakes review, sign search.
 import { LANGS, RTL, LANG_NAMES, STRINGS } from './strings.js';
 
 /** App Store Connect "Apple ID" of Prep&Go. Empty until the app is live: links then read "Coming soon". */
 const APPLE_ID = '';
 const APP = 'prepgo';
-const EXAM_SIZE = 20, EXAM_PASS = 18;
+const EXAM_SIZE = 20, EXAM_PASS = 18, FIXED_AFTER = 2, SEARCH_LIMIT = 60;
+const MISTAKES_KEY = 'prepgo.mistakes';
 const $ = (id) => document.getElementById(id);
 
 const state = {
   lang: pickLang(), cat: 'ABC', group: 0, index: 0, picked: null, signCat: 0, showAnswers: false,
-  data: null, full: null, unlock: null, exam: null
+  data: null, full: null, unlock: null, run: null, picks: new Set(), query: ''
 };
 let unlockModule = null;
 
@@ -32,8 +34,27 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const lockIcon = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.classList.add('lock'); s.innerHTML = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'; return s; };
 const groupId = (cat, g) => `${cat}-${String(g + 1).padStart(2, '0')}`;
 const isOpen = (g) => g === 0 || !!state.full;
-const questions = () => (state.full ?? state.data).questions[groupId(state.cat, state.group)];
+const bank = () => (state.full ?? state.data).questions;
+const questions = () => bank()[groupId(state.cat, state.group)];
 const signCategories = () => (state.full ?? state.data).signCategories;
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/** Tags every question with its group id, so a mixed test or a mistake can name it. */
+const tagGroups = (qs) => { Object.entries(qs).forEach(([g, list]) => list.forEach((q) => { q.g = g; })); };
+const qKey = (q) => `${q.g}#${q.n}`;
+
+// ---- mistakes: wrong answers stay until answered correctly twice in a row (as in the app) ----
+function loadMistakes() { try { return JSON.parse(localStorage.getItem(MISTAKES_KEY) || '{}'); } catch { return {}; } }
+function saveMistakes(m) { try { localStorage.setItem(MISTAKES_KEY, JSON.stringify(m)); } catch (err) { console.warn('prepgo: mistakes not saved', err); } }
+function recordAnswer(q, correct) {
+  const m = loadMistakes(), k = qKey(q);
+  if (!correct) m[k] = 0;
+  else if (k in m) { m[k] += 1; if (m[k] >= FIXED_AFTER) delete m[k]; }
+  saveMistakes(m);
+}
+function mistakeQuestions() {
+  const m = loadMistakes(), all = bank();
+  return Object.keys(m).map((k) => { const [g, n] = k.split('#'); return all[g]?.find((q) => q.n === Number(n)); }).filter(Boolean);
+}
 
 // ---- static copy ----
 function applyCopy() {
@@ -43,6 +64,7 @@ function applyCopy() {
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
   document.querySelectorAll('[data-i18n-content]').forEach((n) => n.setAttribute('content', t(n.dataset.i18nContent)));
   document.querySelectorAll('[data-i18n-aria]').forEach((n) => n.setAttribute('aria-label', t(n.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((n) => n.setAttribute('placeholder', t(n.dataset.i18nPlaceholder)));
   $('langs').replaceChildren(...LANGS.map((l) => el('button', { lang: l, textContent: LANG_NAMES[l], type: 'button', onclick: () => setLang(l) })));
   $('langs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.lang === state.lang)));
 }
@@ -54,7 +76,7 @@ function setLang(l) {
   render();
 }
 
-// ---- free (or unlocked) content ----
+// ---- content ----
 function renderFacts() {
   const d = state.data;
   $('facts').replaceChildren(...[[d.total, 'fact.total'], ['10 + 10', 'fact.groups'], [d.withImage, 'fact.images'], [d.signTotal, 'fact.signs']]
@@ -68,26 +90,39 @@ function renderGroups() {
   document.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
   $('groupList').replaceChildren(...d.groups.map((g, i) => {
     const count = `${num(counts[i])} ${plural(t('questions'), counts[i])}`;
-    const open = isOpen(i), current = !state.exam && i === state.group;
+    const open = isOpen(i), current = !state.run && i === state.group;
     const b = el('button', { type: 'button', className: `group${current ? ' current' : ''}` },
       el('span', { className: 'n', textContent: num(i + 1) }),
       el('span', { className: 'g-text' }, el('b', { textContent: local(g) }), el('small', { textContent: count })),
       open ? (i === 0 && !state.full ? el('span', { className: 'pill', textContent: t('free') }) : '') : lockIcon());
     if (current) b.setAttribute('aria-current', 'true');
     if (!open) b.setAttribute('aria-label', `${t('group')} ${i + 1}. ${local(g)}. ${count}. ${t('locked')}`);
-    b.onclick = open ? () => { state.exam = null; state.group = i; state.index = 0; state.picked = null; renderGroups(); renderQuestion(); }
+    b.onclick = open ? () => { state.run = null; state.group = i; state.index = 0; state.picked = null; $('nextBtn').hidden = false; renderGroups(); renderQuestion(); }
       : () => openSheet(`${t('group')} ${num(i + 1)} · ${local(g)}`, fill(t('groupWhy'), { n: num(counts[i]) }));
-    return el('li', {}, b);
+    if (!state.full) return el('li', {}, b);
+    const pick = el('input', { type: 'checkbox', checked: state.picks.has(i) });
+    pick.setAttribute('aria-label', `${t('build.pick')}: ${t('group')} ${i + 1}`);
+    pick.onchange = () => { if (pick.checked) state.picks.add(i); else state.picks.delete(i); renderBuild(); };
+    return el('li', { className: 'group-row' }, pick, b);
   }));
+  renderBuild();
+}
+
+function renderBuild() {
+  $('buildBar').hidden = !state.full;
+  if (!state.full) return;
+  $('buildSelected').textContent = fill(t('build.selected'), { n: num(state.picks.size) });
+  $('buildStart').disabled = state.picks.size === 0;
 }
 
 function renderQuestion() {
-  const exam = state.exam;
-  if (exam && exam.i >= exam.list.length) return renderExamResult();
-  const list = exam ? exam.list : questions(), q = list[exam ? exam.i : state.index];
+  const run = state.run;
+  if (run && run.i >= run.list.length) return renderResult();
+  const list = run ? run.list : questions(), q = list[run ? run.i : state.index];
   const tr = q.tr[state.lang] || q.tr.hy;
-  $('qGroup').textContent = exam ? `${t('exam')} · ${state.cat}` : `${t('group')} ${num(state.group + 1)} · ${state.cat}`;
-  $('qOf').textContent = fill(t('qOf'), { a: num(exam ? exam.i + 1 : q.n), b: num(list.length) });
+  const title = run ? t(run.kind === 'exam' ? 'exam' : run.kind === 'mistakes' ? 'mistakes' : 'build.h') : `${t('group')} ${num(state.group + 1)}`;
+  $('qGroup').textContent = run && run.kind !== 'exam' ? `${title} · ${q.g}` : `${title} · ${state.cat}`;
+  $('qOf').textContent = fill(t('qOf'), { a: num(run ? run.i + 1 : q.n), b: num(list.length) });
   $('qImg').hidden = !q.img;
   if (q.img) { $('qImg').src = `q/${q.img}.webp`; $('qImg').alt = t('photo'); }
   $('qText').textContent = tr.t;
@@ -95,9 +130,9 @@ function renderQuestion() {
   $('qText').className = '';
   $('qNote').hidden = !!q.tr[state.lang];
   $('qNote').textContent = t('noTranslation');
-  $('answersToggle').hidden = !state.full || !!exam;
+  $('answersToggle').hidden = !state.full || !!run;
   $('showAnswers').checked = state.showAnswers;
-  const reveal = state.picked !== null || (state.showAnswers && !exam);
+  const reveal = state.picked !== null || (state.showAnswers && !run);
   $('answers').hidden = false;
   $('answers').replaceChildren(...tr.a.map((text, i) => {
     const st = !reveal ? '' : i === q.c ? 'ok' : i === state.picked ? 'bad' : '';
@@ -105,58 +140,87 @@ function renderQuestion() {
       el('span', { className: 'mark', textContent: st === 'ok' ? '✓' : st === 'bad' ? '✕' : num(i + 1) }),
       el('span', { className: 'a-text', textContent: text }),
       el('span', { className: 'verdict', textContent: st === 'ok' ? t('correct') : st === 'bad' ? t('wrong') : '' }));
-    b.onclick = () => { state.picked = i; if (exam && i === q.c) exam.score += 1; renderQuestion(); };
+    b.onclick = () => {
+      state.picked = i;
+      if (run && i === q.c) run.score += 1;
+      recordAnswer(q, i === q.c);
+      renderQuestion(); renderAppOnly();
+    };
     return b;
   }));
-  $('prevBtn').hidden = !!exam;
+  $('prevBtn').hidden = !!run;
   $('prevBtn').disabled = state.index === 0;
+  $('prevBtn').textContent = t('prev');
   $('nextBtn').textContent = t('next');
-  $('nextBtn').disabled = !!exam && state.picked === null;
+  $('nextBtn').disabled = !!run && state.picked === null;
 }
 
-function renderExamResult() {
-  const { score, list } = state.exam, passed = score >= EXAM_PASS;
-  $('qGroup').textContent = `${t('exam')} · ${state.cat}`;
+function renderResult() {
+  const { kind, score, list } = state.run, passed = score >= EXAM_PASS;
+  $('qGroup').textContent = t(kind === 'exam' ? 'exam' : kind === 'mistakes' ? 'mistakes' : 'build.h');
   $('qOf').textContent = '';
   $('qImg').hidden = true; $('qNote').hidden = true; $('answers').hidden = true; $('answersToggle').hidden = true;
-  $('qText').textContent = fill(t(passed ? 'exam.pass' : 'exam.fail'), { a: num(score), b: num(list.length) });
-  $('qText').className = `result ${passed ? 'ok' : 'bad'}`;
+  if (!list.length) { $('qText').textContent = t('mistakes.none'); $('qText').className = 'result info'; }
+  else if (kind === 'exam') { $('qText').textContent = fill(t(passed ? 'exam.pass' : 'exam.fail'), { a: num(score), b: num(list.length) }); $('qText').className = `result ${passed ? 'ok' : 'bad'}`; }
+  else {
+    const left = kind === 'mistakes' ? ` ${fill(t('mistakes.toFix'), { n: num(Object.keys(loadMistakes()).length) })}. ${t('mistakes.rule')}` : '';
+    $('qText').textContent = fill(t('result.score'), { a: num(score), b: num(list.length) }) + left;
+    $('qText').className = 'result info';
+  }
   $('prevBtn').hidden = false; $('prevBtn').disabled = false; $('prevBtn').textContent = t('exam.back');
-  $('nextBtn').disabled = false; $('nextBtn').textContent = t('exam.again');
+  $('nextBtn').hidden = !list.length; $('nextBtn').disabled = false; $('nextBtn').textContent = t(kind === 'exam' ? 'exam.again' : 'build.start');
 }
 
-function startExam() {
-  const pool = Object.entries(state.full.questions).filter(([id]) => id.startsWith(`${state.cat}-`)).flatMap(([, qs]) => qs);
-  const list = [];
-  while (list.length < EXAM_SIZE) { const q = pool[Math.floor(Math.random() * pool.length)]; if (!list.includes(q)) list.push(q); }
-  state.exam = { list, i: 0, score: 0 }; state.picked = null;
+/** Starts a run: an exam (20 random of the category), a built test (chosen groups), or the mistakes list. */
+function startRun(kind) {
+  let list;
+  if (kind === 'exam') list = shuffle(Object.entries(bank()).filter(([g]) => g.startsWith(`${state.cat}-`)).flatMap(([, qs]) => qs)).slice(0, EXAM_SIZE);
+  else if (kind === 'mistakes') list = shuffle(mistakeQuestions());
+  else {
+    const size = Number($('buildCount').value);
+    list = shuffle([...state.picks].flatMap((g) => bank()[groupId(state.cat, g)]));
+    if (size) list = list.slice(0, size);
+  }
+  state.run = { kind, list, i: 0, score: 0 }; state.picked = null;
+  $('nextBtn').hidden = false;
   selectTab('practice'); renderGroups(); renderQuestion();
-  $('qText').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  $('qGroup').scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 function step(delta) {
-  const exam = state.exam;
-  if (exam && exam.i >= exam.list.length) { // result screen: "New exam" / "Back to practice"
-    if (delta > 0) return startExam();
-    state.exam = null; $('prevBtn').textContent = t('prev'); state.picked = null; renderGroups(); renderQuestion(); return;
+  const run = state.run;
+  if (run && run.i >= run.list.length) { // result screen: start again / back to practice
+    if (delta > 0) return startRun(run.kind);
+    state.run = null; state.picked = null; $('nextBtn').hidden = false; renderGroups(); renderQuestion(); return;
   }
-  if (exam) exam.i += 1;
+  if (run) run.i += 1;
   else { const len = questions().length; state.index = (state.index + delta + len) % len; }
   state.picked = null; renderQuestion();
   $('qText').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
+function signTile(s) {
+  return el('li', { className: 'sign' },
+    el('img', { src: `signs/${s.n}.webp`, alt: '', width: 88, height: 88, loading: 'lazy', decoding: 'async' }),
+    el('small', { textContent: s.n, dir: 'ltr' }), el('b', { textContent: local(s.name) }));
+}
+
 function renderSigns() {
   const cats = signCategories(), c = cats[state.signCat];
+  $('findBox').hidden = !state.full;
   $('signCats').replaceChildren(...cats.map((cat, i) => {
     const b = el('button', { type: 'button', textContent: local(cat.title) });
-    b.setAttribute('aria-pressed', String(i === state.signCat));
-    b.onclick = () => { state.signCat = i; renderSigns(); };
+    b.setAttribute('aria-pressed', String(i === state.signCat && !state.query));
+    b.onclick = () => { state.signCat = i; state.query = ''; $('signSearch').value = ''; renderSigns(); };
     return b;
   }));
-  const tiles = c.signs.map((s) => el('li', { className: 'sign' },
-    el('img', { src: `signs/${s.n}.webp`, alt: '', width: 88, height: 88, loading: 'lazy', decoding: 'async' }),
-    el('small', { textContent: s.n, dir: 'ltr' }), el('b', { textContent: local(s.name) })));
+  const query = state.full ? state.query.trim().toLowerCase() : '';
+  if (query) {
+    const hits = cats.flatMap((cat) => cat.signs).filter((s) => s.n.startsWith(query) || Object.values(s.name).some((n) => n && n.toLowerCase().includes(query)));
+    $('signGrid').replaceChildren(...(hits.length ? hits.slice(0, SEARCH_LIMIT).map(signTile) : [el('li', { className: 'muted', textContent: t('find.none') })]));
+    return;
+  }
+  const tiles = c.signs.map(signTile);
   const more = c.count - c.signs.length;
   if (more > 0) {
     const lockBtn = el('button', { type: 'button', className: 'sign locked' }, lockIcon(),
@@ -168,10 +232,17 @@ function renderSigns() {
 }
 
 function renderAppOnly() {
-  const actions = state.full ? { exam: startExam, study: () => { state.showAnswers = true; selectTab('practice'); renderQuestion(); $('answersToggle').scrollIntoView({ block: 'center', behavior: 'smooth' }); } } : {};
-  $('appOnly').replaceChildren(...[['exam', 'exam.sub'], ['study', 'study.sub'], ['mistakes', 'mistakes.sub'], ['scan', 'scan.sub']].map(([h, sub]) => {
-    const b = el('button', { type: 'button', className: 'only' }, actions[h] ? '' : lockIcon(), el('span', {}, el('b', { textContent: t(h) }), el('small', { textContent: t(sub) })));
-    b.onclick = actions[h] ?? (() => openSheet(t(h), t(sub)));
+  $('toolsTitle').textContent = t(state.full ? 'tools.h' : 'onlyApp');
+  const toFix = Object.keys(loadMistakes()).length;
+  const cards = state.full ? [
+    [t('exam'), t('exam.sub'), () => startRun('exam')],
+    [t('study'), t('study.sub'), () => { state.run = null; state.showAnswers = true; $('nextBtn').hidden = false; selectTab('practice'); renderGroups(); renderQuestion(); $('answersToggle').scrollIntoView({ block: 'center', behavior: 'smooth' }); }],
+    [t('mistakes'), fill(t('mistakes.toFix'), { n: num(toFix) }), () => startRun('mistakes')],
+    [t('find.h'), `${t('find.sub')}. ${t('find.scan')}`, () => { selectTab('signs'); $('signSearch').focus(); }]
+  ] : [[t('exam'), t('exam.sub')], [t('study'), t('study.sub')], [t('mistakes'), t('mistakes.sub')], [t('scan'), t('scan.sub')]];
+  $('appOnly').replaceChildren(...cards.map(([title, sub, action]) => {
+    const b = el('button', { type: 'button', className: 'only' }, action ? '' : lockIcon(), el('span', {}, el('b', { textContent: title }), el('small', { textContent: sub })));
+    b.onclick = action ?? (() => openSheet(title, sub));
     return b;
   }));
 }
@@ -202,7 +273,9 @@ async function openBank(keyB64) {
 }
 
 async function applyUnlock(unlock) {
-  state.full = await openBank(unlock.key);
+  const full = await openBank(unlock.key);
+  tagGroups(full.questions);
+  state.full = full;
   state.unlock = unlock;
 }
 
@@ -229,7 +302,10 @@ async function submitCode(e) {
 
 function lockPage() {
   unlockModule?.lock(APP);
-  state.full = null; state.unlock = null; state.exam = null; state.showAnswers = false; state.group = 0; state.index = 0; state.picked = null;
+  Object.assign(state, { full: null, unlock: null, run: null, showAnswers: false, group: 0, index: 0, picked: null, query: '' });
+  state.picks.clear();
+  $('signSearch').value = '';
+  $('nextBtn').hidden = false;
   note(''); render();
 }
 
@@ -254,10 +330,14 @@ function bind() {
     const next = $('tabPractice').getAttribute('aria-selected') === 'true' ? 'Signs' : 'Practice';
     selectTab(next.toLowerCase()); $(`tab${next}`).focus();
   };
-  document.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { state.cat = b.dataset.cat; state.group = 0; state.index = 0; state.picked = null; state.exam = null; renderGroups(); renderQuestion(); }; });
+  document.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { Object.assign(state, { cat: b.dataset.cat, group: 0, index: 0, picked: null, run: null }); state.picks.clear(); $('nextBtn').hidden = false; renderGroups(); renderQuestion(); }; });
   $('prevBtn').onclick = () => step(-1);
   $('nextBtn').onclick = () => step(1);
   $('showAnswers').onchange = (e) => { state.showAnswers = e.target.checked; renderQuestion(); };
+  $('buildAll').onclick = () => { state.data.groups.forEach((_, i) => state.picks.add(i)); renderGroups(); };
+  $('buildNone').onclick = () => { state.picks.clear(); renderGroups(); };
+  $('buildStart').onclick = () => startRun('build');
+  $('signSearch').oninput = (e) => { state.query = e.target.value; renderSigns(); };
   $('redeemForm').onsubmit = submitCode;
   $('lockBtn').onclick = lockPage;
   $('sheetRedeem').onclick = () => { $('sheet').close(); setTimeout(() => $('redeemCode').focus(), 0); };
@@ -274,6 +354,7 @@ async function start() {
     const r = await fetch('free.json');
     if (!r.ok) throw new Error(`free.json ${r.status}`);
     state.data = await r.json();
+    tagGroups(state.data.questions);
   } catch (err) {
     console.error('prepgo: free content did not load', err);
     $('try').querySelectorAll('.practice, #signs, .seg').forEach((n) => { n.hidden = true; });
