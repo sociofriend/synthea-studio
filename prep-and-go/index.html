@@ -32,7 +32,7 @@
   </div>
 
   <div class="features">
-    <div class="card"><h3 data-i18n="c1.h">Հարցերի ամբողջական բազա</h3><p data-i18n="c1.p">roadpolice.am-ի բոլոր 2 430 պաշտոնական հարցերը՝ 20 խմբում, որոնցից 1 511-ը՝ բնօրինակ նկարով։</p></div>
+    <div class="card"><h3 data-i18n="c1.h">Հարցերի ամբողջական բազա</h3><p data-i18n="c1.p">roadpolice.am-ի բոլոր 2 430 պաշտոնական հարցերը՝ ABC և DT կարգերի 10-ական թեմատիկ խմբերում, որոնցից 1 511-ը՝ բնօրինակ նկարով։</p></div>
     <div class="card"><h3 data-i18n="c2.h">Նշանների սկաներ</h3><p data-i18n="c2.p">Ուղղեք տեսախցիկը ճանապարհային նշանին՝ այն ճանաչելու և դրա վերաբերյալ քննական հարցերը տեսնելու համար։</p></div>
     <div class="card"><h3 data-i18n="c3.h">Խելացի առաջընթաց</h3><p data-i18n="c3.p">Հետևեք թույլ թեմաներին, վերանայեք սխալները և տեսեք պատրաստվածության գնահատականը։</p></div>
     <div class="card"><h3 data-i18n="c4.h">5 լեզու</h3><p data-i18n="c4.p">Հայերեն, անգլերեն, ռուսերեն, արաբերեն և պարսկերեն։ Կարող եք փոխել ցանկացած պահի։</p></div>
@@ -42,6 +42,7 @@
     <span class="badge" data-i18n="try.badge">Անվճար՝ բրաուզերում</span>
     <h2 id="tryTitle" data-i18n="try.h">Փորձեք Prep&amp;Go-ն անվճար</h2>
     <p class="muted" data-i18n="try.lead">Լուծեք 1-ին խմբի պաշտոնական հարցերը և ծանոթացեք յուրաքանչյուր բաժնի առաջին ճանապարհային նշաններին։ Կողպեքով նշված ամեն ինչ հավելվածում է։</p>
+    <p class="unlock-bar" id="unlockBar" hidden><span id="unlockText"></span><button type="button" class="link-btn" id="lockBtn" data-i18n="lock">Հեռացնել հասանելիությունը</button></p>
     <ul class="facts" id="facts"></ul>
     <p class="source"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="source">Հիմնված է ՀՀ ճանապարհային ոստիկանության (roadpolice.am) վերջին պաշտոնապես հրապարակված տեքստերի վրա։ Թարմացվել է 2026 թ. նոյեմբերի 21-ին։</span></p>
 
@@ -66,6 +67,7 @@
         <h3 id="qText"></h3>
         <p id="qNote" class="q-note" hidden></p>
         <div id="answers" class="answers"></div>
+        <label class="answers-toggle" id="answersToggle" hidden><input type="checkbox" id="showAnswers"> <span data-i18n="study">Կարդալ պատասխաններով</span></label>
         <div class="q-actions">
           <button id="prevBtn" class="btn btn-ghost" data-i18n="prev">Նախորդ հարցը</button>
           <button id="nextBtn" class="btn" data-i18n="next">Հաջորդ հարցը</button>
@@ -85,12 +87,13 @@
       <form id="redeemForm" novalidate>
         <div>
           <h3 id="redeemTitle" data-i18n="redeem.h">Մուտքագրել կոդ</h3>
-          <label for="redeemCode" data-i18n="redeem.sub">Ունե՞ք պրոմո կոդ։ Մուտքագրեք այն</label>
+          <label for="redeemCode" data-i18n="code.sub">Ունե՞ք կոդ։ Այն կարող է բացել ամեն ինչ այս կայքում կամ հավելվածը՝ App Store-ում։</label>
           <input id="redeemCode" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="64">
         </div>
         <div>
-          <button class="btn" type="submit" data-i18n="redeem.btn">Օգտագործել App Store-ում</button>
-          <p class="small muted" id="redeemNote" role="status" data-i18n="redeem.note">Կոդը ստուգում է Apple-ը։ Այն կիրառվում է iPhone-ում կամ iPad-ում՝ ձեր Apple հաշվով։</p>
+          <button class="btn" type="submit" id="codeBtn" data-i18n="code.btn">Օգտագործել կոդը</button>
+          <a class="btn btn-ghost" id="appleRedeem" target="_blank" rel="noopener" hidden data-i18n="redeem.btn">Օգտագործել App Store-ում</a>
+          <p class="small muted" id="redeemNote" role="status" aria-live="polite"></p>
         </div>
       </form>
     </section>
