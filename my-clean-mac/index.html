@@ -40,6 +40,7 @@
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#pricing" data-i18n="nav.pricing">Free &amp; Pro</a>
       <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+      <a href="terms.html">Terms</a>
     </nav>
     <div class="nav__controls">
       <button class="icon-btn" type="button" id="appearanceToggle" aria-pressed="false" aria-label="Toggle light and dark appearance">
@@ -102,13 +103,13 @@
 
           <div class="tidy-box">
             <div class="tidy-box__stats">
-              <span data-i18n="preview.holdingLabel">In Holding Area (30-day undo)</span>
+              <span data-i18n="preview.holdingLabel">Holding Area (30-day undo)</span>
               <b id="holdingTotal">0.0 GB</b>
             </div>
-            <p id="tidyNote" class="inspector__desc" hidden data-i18n="preview.cleanedNote">Moved to Holding Area — one click restores everything.</p>
+            <p id="tidyHint" class="tidy-box__hint">Try it: moves the 4 green "Rebuilds itself" caches (35.2 GB) into the Holding Area while leaving orange items untouched.</p>
             <div class="tidy-actions">
-              <button type="button" id="tidyBtn" class="btn btn--primary" data-i18n="preview.tidyBtn">Quick Tidy safe caches</button>
-              <button type="button" id="restoreBtn" class="btn btn--ghost" hidden data-i18n="preview.restoreBtn">Restore all</button>
+              <button type="button" id="tidyBtn" class="btn btn--primary">Try Quick Tidy (35.2 GB)</button>
+              <button type="button" id="restoreBtn" class="btn btn--primary" hidden>Restore 35.2 GB from Holding Area</button>
             </div>
           </div>
         </aside>
@@ -223,7 +224,10 @@
           <h2 data-i18n="privacy.h2">100% Private. 100% On Your Mac.</h2>
           <p data-i18n="privacy.p">My Clean Mac collects no personal data, includes zero analytics or ad SDKs, requires no account, and never sends file lists or telemetry off your Mac.</p>
         </div>
-        <a class="btn btn--ghost" href="privacy.html" data-i18n="privacy.cta">Read Privacy Policy</a>
+        <div class="hero__actions">
+          <a class="btn btn--ghost" href="privacy.html" data-i18n="privacy.cta">Privacy Policy</a>
+          <a class="btn btn--ghost" href="terms.html">Terms of Use</a>
+        </div>
       </div>
     </div>
   </section>
@@ -241,6 +245,7 @@
     <span class="footer__spacer"></span>
     <a href="/" data-i18n="footer.home">Synthéa</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
     <a href="mailto:hello@syntheastudio.com" data-i18n="footer.contact">Contact</a>
   </div>
 </footer>

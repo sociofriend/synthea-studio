@@ -134,7 +134,7 @@ function renderGalaxy() {
 }
 
 function renderInspector() {
-  const dict = STRINGS[lang];
+  const dict = STRINGS.en;
   const node = NODES.find(n => n.id === selectedId);
   const tag = document.getElementById('inspectorTag');
   const title = document.getElementById('inspectorTitle');
@@ -142,28 +142,46 @@ function renderInspector() {
   const desc = document.getElementById('inspectorDesc');
   const deps = document.getElementById('inspectorDeps');
   const holdingTotal = document.getElementById('holdingTotal');
-  const tidyNote = document.getElementById('tidyNote');
+  const tidyHint = document.getElementById('tidyHint');
+  const tidyBtn = document.getElementById('tidyBtn');
   const restoreBtn = document.getElementById('restoreBtn');
 
+  const isHeld = cleaned.has(node.id);
   tag.className = `inspector__tag inspector__tag--${node.kind}`;
-  tag.textContent = node.kind === 'safe' ? dict.preview.safeTag
+  tag.textContent = isHeld ? 'In Holding Area (undoable)'
+    : node.kind === 'safe' ? dict.preview.safeTag
     : node.kind === 'caution' ? dict.preview.cautionTag : dict.preview.appTag;
   title.textContent = dict.nodes[node.id].name;
   size.textContent = `${node.gb.toFixed(1)} GB`;
-  desc.textContent = cleaned.has(node.id) ? dict.preview.cleanedNote : dict.nodes[node.id].desc;
+  desc.textContent = dict.nodes[node.id].desc;
 
   deps.innerHTML = '';
   for (const id of connectedIds(node.id)) {
     if (id === node.id) continue;
     const li = document.createElement('li');
-    li.textContent = dict.nodes[id].name;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dep-pill';
+    btn.textContent = dict.nodes[id].name;
+    btn.addEventListener('click', () => {
+      selectedId = id;
+      renderGalaxy();
+      renderInspector();
+    });
+    li.appendChild(btn);
     deps.appendChild(li);
   }
 
   const freed = [...cleaned].reduce((sum, id) => sum + NODES.find(n => n.id === id).gb, 0);
+  const hasHeld = cleaned.size > 0;
   holdingTotal.textContent = `${freed.toFixed(1)} GB`;
-  tidyNote.hidden = cleaned.size === 0;
-  restoreBtn.hidden = cleaned.size === 0;
+  if (tidyHint) {
+    tidyHint.textContent = hasHeld
+      ? `4 green caches (${freed.toFixed(1)} GB) moved to Holding Area. Orange "Your call" items were left untouched.`
+      : 'Try it: moves the 4 green "Rebuilds itself" caches (35.2 GB) into the Holding Area while leaving orange items untouched.';
+  }
+  if (tidyBtn) tidyBtn.hidden = hasHeld;
+  if (restoreBtn) restoreBtn.hidden = !hasHeld;
 }
 
 function initAppearance() {
