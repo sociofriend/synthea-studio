@@ -2,9 +2,7 @@
 // Static copy lives in index.html so the page reads fully without JavaScript.
 
 export const contact = {
-  // Set an address to turn the main call to action into an email link.
-  email: '',
-  github: 'https://github.com/sociofriend'
+  email: 'hello@syntheastudio.com'
 };
 
 export const pronunciation = {
