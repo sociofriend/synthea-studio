@@ -1,25 +1,19 @@
-# Synthéa
-
-**Concept, brand and product, designed as one system and built.**
-*Not less human. More self-defined.*
+# Lilit Avdalyan — Apple Software Developer | Synthéa
 
 Live at **https://syntheastudio.com**
 
-This is the home of Synthéa (say it *sin-THAY-uh*, /sɪnˈθeɪ.ə/). The site leads with the apps, makes a promise to clients, and shows Synthéa's own identity as a case study. Copy stays client-facing and non-technical: the site's own quality is the proof, so it shows rather than explains how things are built.
+Portfolio site for **Lilit Avdalyan**, an Apple Software Developer (iOS, iPadOS, macOS, watchOS) and founder of independent Apple app studio **Synthéa**. Designed to be calm, scannable, and privacy-first for hiring managers, tech recruiters, and Apple app users.
 
 ## What's on the page
 
 | Section | What it shows |
 |---|---|
 | Sound | The header's wave button plays *Calm Ocean* from Aethéa (ocean waves, a warm pad and wind chimes), synthesised live so it never loops or repeats. |
-| Hero | A live, code-rendered Synthetic Pearl. Its inner signal drifts slowly and follows the pointer. |
-| Work | The app portfolio (live apps with the official App Store badge, upcoming ones marked "Coming soon to the App Store", Prep&Go screenshots) and what every app gets, in plain words. The nav's Work link lands here. |
-| The promise | Four commitments a client can hold Synthéa to. |
-| Case study | The Synthéa identity, followed from concept to brand to representation. |
-| Identity system | The symbol variants, the colours (select one to copy its hex value), the type and the emblem, in both appearances. |
-| Surfaces | Production files for X, LinkedIn, GitHub, YouTube, posts, a carousel and stories, with a lightbox. |
-| Evolution | Every kit version and what changed, as an accessible tab list. |
-| Services | What Synthéa builds, and how a project runs. |
+| Hero | Lilit Avdalyan · Apple Software Developer positioning with a live, code-rendered Synthetic Pearl and direct links to Shipped Apps, LinkedIn, GitHub, and Email. |
+| Shipped on the App Store | Live Apple apps (**Aethéa** for Mac/iOS/iPad and **Sanivo Device Monitor** for iOS/Apple Watch) with direct App Store links, screenshots, and subsite links. |
+| Upcoming Releases | **Prep&Go** and **My Clean Mac**, clearly marked upcoming with links to `/prep-and-go/` and `/my-clean-mac/`. |
+| Engineering Impact | Compact 4-point summary of commercial iOS/cross-platform experience, end-to-end Apple product ownership, multi-platform craft, and team collaboration. |
+| Contact & Footer | Direct email (`lilithavdalyan@gmail.com`), LinkedIn, GitHub, and location (`Yerevan, Armenia · Open to Remote`). |
 
 ## Engineering
 
@@ -69,7 +63,7 @@ tools/highlight-swift.py   refreshes the highlighted Swift in index.html from na
 tools/build-docs.py        builds app support, privacy and terms pages from tools/docs-src/*.md
 tools/prepgo-free.py       rebuilds prep-and-go/ free content from a DrivePrep checkout
 tools/aethea_*.py          read Aethéa's melodies and courses from the app's sources for the web player
-aethea/, prep-and-go/      app sites; sanivo/, my-clean-mac/, kill-the-cockroach/: document pages
+aethea/, prep-and-go/, my-clean-mac/  app sites; sanivo/, kill-the-cockroach/: document pages
 assets/
   img/                     production assets from the identity kit (WebP)
   icons/                   favicon, touch icon, app icons
@@ -94,9 +88,9 @@ ES modules need to be served over HTTP; they won't load from `file://`.
 
 ## App sites
 
-`aethea/` and `prep-and-go/` are the app sites (copied from the apps' old `gh-pages` branches). `sanivo/`, `my-clean-mac/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md`. `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
+`aethea/`, `prep-and-go/` and `my-clean-mac/` are the app sites. `sanivo/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md` (alongside `my-clean-mac/privacy.html`). `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
 
-`aethea/` follows the visitor's light or dark system look, live, until they pick one with the header button (saved as `aethea.appearance` only while it differs from the system). Every page with both looks (home, `aethea/`, `prep-and-go/`) declares `color-scheme: light dark` statically, in the HTML or on `:root`, so Safari's Adaptive Dark Mode leaves it alone; keep that declaration static and let `body` carry the chosen look.
+`aethea/` and `my-clean-mac/` follow the visitor's light or dark system look, live, until they pick one with the header button (saved only while it differs from the system). Every page with both looks (home, `aethea/`, `prep-and-go/`, `my-clean-mac/`) declares `color-scheme: light dark` statically, in the HTML or on `:root`, so Safari's Adaptive Dark Mode leaves it alone; keep that declaration static and let `body` carry the chosen look.
 
 The Try section's "Save as MP4" makes a one-minute video of what Play would play, in the browser (`aethea/assets/js/try/export-mp4.js`): the engine renders offline with the app export's 3 s / 6 s fades, the mix is brought to -16 LUFS with true peak at or below -1.5 dBTP (`audio/loudness.js`, BS.1770), and the Listen picture is drawn frame by frame at 1920×1080, 30 fps. WebCodecs encodes H.264 with AAC (Opus where the browser has no AAC encoder) and the vendored `mp4-muxer` (MIT) writes the file. The button is hidden where WebCodecs is missing.
 
