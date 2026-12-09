@@ -1,19 +1,19 @@
-# Lilit Avdalyan — Apple Software Developer | Synthéa
+# Synthéa — Apple Software Engineering
 
 Live at **https://syntheastudio.com**
 
-Portfolio site for **Lilit Avdalyan**, an Apple Software Developer (iOS, iPadOS, macOS, watchOS) and founder of independent Apple app studio **Synthéa**. Designed to be calm, scannable, and privacy-first for hiring managers, tech recruiters, and Apple app users.
+Apple software engineering portfolio for **Synthéa** (iOS, iPadOS, macOS, watchOS) — calm, scannable, and privacy-first.
 
 ## What's on the page
 
 | Section | What it shows |
 |---|---|
 | Sound | The header's wave button plays *Calm Ocean* from Aethéa (ocean waves, a warm pad and wind chimes), synthesised live so it never loops or repeats. |
-| Hero | Lilit Avdalyan · Apple Software Developer positioning with a live, code-rendered Synthetic Pearl and direct links to Shipped Apps, LinkedIn, GitHub, and Email. |
+| Hero | Apple Software Engineering positioning with a live, code-rendered Synthetic Pearl and direct links to Shipped Apps, LinkedIn, GitHub, and Contact. |
 | Shipped on the App Store | Live Apple apps (**Aethéa** for Mac/iOS/iPad and **Sanivo Device Monitor** for iOS/Apple Watch) with direct App Store links, screenshots, and subsite links. |
 | Upcoming Releases | **Prep&Go** and **My Clean Mac**, clearly marked upcoming with links to `/prep-and-go/` and `/my-clean-mac/`. |
 | Engineering Impact | Compact 4-point summary of commercial iOS/cross-platform experience, end-to-end Apple product ownership, multi-platform craft, and team collaboration. |
-| Contact & Footer | Direct email (`lilithavdalyan@gmail.com`), LinkedIn, GitHub, and location (`Yerevan, Armenia · Open to Remote`). |
+| Contact & Footer | Direct emails (`hello@syntheastudio.com`, `lilitavdalyan@yahoo.com`), LinkedIn, GitHub, and location (`Yerevan, Armenia`). |
 
 ## Engineering
 
