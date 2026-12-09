@@ -23,40 +23,16 @@ const EDGES = [
   ['safari', 'webcache'], ['derived', 'webcache']
 ];
 
-const LANGS = ['en', 'ru', 'hy'];
-let lang = detectLang();
+const lang = 'en';
 let selectedId = 'derived';
 const cleaned = new Set();
-
-function detectLang() {
-  const param = new URLSearchParams(location.search).get('lang');
-  if (LANGS.includes(param)) return param;
-  try {
-    const saved = localStorage.getItem('mycleanmac.lang');
-    if (LANGS.includes(saved)) return saved;
-  } catch {}
-  const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
-  return LANGS.includes(nav) ? nav : 'en';
-}
 
 function getValue(obj, path) {
   return path.split('.').reduce((acc, k) => (acc ? acc[k] : undefined), obj);
 }
 
-function applyLang(next) {
-  lang = LANGS.includes(next) ? next : 'en';
-  document.documentElement.lang = lang;
-  try { localStorage.setItem('mycleanmac.lang', lang); } catch {}
-  const dict = STRINGS[lang];
-  document.title = dict.title;
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', dict.desc);
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const val = getValue(dict, el.dataset.i18n);
-    if (typeof val === 'string') el.textContent = val;
-  });
-
+function applyLang() {
+  const dict = STRINGS.en;
   ['freeList', 'proList'].forEach(listKey => {
     const ul = document.getElementById(listKey);
     if (!ul) return;
@@ -67,11 +43,6 @@ function applyLang(next) {
       ul.appendChild(li);
     }
   });
-
-  document.querySelectorAll('#langs button').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
-  });
-
   renderGalaxy();
   renderInspector();
 }
