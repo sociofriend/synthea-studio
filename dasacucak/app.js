@@ -29,7 +29,7 @@ syncThemeButton();
 // EN / HY copy
 const COPY = {
   en: {
-    'nav.preview': 'Preview', 'nav.features': 'Features', 'nav.support': 'Support',
+    'nav.preview': 'Preview', 'nav.screens': 'Screenshots', 'nav.features': 'Features', 'nav.support': 'Support',
     'nav.privacy': 'Privacy', 'nav.terms': 'Terms',
     'hero.badge': 'Built for Armenian schools · Grades 1–12',
     'hero.h1': 'Lessons, homework & backpack — all in one cheerful place.',
@@ -41,6 +41,13 @@ const COPY = {
     'preview.eyebrow': 'Interactive preview',
     'preview.h2': 'Your school day at a glance',
     'preview.lead': 'Switch weekdays or school stages below to see how subject icons adapt to the child’s grade — keeping colors consistent for instant recognition.',
+    'screens.eyebrow': 'Inside the app',
+    'screens.h2': 'Designed to be joyful and effortless',
+    'screens.lead': 'Real screenshots from Դասացուցակ — Today’s timeline, Calendar & Weekly Schedule, Homework & Notes Hub, and Lesson Details.',
+    's1.cap': 'Today & live schedule',
+    's2.cap': 'Calendar & weekly editor',
+    's3.cap': 'Tasks, notes & media hub',
+    's4.cap': 'Lesson notes, photos & files',
     'features.eyebrow': 'Everything a student needs',
     'features.h2': 'Built for real Armenian school routines',
     'f1.title': 'Scan from camera, screenshot or PDF',
@@ -60,7 +67,7 @@ const COPY = {
     'support.body': 'Դասացուցակ is crafted by Synthéa in Armenia. Reach out anytime for support, school curriculum requests, or privacy questions.'
   },
   hy: {
-    'nav.preview': 'Նախադիտում', 'nav.features': 'Հնարավորություններ', 'nav.support': 'Աջակցություն',
+    'nav.preview': 'Նախադիտում', 'nav.screens': 'Էկրաններ', 'nav.features': 'Հնարավորություններ', 'nav.support': 'Աջակցություն',
     'nav.privacy': 'Գաղտնիություն', 'nav.terms': 'Պայմաններ',
     'hero.badge': 'Հայկական դպրոցների համար · 1–12 դասարան',
     'hero.h1': 'Դասերը, տնայինները և պայուսակը՝ մեկ ուրախ տեղում։',
@@ -72,6 +79,13 @@ const COPY = {
     'preview.eyebrow': 'Ինտերակտիվ նախադիտում',
     'preview.h2': 'Դպրոցական օրը՝ մեկ հայացքով',
     'preview.lead': 'Փոխիր օրը կամ դասարանի խումբը՝ տեսնելու համար, թե ինչպես են առարկաների պատկերակները հարմարվում երեխայի տարիքին։',
+    'screens.eyebrow': 'Հավելվածի ներսում',
+    'screens.h2': 'Գունեղ, պարզ և հաճելի օգտագործման համար',
+    'screens.lead': 'Իրական էկրաններ Դասացուցակից՝ Այսօրվա ժամանակացույցը, Օրացույցն ու շաբաթվա դասացուցակը, Անելիքներն ու գրառումները և Դասի էջը։',
+    's1.cap': 'Այսօրվա դասերը և պայուսակը',
+    's2.cap': 'Օրացույց և շաբաթվա դասացուցակ',
+    's3.cap': 'Անելիքներ, գրառումներ և մեդիա',
+    's4.cap': 'Դասի գրառումներ, նկարներ և ֆայլեր',
     'features.eyebrow': 'Ամեն ինչ՝ մեկ հավելվածում',
     'features.h2': 'Ստեղծված հայկական դպրոցի առօրյայի համար',
     'f1.title': 'Սկանավորում տեսախցիկից, նկարից և PDF-ից',
@@ -108,28 +122,78 @@ langBtn?.addEventListener('click', () => {
   applyLang();
 });
 
-// Interactive preview data
-const DAYS = [
-  { id: 'mon', label: 'Երկ', full: 'Երկուշաբթի', time: '08:15–12:45, 13:40–15:15', lessons: [
-    { t: '08:15', name: 'Մաթեմատիկայի հատուկ դասընթաց', color: '#2563eb', icons: ['123', '±', '±'], tag: '📚 1' },
-    { t: '09:05', name: 'Ֆիզկուլտուրա', color: '#ec4899', icons: ['🤸', '🏃', '🏃'] },
-    { t: '09:55', name: 'Հանրահաշիվ', color: '#2563eb', icons: ['√x', '√x', 'f(x)'] },
-    { t: '12:00', name: 'Աշխարհագրություն', color: '#0d9488', icons: ['🗺', '🗺', '🌎'] },
-    { t: '13:40', name: 'Հայաստանի պատմություն', color: '#92400e', icons: ['👑', '🏛', '📜'], tag: '✏️' },
-  ]},
-  { id: 'wed', label: 'Չոր', full: 'Չորեքշաբթի', time: '08:15–14:25', lessons: [
-    { t: '08:15', name: 'Հայոց լեզու', color: '#ea580c', icons: ['✏️', '📖', '📖'] },
-    { t: '09:05', name: 'Գրականություն', color: '#ea580c', icons: ['📘', '📘', '📚'] },
-    { t: '11:10', name: 'Ֆիզիկա', color: '#0284c7', icons: ['⚡️', '⚡️', '⚛️'], tag: '📚 2' },
-    { t: '12:00', name: 'Քիմիա', color: '#059669', icons: ['🧪', '🧪', '🧪'] },
-    { t: '13:40', name: 'Աշխարհագրություն', color: '#0d9488', icons: ['🗺', '🗺', '🌎'] },
-  ]},
-  { id: 'thu', label: 'Հնգ', full: 'Հինգշաբթի', time: '08:15–14:25', lessons: [
-    { t: '08:15', name: 'Հանրահաշիվ', color: '#2563eb', icons: ['√x', '√x', 'f(x)'] },
-    { t: '09:55', name: 'Ռուսաց լեզու', color: '#dc2626', icons: ['📕', '📕', '📕'] },
-    { t: '12:50', name: 'Կենսաբանություն', color: '#16a34a', icons: ['🌿', '🌿', '🦠'], tag: '📷 2' },
-    { t: '13:40', name: 'Թվային գրագիտություն', color: '#4b5563', icons: ['🖱', '💻', '</>'] },
-  ]}
+// Curriculum-accurate schedules per school stage (ՀՀ ԿԳՄՍՆ N 136-Ն)
+const STAGE_SCHEDULES = [
+  // Stage 0: Grades 1–4 (Primary — no Algebra, Biology, Physics, or Chemistry)
+  [
+    { id: 'mon', label: 'Երկ', full: 'Երկուշաբթի', time: '08:30–12:40', lessons: [
+      { t: '08:30', name: 'Մայրենի', color: '#ea580c', icon: '✏️', tag: '📚 1' },
+      { t: '09:20', name: 'Մաթեմատիկա', color: '#2563eb', icon: '123' },
+      { t: '10:15', name: 'Ես և շրջակա աշխարհը', color: '#16a34a', icon: '🌳' },
+      { t: '11:05', name: 'Ֆիզկուլտուրա', color: '#ec4899', icon: '🤸' },
+      { t: '11:55', name: 'Կերպարվեստ', color: '#d97706', icon: '🖌', tag: '🎨' },
+    ]},
+    { id: 'wed', label: 'Չոր', full: 'Չորեքշաբթի', time: '08:30–12:40', lessons: [
+      { t: '08:30', name: 'Մայրենի', color: '#ea580c', icon: '✏️' },
+      { t: '09:20', name: 'Մաթեմատիկա', color: '#2563eb', icon: '123', tag: '📚 1' },
+      { t: '10:15', name: 'Անգլերեն', color: '#4f46e5', icon: 'abc' },
+      { t: '11:05', name: 'Շախմատ', color: '#92400e', icon: '♟' },
+      { t: '11:55', name: 'Երաժշտություն', color: '#9333ea', icon: '🎵' },
+    ]},
+    { id: 'thu', label: 'Հնգ', full: 'Հինգշաբթի', time: '08:30–12:40', lessons: [
+      { t: '08:30', name: 'Մաթեմատիկա', color: '#2563eb', icon: '123' },
+      { t: '09:20', name: 'Ռուսաց լեզու', color: '#dc2626', icon: '📕' },
+      { t: '10:15', name: 'Ես և շրջակա աշխարհը', color: '#16a34a', icon: '🌳', tag: '📷 1' },
+      { t: '11:05', name: 'Թվային գրագիտություն', color: '#4b5563', icon: '🖱' },
+      { t: '11:55', name: 'Տեխնոլոգիա', color: '#ea580c', icon: '✂️' },
+    ]}
+  ],
+  // Stage 1: Grades 5–9 (Middle school)
+  [
+    { id: 'mon', label: 'Երկ', full: 'Երկուշաբթի', time: '08:15–12:45, 13:40–15:15', lessons: [
+      { t: '08:15', name: 'Մաթեմատիկայի հատուկ դասընթաց', color: '#2563eb', icon: '±', tag: '📚 1' },
+      { t: '09:05', name: 'Ֆիզկուլտուրա', color: '#ec4899', icon: '🏃' },
+      { t: '09:55', name: 'Հանրահաշիվ', color: '#2563eb', icon: '√x' },
+      { t: '12:00', name: 'Աշխարհագրություն', color: '#0d9488', icon: '🗺' },
+      { t: '13:40', name: 'Հայաստանի պատմություն', color: '#92400e', icon: '🏛', tag: '✏️' },
+    ]},
+    { id: 'wed', label: 'Չոր', full: 'Չորեքշաբթի', time: '08:15–14:25', lessons: [
+      { t: '08:15', name: 'Հայոց լեզու', color: '#ea580c', icon: '📖' },
+      { t: '09:05', name: 'Գրականություն', color: '#ea580c', icon: '📘' },
+      { t: '11:10', name: 'Ֆիզիկա', color: '#0284c7', icon: '⚡️', tag: '📚 2' },
+      { t: '12:00', name: 'Քիմիա', color: '#059669', icon: '🧪' },
+      { t: '13:40', name: 'Աշխարհագրություն', color: '#0d9488', icon: '🗺' },
+    ]},
+    { id: 'thu', label: 'Հնգ', full: 'Հինգշաբթի', time: '08:15–14:25', lessons: [
+      { t: '08:15', name: 'Հանրահաշիվ', color: '#2563eb', icon: '√x' },
+      { t: '09:55', name: 'Ռուսաց լեզու', color: '#dc2626', icon: '📕' },
+      { t: '12:50', name: 'Կենսաբանություն', color: '#16a34a', icon: '🌿', tag: '📷 2' },
+      { t: '13:40', name: 'Թվային գրագիտություն', color: '#4b5563', icon: '💻' },
+    ]}
+  ],
+  // Stage 2: Grades 10–12 (High school)
+  [
+    { id: 'mon', label: 'Երկ', full: 'Երկուշաբթի', time: '08:30–14:10', lessons: [
+      { t: '08:30', name: 'Հանրահաշիվ և մաթ. անալիզ', color: '#2563eb', icon: 'f(x)', tag: '📚 2' },
+      { t: '09:20', name: 'Երկրաչափություն', color: '#2563eb', icon: '🧊' },
+      { t: '10:15', name: 'Ֆիզիկա', color: '#0284c7', icon: '⚛️' },
+      { t: '11:30', name: 'Հայաստանի պատմություն', color: '#92400e', icon: '📜', tag: '✏️' },
+      { t: '12:20', name: 'ՆԶՊ', color: '#4d7c0f', icon: '🛡' },
+    ]},
+    { id: 'wed', label: 'Չոր', full: 'Չորեքշաբթի', time: '08:30–14:10', lessons: [
+      { t: '08:30', name: 'Հայոց լեզու', color: '#ea580c', icon: '📖' },
+      { t: '09:20', name: 'Հայ գրականություն', color: '#ea580c', icon: '📚' },
+      { t: '10:15', name: 'Կենսաբանություն', color: '#16a34a', icon: '🦠', tag: '📷 3' },
+      { t: '11:30', name: 'Քիմիա', color: '#059669', icon: '🧪' },
+      { t: '12:20', name: 'Աշխարհագրություն', color: '#0d9488', icon: '🌎' },
+    ]},
+    { id: 'thu', label: 'Հնգ', full: 'Հինգշաբթի', time: '08:30–13:20', lessons: [
+      { t: '08:30', name: 'Հանրահաշիվ և մաթ. անալիզ', color: '#2563eb', icon: 'f(x)' },
+      { t: '09:20', name: 'Անգլերեն', color: '#4f46e5', icon: '🌍' },
+      { t: '10:15', name: 'Հասարակագիտություն', color: '#4f46e5', icon: '👥', tag: '📚 1' },
+      { t: '11:30', name: 'Թվային գրագիտություն', color: '#4b5563', icon: '</>' },
+    ]}
+  ]
 ];
 
 const STAGES = [
@@ -148,19 +212,20 @@ function renderPreview() {
   const list = document.getElementById('lessonList');
   if (!dayTabs || !stageTabs || !summary || !list) return;
 
-  dayTabs.innerHTML = DAYS.map((d, i) =>
+  const days = STAGE_SCHEDULES[activeStage];
+  dayTabs.innerHTML = days.map((d, i) =>
     `<button class="pill-btn" role="tab" aria-selected="${i === activeDay}" data-day="${i}">${d.label}</button>`
   ).join('');
   stageTabs.innerHTML = STAGES.map((s, i) =>
     `<button class="pill-btn" role="tab" aria-selected="${i === activeStage}" data-stage="${i}">${lang === 'en' ? s.en : s.hy}</button>`
   ).join('');
 
-  const day = DAYS[activeDay];
+  const day = days[activeDay];
   summary.innerHTML = `<span>🚀 ${day.full}</span><span>🕒 ${day.time}</span>`;
   list.innerHTML = day.lessons.map((l, idx) => `
     <li class="lesson-row">
       <span class="lesson-row__time">${l.t}</span>
-      <span class="lesson-row__icon" style="background:${l.color}">${l.icons[activeStage]}</span>
+      <span class="lesson-row__icon" style="background:${l.color}">${l.icon}</span>
       <div>
         <div class="lesson-row__title">${l.name}</div>
         <div class="lesson-row__sub">${idx + 1}-րդ դաս</div>
