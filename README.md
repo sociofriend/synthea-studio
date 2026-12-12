@@ -88,7 +88,7 @@ ES modules need to be served over HTTP; they won't load from `file://`.
 
 ## App sites
 
-`aethea/`, `prep-and-go/`, `my-clean-mac/` and `dasacucak/` are the app sites. `sanivo/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md` (alongside `my-clean-mac/privacy.html` and `dasacucak/privacy.html` / `terms.html`). `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
+`aethea/`, `prep-and-go/`, `my-clean-mac/` and `dasacucak/` are the app sites. `sanivo/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md` (alongside `my-clean-mac/privacy.html` and `dasacucak/privacy/` / `terms/`). `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
 
 `aethea/` and `my-clean-mac/` follow the visitor's light or dark system look, live, until they pick one with the header button (saved only while it differs from the system). Every page with both looks (home, `aethea/`, `prep-and-go/`, `my-clean-mac/`) declares `color-scheme: light dark` statically, in the HTML or on `:root`, so Safari's Adaptive Dark Mode leaves it alone; keep that declaration static and let `body` carry the chosen look.
 
