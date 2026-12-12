@@ -3,41 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>Դասացուցակ (School Schedule) Terms of Use · Synthéa</title>
 <link rel="canonical" href="https://syntheastudio.com/dasacucak/terms/">
-<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/dasacucak/icon.png" type="image/png">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/components.css">
 <link rel="stylesheet" href="/css/doc.css">
+<style>
+  .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .doc-top .eyebrow { margin: 0; }
+  .lang-switch { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.9; }
+  .lang-switch button {
+    border: 0; background: transparent; color: inherit; cursor: pointer;
+    font: inherit; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  }
+  .lang-switch button[aria-pressed="true"] { background: currentColor; }
+  .lang-switch button[aria-pressed="true"] span { color: var(--bg, #111); filter: invert(1); }
+  [hidden] { display: none !important; }
+</style>
 <script data-goatcounter="https://synthea.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main class="wrap doc">
-<p class="eyebrow"><a href="/">Synthéa</a> · <a href="/dasacucak/">Դասացուցակ</a></p>
-<h1>Դասացուցակ (School Schedule) Terms of Use</h1>
-<p><strong>Effective December 13, 2026</strong></p>
-<h2>What Դասացուցակ provides</h2>
-<p>Դասացուցակ (School Schedule) is an educational organization app designed to help students, parents, and teachers keep track of school timetables, bell schedules, homework, lesson notes, study files, and daily backpack packing.</p>
-<h2>Schedules, OCR &amp; reminders</h2>
-<ul>
-<li>Preloaded curriculum subject lists and default schedules are provided for convenience and may differ from your specific school. Always verify your official timetable.</li>
-<li>Camera, screenshot, and PDF schedule scanning uses on-device OCR, which may occasionally misread text; always review scanned lessons before saving.</li>
-<li>Evening reminders and Home Screen Widgets depend on iOS system scheduling and notification permissions.</li>
-</ul>
-<h2>Shared Class Rooms</h2>
-<ul>
-<li>Class Rooms are optional collaborative spaces created and moderated by a teacher or parent administrator.</li>
-<li>Administrators are responsible for keeping the room’s default schedule accurate and moderating student comments, homework posts, and notes.</li>
-<li>Members agree to post only respectful, school-related content.</li>
-</ul>
-<h2>Purchases and subscriptions</h2>
-<p>If optional premium features or subscriptions are offered, billing, renewals, cancellations, and refunds are handled exclusively by Apple through your Apple ID account settings under the standard Apple App Store terms.</p>
-<h2>Availability and liability</h2>
-<p>The app is provided “as is” without warranties of any kind. Synthéa is not liable for missed classes, missed assignments, or data loss resulting from device issues or third-party server downtime.</p>
-<h2>Contact</h2>
-<p>For support or questions about these terms, contact <a href="mailto:hello@syntheastudio.com">hello@syntheastudio.com</a>.</p>
+  <div class="doc-top">
+    <p class="eyebrow"><a href="/">Synthéa</a> · <a href="/dasacucak/">Դասացուցակ</a></p>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true"><span>EN</span></button>
+      <button type="button" data-set-lang="hy" aria-pressed="false"><span>ՀԱՅ</span></button>
+    </div>
+  </div>
+
+  <article data-lang-block="en">
+    <h1>Դասացուցակ (School Schedule) Terms of Use</h1>
+    <p><strong>Effective December 13, 2026</strong></p>
+
+    <h2>What Դասացուցակ provides</h2>
+    <p>Դասացուցակ (School Schedule) is an educational organization app designed to help students, parents, and teachers keep track of school timetables, bell schedules, homework, lesson notes, study files, and daily backpack packing.</p>
+
+    <h2>Schedules, OCR &amp; reminders</h2>
+    <ul>
+      <li>Preloaded curriculum subject lists and default schedules are provided for convenience and may differ from your specific school. Always verify your official timetable.</li>
+      <li>Camera, screenshot, and PDF schedule scanning uses on-device OCR, which may occasionally misread text; always review scanned lessons before saving.</li>
+      <li>Evening reminders and Home Screen Widgets depend on iOS system scheduling and notification permissions.</li>
+    </ul>
+
+    <h2>Shared Class Rooms</h2>
+    <ul>
+      <li>Class Rooms are optional collaborative spaces created and moderated by a teacher or parent administrator.</li>
+      <li>Administrators are responsible for keeping the room’s default schedule accurate and moderating student comments, homework posts, and notes.</li>
+      <li>Members agree to post only respectful, school-related content.</li>
+    </ul>
+
+    <h2>Purchases and subscriptions</h2>
+    <p>If optional premium features or subscriptions are offered, billing, renewals, cancellations, and refunds are handled exclusively by Apple through your Apple ID account settings under the standard Apple App Store terms.</p>
+
+    <h2>Availability and liability</h2>
+    <p>The app is provided “as is” without warranties of any kind. Synthéa is not liable for missed classes, missed assignments, or data loss resulting from device issues or third-party server downtime.</p>
+
+    <h2>Contact</h2>
+    <p>For support or questions about these terms, contact <a href="mailto:hello@syntheastudio.com">hello@syntheastudio.com</a>.</p>
+  </article>
+
+  <article data-lang-block="hy" lang="hy" hidden>
+    <h1>Դասացուցակ — Օգտագործման պայմաններ</h1>
+    <p><strong>Ուժի մեջ է 2026 թ. դեկտեմբերի 13-ից</strong></p>
+
+    <h2>Ինչ է տրամադրում «Դասացուցակ»-ը</h2>
+    <p>«Դասացուցակ»-ը կրթական և կազմակերպչական հավելված է, որն օգնում է աշակերտներին, ծնողներին և ուսուցիչներին հետևել դասացուցակին, դասաժամերին, տնային առաջադրանքներին, գրառումներին, ուսումնական ֆայլերին և պայուսակի պատրաստմանը։</p>
+
+    <h2>Դասացուցակներ, OCR և հիշեցումներ</h2>
+    <ul>
+      <li>Նախապես ներառված առարկաների ցանկերն ու դասացուցակները տրամադրվում են հարմարության համար և կարող են տարբերվել կոնկրետ դպրոցի ծրագրից։ Միշտ ստուգիր քո պաշտոնական դասացուցակը։</li>
+      <li>Տեսախցիկով, նկարից կամ PDF-ից սկանավորումն օգտագործում է սարքի ներսում աշխատող OCR, որը երբեմն կարող է սխալ կարդալ տեքստը․ պահելուց առաջ միշտ ստուգիր ճանաչված դասերը։</li>
+      <li>Երեկոյան հիշեցումները և Home Screen Widget-ները կախված են iOS համակարգի ժամանակացույցից և ծանուցումների թույլտվություններից։</li>
+    </ul>
+
+    <h2>Դասարանի ընդհանուր սենյակներ</h2>
+    <ul>
+      <li>Դասարանի սենյակները կամընտիր համատեղ տարածքներ են, որոնք ստեղծվում և վերահսկվում են ուսուցչի կամ ծնողի (ադմինիստրատորի) կողմից։</li>
+      <li>Ադմինիստրատորները պատասխանատու են սենյակի դասացուցակի ճշգրտության և աշակերտների մեկնաբանությունների, տնայինների ու գրառումների մոդերացման համար։</li>
+      <li>Մասնակիցները համաձայնում են տեղադրել միայն հարգալից և դասերին վերաբերող բովանդակություն։</li>
+    </ul>
+
+    <h2>Գնումներ և բաժանորդագրություններ</h2>
+    <p>Եթե առաջարկվում են կամընտիր վճարովի հնարավորություններ կամ բաժանորդագրություններ, վճարումները, երկարաձգումները, չեղարկումները և վերադարձները կառավարվում են բացառապես Apple-ի կողմից՝ քո Apple ID կարգավորումներում, App Store-ի ստանդարտ պայմաններով։</p>
+
+    <h2>Հասանելիություն և պատասխանատվություն</h2>
+    <p>Հավելվածը տրամադրվում է «ինչպես կա» սկզբունքով՝ առանց երաշխիքների։ Synthéa-ն պատասխանատվություն չի կրում բաց թողնված դասերի, չկատարված առաջադրանքների կամ սարքի ու արտաքին սերվերի խափանումների հետևանքով առաջացած տվյալների կորստի համար։</p>
+
+    <h2>Կապ</h2>
+    <p>Աջակցության կամ պայմանների վերաբերյալ հարցերի համար գրիր՝ <a href="mailto:hello@syntheastudio.com">hello@syntheastudio.com</a>։</p>
+  </article>
 </main>
+<script>
+  const key = 'dasacucak.lang';
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-lang-block]').forEach(el => { el.hidden = el.dataset.langBlock !== l; });
+    document.querySelectorAll('[data-set-lang]').forEach(btn => { btn.setAttribute('aria-pressed', String(btn.dataset.setLang === l)); });
+    try { localStorage.setItem(key, l); } catch {}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.setLang)));
+  try { const saved = localStorage.getItem(key); if (saved === 'hy' || saved === 'en') setLang(saved); } catch {}
+</script>
 </body>
 </html>

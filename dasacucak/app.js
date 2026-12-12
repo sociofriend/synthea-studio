@@ -106,7 +106,9 @@ const COPY = {
   }
 };
 
+const STORAGE_LANG = 'dasacucak.lang';
 let lang = 'en';
+try { const s = localStorage.getItem(STORAGE_LANG); if (s === 'hy' || s === 'en') lang = s; } catch {}
 const langBtn = document.getElementById('langToggle');
 function applyLang() {
   document.documentElement.lang = lang;
@@ -115,12 +117,14 @@ function applyLang() {
     if (COPY[lang][key]) el.textContent = COPY[lang][key];
   });
   if (langBtn) langBtn.textContent = lang === 'en' ? 'ՀԱՅ' : 'EN';
+  try { localStorage.setItem(STORAGE_LANG, lang); } catch {}
   renderPreview();
 }
 langBtn?.addEventListener('click', () => {
   lang = lang === 'en' ? 'hy' : 'en';
   applyLang();
 });
+applyLang();
 
 // Curriculum-accurate schedules per school stage (ՀՀ ԿԳՄՍՆ N 136-Ն)
 const STAGE_SCHEDULES = [
