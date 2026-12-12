@@ -9,6 +9,8 @@ PAGES = {  # source -> published path
     'sanivo-terms.md': 'sanivo/terms.html',
     'my-clean-mac-privacy.md': 'my-clean-mac/privacy.html',
     'kill-the-cockroach-privacy.md': 'kill-the-cockroach/privacy.html',
+    'dasacucak-privacy.md': 'dasacucak/privacy.html',
+    'dasacucak-terms.md': 'dasacucak/terms.html',
 }
 TEMPLATE = (ROOT / 'tools/doc-template.html').read_text()
 
