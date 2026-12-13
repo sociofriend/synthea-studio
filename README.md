@@ -11,7 +11,7 @@ Apple software engineering portfolio for **Synthéa** (iOS, iPadOS, macOS, watch
 | Sound | The header's wave button plays *Calm Ocean* from Aethéa (ocean waves, a warm pad and wind chimes), synthesised live so it never loops or repeats. |
 | Hero | Apple Software Engineering positioning with a live, code-rendered Synthetic Pearl and direct links to Shipped Apps and Contact. |
 | Shipped on the App Store | Live Apple apps (**Aethéa** for Mac/iOS/iPad and **Sanivo Device Monitor** for iOS/Apple Watch) with direct App Store links, screenshots, and subsite links. |
-| Upcoming Releases | **Prep&Go** and **My Clean Mac**, clearly marked upcoming with links to `/prep-and-go/` and `/my-clean-mac/`. |
+| Upcoming Releases | **Prep&Go**, **My Clean Mac**, **Դասացուցակ**, and **Joyful Armenian (Մայրենի 7)**, clearly marked upcoming with links to `/prep-and-go/`, `/my-clean-mac/`, `/dasacucak/`, and `/joyful-armenian/`. |
 | Engineering Impact | Compact 4-point summary of commercial iOS/cross-platform experience, end-to-end Apple product ownership, multi-platform craft, and team collaboration. |
 | Contact & Footer | Direct email (`hello@syntheastudio.com`). |
 
@@ -88,7 +88,7 @@ ES modules need to be served over HTTP; they won't load from `file://`.
 
 ## App sites
 
-`aethea/`, `prep-and-go/`, `my-clean-mac/` and `dasacucak/` are the app sites. `sanivo/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md` (alongside `my-clean-mac/privacy.html` and `dasacucak/privacy/` / `terms/`). `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
+`aethea/`, `prep-and-go/`, `my-clean-mac/`, `dasacucak/`, and `joyful-armenian/` are the app sites. `sanivo/` and `kill-the-cockroach/` hold support, privacy and terms pages built by `python3 tools/build-docs.py` from `tools/docs-src/*.md` (alongside `my-clean-mac/privacy.html`, `dasacucak/privacy/` / `terms/`, and `joyful-armenian/privacy/` / `terms/`). `_redirects` maps old paths. The service worker leaves everything under `/<app>/` to the network.
 
 `aethea/` and `my-clean-mac/` follow the visitor's light or dark system look, live, until they pick one with the header button (saved only while it differs from the system). Every page with both looks (home, `aethea/`, `prep-and-go/`, `my-clean-mac/`) declares `color-scheme: light dark` statically, in the HTML or on `:root`, so Safari's Adaptive Dark Mode leaves it alone; keep that declaration static and let `body` carry the chosen look.
 
