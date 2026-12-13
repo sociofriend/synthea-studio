@@ -27,262 +27,169 @@ appearanceBtn?.addEventListener('click', () => {
 systemDark.addEventListener('change', syncThemeButton);
 syncThemeButton();
 
-// EN / HY copy
 const COPY = {
   en: {
     'brand.name': 'Joyful Armenian',
-    'nav.preview': 'Try a Lesson', 'nav.curriculum': 'Curriculum', 'nav.features': 'Features', 'nav.support': 'Support',
-    'nav.privacy': 'Privacy', 'nav.terms': 'Terms',
-    'hero.badge': '7th-Grade Armenian Grammar · «Հայոց լեզու 7»',
-    'hero.h1': 'Armenian grammar made clear, playful, and joyful.',
-    'hero.lead': 'Մայրենի 7 turns the full 7th-grade Armenian grammar curriculum into 7 structured units and 34 bite-sized lessons — pairing concise rule cards with interactive quizzes and games. 100% offline, Kids-safe, with zero ads or tracking.',
-    'hero.storeTop': 'Coming soon on the', 'hero.storeName': 'App Store',
-    'hero.cta': 'Try a sample lesson',
-    'hero.p1': '7 units · 34 lessons', 'hero.p2': 'Rule cards, quizzes & games',
-    'hero.p3': '100% offline · On-device progress', 'hero.p4': 'Kids-safe · Zero ads or tracking',
+    'nav.preview': 'Play Preview', 'nav.screens': 'Screenshots', 'nav.features': 'Features',
+    'nav.support': 'Support', 'nav.privacy': 'Privacy', 'nav.terms': 'Terms',
+    'hero.badge': 'Grades 1–12 · «Մայրենի» & «Հայոց լեզու»',
+    'hero.h1': 'Armenian grammar — taught through play.',
+    'hero.lead': 'Travel across themed islands with Նռնիկ (Nrnik), learn rules through short cards and color-coded tables, and practice with interactive games and quizzes across all 12 school grades — 100% free, offline, and private.',
+    'hero.storeTop': 'Upcoming · Free on the', 'hero.storeName': 'App Store (iPhone)',
+    'hero.cta': 'Try «Նռնիկի ճամփան»',
+    'hero.p1': '12 grades · 63 units · 245 lessons', 'hero.p2': '100% free · No ads or purchases',
+    'hero.p3': 'Works completely offline', 'hero.p4': 'Zero data collected · iOS 17+',
     'preview.eyebrow': 'Interactive preview',
-    'preview.h2': 'Read a rule card, then test yourself',
-    'preview.lead': 'Pick a 7th-grade grammar topic below to explore how Joyful Armenian pairs clear rule cards with short, instant-feedback practice questions.',
-    'preview.ruleLabel': 'Rule card',
-    'preview.tryAgain': 'Try again',
-    'curriculum.eyebrow': 'Structured course',
-    'curriculum.h2': '7 units & 34 lessons aligned with «Հայոց լեզու 7»',
-    'curriculum.lead': 'Follows the 7th-grade Armenian grammar curriculum step by step — from phonetics and word formation to morphology, parts of speech, and syntax.',
-    'u1.title': 'Language & Speech',
-    'u1.body': 'Communication, literary Armenian, speech styles, and clear expression.',
-    'u2.title': 'Phonetics & Orthography',
-    'u2.body': 'Vowels, consonants, sound alternations, and core Armenian spelling rules (է/ե, օ/ո, յ, ր/ռ).',
-    'u3.title': 'Lexicology & Word Formation',
-    'u3.body': 'Roots, prefixes, suffixes, and building simple, derived, and compound words.',
-    'u4.title': 'Nouns & Adjectives',
-    'u4.body': 'The 7 Armenian grammatical cases, declensions, articles, and degrees of comparison.',
-    'u5.title': 'Numerals, Pronouns & Verbs',
-    'u5.body': 'Pronoun types, verb conjugations, moods, tenses, and active/passive forms.',
-    'u6.title': 'Uninflected Parts of Speech',
-    'u6.body': 'Adverbs, postpositions, conjunctions, particles, and interjections in context.',
-    'u7.title': 'Syntax & Punctuation',
-    'u7.body': 'Subject, predicate, modifiers, sentence structure, and Armenian punctuation marks.',
-    'features.eyebrow': 'Designed for young learners',
-    'features.h2': 'Short sessions that actually stick',
-    'f1.title': 'Bite-sized lessons & rule cards',
-    'f1.body': 'Every topic starts with a visual, distraction-free rule card and real examples so students grasp the "why" before practicing.',
-    'f2.title': 'Interactive quizzes & mini-games',
-    'f2.body': 'Reinforce grammar rules through varied practice exercises and playful games with immediate, encouraging explanations.',
-    'f3.title': 'Clear progress across 34 lessons',
-    'f3.body': 'Track completed lessons, review tricky rules anytime, and build steady daily study habits — saved privately on-device with SwiftData.',
-    'f4.title': 'Works 100% offline',
-    'f4.body': 'The entire 7-unit curriculum is bundled inside the app — study on the bus, at school, or on vacation with no internet required.',
-    'f5.title': 'Kids-category privacy by design',
-    'f5.body': 'Zero third-party SDKs, zero ads, no account creation, and no personal data collection. Parents can hand over their iPhone or iPad with confidence.',
-    'f6.title': 'Native SwiftUI for iPhone & iPad',
-    'f6.body': 'Crafted natively for iOS 17+ with fluid animations, Dynamic Type support, and both Light and Dark appearances.',
-    'support.eyebrow': 'Support & legal',
-    'support.h2': 'Need help or have feedback?',
-    'support.body': 'Joyful Armenian (Մայրենի 7) is crafted by Synthéa in Armenia. Reach out anytime for student or teacher support, curriculum suggestions, or privacy questions.'
+    'preview.h2': 'Guide Նռնիկ & explore grades 1–12',
+    'preview.lead': 'Play real questions from «Նռնիկի ճամփան» (Nrnik’s Journey) and «Հոլովների զամբյուղներ» (Case Sorter), or browse all 12 school grades below.',
+    'screens.eyebrow': 'Inside the app',
+    'screens.h2': 'Built to make Armenian grammar joyful',
+    'screens.lead': 'Real screenshots from Joyful Armenian — island map, Nrnik’s Journey, color-coded rule tables, Case Sorter, stars & streaks, and searchable Contents.',
+    's1.cap': 'Grammar like a game', 's2.cap': 'Guide Նռնիկ through the village',
+    's3.cap': 'Short, clear rule cards', 's4.cap': 'Play & sort grammatical cases',
+    's5.cap': 'Collect stars & streaks', 's6.cap': 'Full course & search at hand',
+    'features.eyebrow': 'What’s inside',
+    'features.h2': 'Designed for students, parents, and teachers',
+    'f1.title': 'Grades 1–12 · Every lesson open',
+    'f1.body': 'Switch anytime between «Մայրենի» (grades 1–6) and «Հայոց լեզու» (grades 7–12) — 63 units and 245 lessons with progress saved per lesson.',
+    'f2.title': '«Նռնիկի ճամփան» & «Հոլովների զամբյուղներ»',
+    'f2.body': 'Pick the right grammatical case to guide Նռնիկ through the village, sort words into color-coded case baskets, and test yourself in every lesson.',
+    'f3.title': 'Rule cards, tables & «Գիտե՞ս որ…»',
+    'f3.body': 'Concise explanations, color-coded case tables, examples with textbook page numbers, and bonus «Did you know…» cards beyond the textbook.',
+    'f4.title': 'Adapts to the student’s age',
+    'f4.body': 'Grades 1–4 read one text size larger with Նռնիկ guiding every step; 5–9 uses the vibrant island map; 10–12 switches to a calmer high-school tone.',
+    'f5.title': 'Searchable Contents & Stars',
+    'f5.body': 'Switch between Play (Խաղ) and Contents (Բովանդակություն) to search any topic, rule, or word instantly, while earning stars, points, and daily streaks.',
+    'f6.title': 'Free, offline & zero tracking',
+    'f6.body': 'No ads, no in-app purchases, no accounts, and no third-party SDKs. Full Light/Dark mode, Dynamic Type wrapping, and Reduce Motion support.',
+    'source.eyebrow': 'Curriculum sources',
+    'source.h2': 'Aligned with approved school textbooks',
+    'source.body1': 'Lessons follow the topics, order, and page numbers of the textbooks approved by the RA Ministry of Education, Science, Culture and Sport (lib.armedu.am) — including Grade 7 «Հայոց լեզու 7» (H. Zakaryan, Yu. Avetisyan, G. Mkrtchyan, L. Grigoryan; Yerevan: Zangak, 2023; ISBN 978-9939-99-038-5) and official textbooks for grades 1–12.',
+    'source.body2': 'All rule explanations, examples, and games are written specifically for Joyful Armenian, and «Գիտե՞ս որ…» cards add extra knowledge beyond the textbook. The app is not affiliated with the textbook authors or publishers.'
   },
   hy: {
-    'brand.name': 'Մայրենի 7',
-    'nav.preview': 'Փորձել դաս', 'nav.curriculum': 'Ծրագիր', 'nav.features': 'Հնարավորություններ', 'nav.support': 'Աջակցություն',
-    'nav.privacy': 'Գաղտնիություն', 'nav.terms': 'Պայմաններ',
-    'hero.badge': '7-րդ դասարանի քերականություն · «Հայոց լեզու 7»',
-    'hero.h1': 'Հայոց լեզվի քերականությունը՝ պարզ, խաղային և ուրախ։',
-    'hero.lead': '«Մայրենի 7»-ը 7-րդ դասարանի «Հայոց լեզու 7» դասընթացը վերածում է 7 բաժնից և 34 կարճ դասից բաղկացած հետաքրքիր ճամփորդության՝ կանոնների քարտերով, վիկտորինաներով և խաղերով։ Ամբողջությամբ օֆլայն՝ առանց գովազդի և հետևման։',
-    'hero.storeTop': 'Շուտով՝', 'hero.storeName': 'App Store-ում',
-    'hero.cta': 'Փորձել օրինակ դասը',
-    'hero.p1': '7 բաժին · 34 դաս', 'hero.p2': 'Կանոնի քարտեր, թեստեր և խաղեր',
-    'hero.p3': '100% օֆլայն · Տեղային առաջընթաց', 'hero.p4': 'Երեխաների համար անվտանգ · Առանց գովազդի',
+    'brand.name': 'Մայրենի',
+    'nav.preview': 'Խաղալ նախադիտում', 'nav.screens': 'Էկրաններ', 'nav.features': 'Հնարավորություններ',
+    'nav.support': 'Աջակցություն', 'nav.privacy': 'Գաղտնիություն', 'nav.terms': 'Պայմաններ',
+    'hero.badge': '1–12 դասարան · «Մայրենի» և «Հայոց լեզու»',
+    'hero.h1': 'Հայոց լեզվի քերականություն՝ խաղալով։',
+    'hero.lead': 'Նռնիկի հետ շրջիր կղզիներով, սովորիր կանոնները կարճ քարտերով ու գունավոր աղյուսակներով և ստուգիր գիտելիքդ խաղերով ու թեստերով՝ 1–12 դասարանների ամբողջ ծրագրով։ Անվճար, առանց գովազդի և առանց ինտերնետի։',
+    'hero.storeTop': 'Շուտով՝ անվճար', 'hero.storeName': 'App Store-ում (iPhone)',
+    'hero.cta': 'Փորձել «Նռնիկի ճամփան»',
+    'hero.p1': '12 դասարան · 63 բաժին · 245 դաս', 'hero.p2': 'Անվճար · Առանց գովազդի և գնումների',
+    'hero.p3': 'Աշխատում է առանց ինտերնետի', 'hero.p4': 'Տվյալներ չի հավաքում · iOS 17+',
     'preview.eyebrow': 'Ինտերակտիվ նախադիտում',
-    'preview.h2': 'Կարդա կանոնի քարտը և ստուգիր գիտելիքդ',
-    'preview.lead': 'Ընտրիր 7-րդ դասարանի թեմաներից մեկը՝ տեսնելու համար, թե ինչպես են կանոնի քարտերն ու արագ հարցերը օգնում հեշտությամբ յուրացնել քերականությունը։',
-    'preview.ruleLabel': 'Կանոնի քարտ',
-    'preview.tryAgain': 'Փորձել նորից',
-    'curriculum.eyebrow': 'Համակարգված դասընթաց',
-    'curriculum.h2': '7 բաժին և 34 դաս՝ «Հայոց լեզու 7» ծրագրով',
-    'curriculum.lead': 'Քայլ առ քայլ անցնում է 7-րդ դասարանի ամբողջ նյութը՝ հնչյունաբանությունից ու բառակազմությունից մինչև ձևաբանություն և շարահյուսություն։',
-    'u1.title': 'Լեզու և խոսք',
-    'u1.body': 'Հաղորդակցում, գրական հայերեն, խոսքի ոճեր և գրագետ արտահայտվելու հմտություններ։',
-    'u2.title': 'Հնչյունաբանություն և ուղղագրություն',
-    'u2.body': 'Ձայնավորներ, բաղաձայններ, հնչյունափոխություն և ուղղագրական հիմնական կանոններ (է/ե, օ/ո, յ, ր/ռ)։',
-    'u3.title': 'Բառագիտություն և բառակազմություն',
-    'u3.body': 'Արմատ, նախածանց, վերջածանց՝ պարզ, ածանցավոր, բարդ և բարդածանցավոր բառեր։',
-    'u4.title': 'Գոյական և ածական',
-    'u4.body': 'Հայերենի 7 հոլովները, հոլովումները, հոդերը և ածականի համեմատության աստիճանները։',
-    'u5.title': 'Թվական, դերանուն և բայ',
-    'u5.body': 'Դերանունների տեսակները, բայի խոնարհումը, եղանակները, ժամանակները և սեռերը։',
-    'u6.title': 'Չթեքվող խոսքի մասեր',
-    'u6.body': 'Մակբայ, կապ, շաղկապ, վերաբերական և ձայնարկություն՝ կենդանի նախադասություններում։',
-    'u7.title': 'Շարահյուսություն և կետադրություն',
-    'u7.body': 'Ենթակա, ստորոգյալ, լրացումներ, նախադասության կառուցվածք և հայերենի կետադրական նշաններ։',
-    'features.eyebrow': 'Ստեղծված աշակերտների համար',
-    'features.h2': 'Կարճ դասեր, որոնք իսկապես հիշվում են',
-    'f1.title': 'Հստակ կանոնի քարտեր',
-    'f1.body': 'Ամեն թեմա սկսվում է պարզ ու տեսողական կանոնի քարտով և օրինակներով, որ նախ հասկանաս՝ ինչու է այդպես։',
-    'f2.title': 'Ինտերակտիվ թեստեր և խաղեր',
-    'f2.body': 'Ամրապնդիր գիտելիքդ բազմազան վարժություններով և խաղերով՝ ամեն պատասխանի համար ստանալով անմիջական բացատրություն։',
-    'f3.title': 'Տեսանելի առաջընթաց 34 դասում',
-    'f3.body': 'Հետևիր ավարտված դասերին, կրկնիր բարդ կանոնները ցանկացած պահի՝ առաջընթացը պահելով սարքում SwiftData-ով։',
-    'f4.title': 'Աշխատում է 100% օֆլայն',
-    'f4.body': 'Ամբողջ 7-բաժնանոց ծրագիրը ներառված է հավելվածում․ սովորիր դպրոցում, ճանապարհին կամ արձակուրդում՝ առանց ինտերնետի։',
-    'f5.title': 'Երեխաների գաղտնիությունը՝ առաջին տեղում',
-    'f5.body': 'Ոչ մի գովազդ, ոչ մի արտաքին SDK, գրանցում չի պահանջվում և անձնական տվյալներ չեն հավաքվում։',
-    'f6.title': 'Բնիկ SwiftUI՝ iPhone և iPad-ի համար',
-    'f6.body': 'Ստեղծված է iOS 17+-ի համար՝ սահուն անիմացիաներով, Dynamic Type-ով, լուսավոր և մութ ռեժիմներով։',
-    'support.eyebrow': 'Աջակցություն և իրավական',
-    'support.h2': 'Հարցեր կամ առաջարկներ ունե՞ս',
-    'support.body': '«Մայրենի 7» (Joyful Armenian) հավելվածը ստեղծվել է Synthéa-ի կողմից Հայաստանում։ Գրիր մեզ աջակցության, ծրագրային առաջարկների կամ գաղտնիության հարցերի համար։'
+    'preview.h2': 'Ուղեկցիր Նռնիկին և դիտիր 1–12 դասարանները',
+    'preview.lead': 'Փորձիր իրական հարցեր «Նռնիկի ճամփան» և «Հոլովների զամբյուղներ» խաղերից կամ դիտիր բոլոր 12 դասարանների ծրագիրը։',
+    'screens.eyebrow': 'Հավելվածի ներսում',
+    'screens.h2': 'Քերականությունը՝ խաղի պես',
+    'screens.lead': 'Իրական էկրաններ հավելվածից՝ կղզիների քարտեզը, «Նռնիկի ճամփան», կանոնի քարտերն ու աղյուսակները, «Հոլովների զամբյուղներ», աստղեր և որոնում։',
+    's1.cap': 'Քերականությունը՝ խաղի պես', 's2.cap': 'Ուղեկցիր Նռնիկին',
+    's3.cap': 'Կանոնները՝ կարճ ու պարզ', 's4.cap': 'Խաղա և սովորիր',
+    's5.cap': 'Հավաքիր աստղեր', 's6.cap': 'Ամբողջ դասընթացը՝ ձեռքի տակ',
+    'features.eyebrow': 'Ինչ կա ներսում',
+    'features.h2': 'Աշակերտների, ծնողների և ուսուցիչների համար',
+    'f1.title': '1–12 դասարան · Ամեն ինչ բաց է',
+    'f1.body': 'Ցանկացած պահի ընտրիր «Մայրենի» (1–6) կամ «Հայոց լեզու» (7–12)՝ 63 բաժին և 245 դաս։ Առաջընթացը պահվում է ամեն դասի համար առանձին։',
+    'f2.title': '«Նռնիկի ճամփան» և «Հոլովների զամբյուղներ»',
+    'f2.body': 'Ընտրիր ճիշտ հոլովը, որ Նռնիկը գնա ճիշտ տեղ, դասավորիր բառերը հոլովի զամբյուղներում և անցիր թեստ ամեն դասում։',
+    'f3.title': 'Կանոններ, աղյուսակներ և «Գիտե՞ս որ…»',
+    'f3.body': 'Պարզ կանոններ, գունավոր հոլովների աղյուսակներ, օրինակներ դասագրքի էջի հղումով և հետաքրքիր «Գիտե՞ս որ…» քարտեր։',
+    'f4.title': 'Հարմարվում է երեխայի տարիքին',
+    'f4.body': '1–4 դասարաններում տեքստն ավելի մեծ է և Նռնիկն ուղեկցում է ամեն քայլին, 5–9-ում՝ կղզիների քարտեզն է, իսկ 10–12-ում՝ ավագ դպրոցի հանգիստ ոճը։',
+    'f5.title': 'Որոնում և աստղեր',
+    'f5.body': 'Անցիր «Խաղ» և «Բովանդակություն» բաժինների միջև՝ որոնելու ցանկացած թեմա, կանոն կամ բառ, և հավաքիր աստղեր, միավորներ ու օրերի շարք։',
+    'f6.title': 'Անվճար, օֆլայն և անվտանգ',
+    'f6.body': 'Առանց գովազդի, առանց գնումների, առանց գրանցման և առանց արտաքին SDK-ների։ Լուսավոր և մութ ռեժիմ, Dynamic Type և Reduce Motion։',
+    'source.eyebrow': 'Աղբյուրներ',
+    'source.h2': 'ՀՀ ԿԳՄՍՆ հաստատված դասագրքերով',
+    'source.body1': 'Դասերը հետևում են ՀՀ կրթության, գիտության, մշակույթի և սպորտի նախարարության հաստատված դասագրքերի թեմաներին, հերթականությանը և էջերին (lib.armedu.am)՝ ներառյալ 7-րդ դասարանի «Հայոց լեզու 7»-ը (Հ. Զաքարյան, Յու. Ավետիսյան, Գ. Մկրտչյան, Լ. Գրիգորյան, «Զանգակ», 2023, ISBN 978-9939-99-038-5) և 1–12 դասարանների դասագրքերը։',
+    'source.body2': 'Կանոնների շարադրանքը, օրինակներն ու խաղերը գրված են հավելվածի համար, իսկ «Գիտե՞ս որ…» քարտերը դասագրքից դուրս լրացուցիչ գիտելիք են։ Հավելվածը պաշտոնապես կապված չէ դասագրքերի հեղինակների կամ հրատարակչությունների հետ։'
   }
 };
 
-// Interactive sample lessons from the 7th-grade Armenian grammar curriculum
-const TOPICS = [
+// Real steps from Joyful Armenian/Resources/curriculum.json (itemBanks.village)
+const VILLAGE_STEPS = [
   {
-    id: 'word',
-    label: { en: 'Word Formation', hy: 'Բառակազմություն' },
-    ruleTitle: {
-      en: 'Simple, derived, compound & compound-derived words',
-      hy: 'Պարզ, ածանցավոր, բարդ և բարդածանցավոր բառեր'
-    },
-    ruleBody: {
-      en: 'Armenian words are built from roots (արմատ) and affixes (ածանց). Combining two roots forms a compound word; adding a prefix or suffix to a compound forms a compound-derived word.',
-      hy: 'Հայերեն բառերը կազմվում են արմատներից և ածանցներից։ Մեկ արմատը կազմում է պարզ բառ, երկու արմատը՝ բարդ բառ, իսկ երկու արմատն ու ածանցը՝ բարդածանցավոր բառ։'
-    },
-    examples: {
-      en: ['լեռ → simple', 'լեռնային → derived', 'լեռնաշղթա → compound', 'բարեկամություն → compound-derived'],
-      hy: ['լեռ → պարզ', 'լեռնային → ածանցավոր', 'լեռնաշղթա → բարդ', 'բարեկամություն → բարդածանցավոր']
-    },
-    questions: [
-      {
-        q: { en: 'Which word is a compound word (բարդ բառ)?', hy: 'Ո՞ր բառն է բարդ։' },
-        options: ['արևածաղիկ', 'գրքույկ', 'ծովային', 'քաղաք'],
-        answer: 0,
-        explain: {
-          en: 'Correct! «արևածաղիկ» combines two roots: արև + ա + ծաղիկ.',
-          hy: 'Ճիշտ է․ «արևածաղիկ» բառը կազմված է երկու արմատից՝ արև + ա + ծաղիկ։'
-        }
-      },
-      {
-        q: { en: 'How is the word «անտուն» formed?', hy: 'Ո՞րն է «անտուն» բառի կազմությունը։' },
-        options: [
-          { en: 'prefix + root (ան- + տուն)', hy: 'նախածանց + արմատ (ան- + տուն)' },
-          { en: 'root + root', hy: 'արմատ + արմատ' },
-          { en: 'root + suffix', hy: 'արմատ + վերջածանց' },
-          { en: 'simple word', hy: 'պարզ բառ' }
-        ],
-        answer: 0,
-        explain: {
-          en: 'Correct! «ան-» is a negative prefix attached to the root «տուն».',
-          hy: 'Ճիշտ է․ «ան-» նախածանցն ավելացել է «տուն» արմատին։'
-        }
-      },
-      {
-        q: { en: 'Which word is compound-derived (բարդածանցավոր)?', hy: 'Ո՞ր բառն է բարդածանցավոր։' },
-        options: ['բարեկամություն', 'դպրոցական', 'ձյունածածկ', 'աշուն'],
-        answer: 0,
-        explain: {
-          en: 'Correct! բարի + կամ (two roots) + -ություն (suffix).',
-          hy: 'Ճիշտ է․ բարի + կամ (երկու արմատ) + -ություն (վերջածանց)։'
-        }
-      }
+    text: 'Առավոտյան Նռնիկը դուրս եկավ ___։',
+    options: ['տնից', 'տնով', 'տուն', 'տան'],
+    answer: 0,
+    explain: {
+      en: 'Correct! «տնից» is Ablative (բացառական — որտեղի՞ց / from home).',
+      hy: 'Ճիշտ է․ «տնից» — բացառական հոլով (որտեղի՞ց / ինչի՞ց)։'
+    }
+  },
+  {
+    text: 'Ճանապարհին նա կանգ առավ ___ մոտ։',
+    options: ['աղբյուրի', 'աղբյուրից', 'աղբյուրով', 'աղբյուրում'],
+    answer: 0,
+    explain: {
+      en: 'Correct! «աղբյուրի մոտ» uses the Genitive-Dative case (սեռական-տրական).',
+      hy: 'Ճիշտ է․ «աղբյուրի մոտ» — սեռական-տրական հոլով (ինչի՞ մոտ)։'
+    }
+  },
+  {
+    text: 'Նա սառը ջուր խմեց ___։',
+    options: ['աղբյուրից', 'աղբյուրը', 'աղբյուրով', 'աղբյուրում'],
+    answer: 0,
+    explain: {
+      en: 'Correct! «աղբյուրից» is Ablative (from the spring).',
+      hy: 'Ճիշտ է․ «աղբյուրից» — բացառական հոլով (ինչի՞ց)։'
+    }
+  },
+  {
+    text: 'Շոգ էր, ու Նռնիկը լողաց ___։',
+    options: ['գետում', 'գետից', 'գետի', 'գետով'],
+    answer: 0,
+    explain: {
+      en: 'Correct! «գետում» is Locative (ներգոյական — in the river).',
+      hy: 'Ճիշտ է․ «գետում» — ներգոյական հոլով (որտե՞ղ / ինչու՞մ)։'
+    }
+  }
+];
+
+// The 5 textbook cases of «գյուղ» (matching AppStore/header and Case Sorter)
+const FIVE_CASES = [
+  { word: 'գյուղ', hy: 'Ուղղական', en: 'Nominative', color: '#5B3DF0' },
+  { word: 'գյուղի', hy: 'Սեռական-տրական', en: 'Genitive-Dative', color: '#1E88E5' },
+  { word: 'գյուղից', hy: 'Բացառական', en: 'Ablative', color: '#E65100' },
+  { word: 'գյուղով', hy: 'Գործիական', en: 'Instrumental', color: '#2E7D32' },
+  { word: 'գյուղում', hy: 'Ներգոյական', en: 'Locative', color: '#C81E3C' }
+];
+
+// Real 12-grade catalog from Joyful Armenian/Resources/grades.json
+const STAGES = [
+  {
+    id: 'elementary',
+    label: { en: 'Elementary (1–4)', hy: 'Տարրական (1–4)' },
+    note: { en: 'Larger lesson text · Նռնիկ guides every step', hy: 'Ավելի մեծ տառաչափ · Նռնիկն ուղեկցում է ամեն քայլին' },
+    grades: [
+      { n: 1, subject: 'Մայրենի', units: 5, lessons: 21, hy: 'Տառեր, հնչյուններ, առաջին նախադասությունները', en: 'Letters, sounds & first sentences' },
+      { n: 2, subject: 'Մայրենի', units: 5, lessons: 22, hy: 'Հնչյուն և տառ, բառի կազմը, նախադասություն', en: 'Sound & letter, word structure, sentence' },
+      { n: 3, subject: 'Մայրենի', units: 5, lessons: 19, hy: 'Բառակապակցություն, խոսքի մասեր, գրավոր խոսք', en: 'Word phrases, parts of speech, writing' },
+      { n: 4, subject: 'Մայրենի', units: 6, lessons: 18, hy: 'Գոյական, բայ, ածական, թվական', en: 'Noun, verb, adjective & numeral' }
     ]
   },
   {
-    id: 'cases',
-    label: { en: 'Noun Cases', hy: 'Գոյականի հոլովներ' },
-    ruleTitle: {
-      en: 'The 7 grammatical cases in Armenian',
-      hy: 'Հայերենի 7 հոլովները'
-    },
-    ruleBody: {
-      en: 'Each case answers a specific question: Nominative (ո՞վ/ի՞նչ), Genitive (ու՞մ/ինչի՞), Dative (ու՞մ/ինչի՞), Accusative (ու՞մ/ի՞նչ), Ablative (ումի՞ց/ինչի՞ց), Instrumental (ումո՞վ/ինչո՞վ), Locative (ինչու՞մ/որտե՞ղ).',
-      hy: 'Յուրաքանչյուր հոլով պատասխանում է իր հարցին՝ Ուղղական (ո՞վ, ի՞նչ), Սեռական և Տրական (ու՞մ, ինչի՞), Հայցական (ու՞մ, ի՞նչ), Բացառական (-ից), Գործիական (-ով), Ներգոյական (-ում)։'
-    },
-    examples: {
-      en: ['գրիչ → Nominative', 'գրչից → Ablative (-ից)', 'գրչով → Instrumental (-ով)', 'դպրոցում → Locative (-ում)'],
-      hy: ['գրիչ → ուղղական', 'գրչից → բացառական (-ից)', 'գրչով → գործիական (-ով)', 'դպրոցում → ներգոյական (-ում)']
-    },
-    questions: [
-      {
-        q: { en: 'Which case is the word «գրչով» (with a pen)?', hy: 'Ո՞ր հոլովով է դրված «գրչով» բառը։' },
-        options: [
-          { en: 'Instrumental (Գործիական)', hy: 'Գործիական (ինչո՞վ)' },
-          { en: 'Ablative (Բացառական)', hy: 'Բացառական (ինչի՞ց)' },
-          { en: 'Dative (Տրական)', hy: 'Տրական (ինչի՞)' },
-          { en: 'Locative (Ներգոյական)', hy: 'Ներգոյական (ինչու՞մ)' }
-        ],
-        answer: 0,
-        explain: {
-          en: 'Correct! The ending «-ով» marks the Instrumental case (ինչո՞վ — with what?).',
-          hy: 'Ճիշտ է․ «-ով» վերջավորությունը ցույց է տալիս գործիական հոլովը (ինչո՞վ)։'
-        }
-      },
-      {
-        q: { en: 'Which question does the Ablative case (Բացառական) answer?', hy: 'Ո՞ր հարցին է պատասխանում Բացառական հոլովը։' },
-        options: ['ումի՞ց, ինչի՞ց', 'ու՞մ, ինչի՞', 'ինչո՞վ', 'ինչու՞մ'],
-        answer: 0,
-        explain: {
-          en: 'Correct! Ablative expresses origin or separation: ումի՞ց, ինչի՞ց (from whom / from what).',
-          hy: 'Ճիշտ է․ բացառական հոլովը պատասխանում է ումի՞ց, ինչի՞ց հարցերին։'
-        }
-      },
-      {
-        q: { en: 'Which case is «դպրոցում» (at school)?', hy: 'Ո՞ր հոլովում է «դպրոցում» բառը։' },
-        options: [
-          { en: 'Locative (Ներգոյական)', hy: 'Ներգոյական (ինչու՞մ / որտե՞ղ)' },
-          { en: 'Genitive (Սեռական)', hy: 'Սեռական' },
-          { en: 'Nominative (Ուղղական)', hy: 'Ուղղական' },
-          { en: 'Instrumental (Գործիական)', hy: 'Գործիական' }
-        ],
-        answer: 0,
-        explain: {
-          en: 'Correct! «-ում» marks the Locative case (where / in what).',
-          hy: 'Ճիշտ է․ «-ում» վերջավորությունը ցույց է տալիս ներգոյական հոլովը։'
-        }
-      }
+    id: 'middle',
+    label: { en: 'Middle (5–9)', hy: 'Միջին (5–9)' },
+    note: { en: 'Island map · Full grammar & interactive case games', hy: 'Կղզիների քարտեզ · Քերականություն և հոլովների խաղեր' },
+    grades: [
+      { n: 5, subject: 'Մայրենի', units: 6, lessons: 23, hy: 'Հնչյուններ, ուղղագրություն, բառի իմաստը', en: 'Phonetics, spelling & word meaning' },
+      { n: 6, subject: 'Մայրենի', units: 6, lessons: 22, hy: 'Վանկ, բառապաշար, պատկերավորման միջոցներ', en: 'Syllables, vocabulary & figures of speech' },
+      { n: 7, subject: 'Հայոց լեզու', units: 7, lessons: 34, hy: 'Խոսքի մասեր, հոլովներ, բայի ձևեր', en: 'Parts of speech, cases & verb forms' },
+      { n: 8, subject: 'Հայոց լեզու', units: 5, lessons: 21, hy: 'Բառակապակցություն, պարզ նախադասության անդամներ', en: 'Phrases & simple sentence members' },
+      { n: 9, subject: 'Հայոց լեզու', units: 4, lessons: 15, hy: 'Բարդ նախադասություն, ուղղակի և անուղղակի խոսք', en: 'Compound sentences & direct/indirect speech' }
     ]
   },
   {
-    id: 'ortho',
-    label: { en: 'Orthography', hy: 'Ուղղագրություն' },
-    ruleTitle: {
-      en: 'Spelling with է/ե and օ/ո in compounds',
-      hy: 'Է/Ե և Օ/Ո հնչյունների ուղղագրությունը'
-    },
-    ruleBody: {
-      en: 'In Armenian, «է» and «օ» appear at the start of words — and stay preserved inside compound and derived words whenever the second root begins with «է» or «օ».',
-      hy: '«Է» և «օ» տառերը գրվում են բառասկզբում, ինչպես նաև բառամիջում, երբ բարդ կամ ածանցավոր բառի երկրորդ բաղադրիչն սկսվում է «է»-ով կամ «օ»-ով։'
-    },
-    examples: {
-      en: ['ան + էական → անէական', 'այս + օր → այսօր', 'ամեն + օր + յա → ամենօրյա', 'մանր + է → մանրէ'],
-      hy: ['ան + էական → անէական', 'այս + օր → այսօր', 'ամեն + օր + յա → ամենօրյա', 'մանր + է → մանրէ']
-    },
-    questions: [
-      {
-        q: { en: 'Which spelling is correct?', hy: 'Ո՞ր գրելաձևն է ճիշտ։' },
-        options: ['անէական', 'անեական', 'անյական', 'անէյական'],
-        answer: 0,
-        explain: {
-          en: 'Correct! «ան-» + «էական» keeps «է» inside the word.',
-          hy: 'Ճիշտ է․ «ան-» + «էական» բառում պահպանվում է «է» տառը։'
-        }
-      },
-      {
-        q: { en: 'Which word is spelled with «օ»?', hy: 'Ո՞ր բառում է գրվում «օ»։' },
-        options: ['ամենօրյա', 'առավոտ', 'ոսկի', 'հոգի'],
-        answer: 0,
-        explain: {
-          en: 'Correct! «ամեն + օր + յա» keeps «օ» from the root «օր» (day).',
-          hy: 'Ճիշտ է․ «ամեն + օր + յա» բառում պահպանվում է «օր» արմատի «օ»-ն։'
-        }
-      },
-      {
-        q: { en: 'Which spelling is correct?', hy: 'Ո՞ր գրելաձևն է ճիշտ։' },
-        options: ['այսօր', 'այսոր', 'այսվոր', 'այսոռ'],
-        answer: 0,
-        explain: {
-          en: 'Correct! «այս + օր» preserves the «օ» in «օր».',
-          hy: 'Ճիշտ է․ «այս + օր» բարդ բառում գրվում է «օ»։'
-        }
-      }
+    id: 'high',
+    label: { en: 'High School (10–12)', hy: 'Ավագ դպրոց (10–12)' },
+    note: { en: 'Calmer tone · Clean symbols for focused exam prep', hy: 'Հանգիստ ոճ · Մաքուր խորհրդանիշներ ավագ դպրոցի համար' },
+    grades: [
+      { n: 10, subject: 'Հայոց լեզու', units: 5, lessons: 21, hy: 'Հայերենի պատմությունը, բառագիտություն', en: 'History of Armenian & lexicology' },
+      { n: 11, subject: 'Հայոց լեզու', units: 5, lessons: 17, hy: 'Գրական հայերեն և բարբառներ, կետադրություն', en: 'Literary Armenian, dialects & punctuation' },
+      { n: 12, subject: 'Հայոց լեզու', units: 4, lessons: 12, hy: 'Ոճաբանություն, գործնական գրություններ', en: 'Stylistics & formal writing' }
     ]
   }
 ];
@@ -290,143 +197,196 @@ const TOPICS = [
 let lang = 'en';
 try { const s = localStorage.getItem(STORAGE_LANG); if (s === 'hy' || s === 'en') lang = s; } catch {}
 
-let topicIndex = 0;
-let qIndex = 0;
+let mode = 'journey'; // 'journey' | 'cases' | 'grades'
+let stepIdx = 0;
 let score = 0;
 let answered = false;
+let stageIdx = 1; // Middle school (includes grade 7)
 
 const langBtn = document.getElementById('langToggle');
-const topicTabsEl = document.getElementById('topicTabs');
+const modeTabsEl = document.getElementById('modeTabs');
 const scoreEl = document.getElementById('previewScore');
-const ruleTitleEl = document.getElementById('ruleTitle');
-const ruleBodyEl = document.getElementById('ruleBody');
-const ruleExamplesEl = document.getElementById('ruleExamples');
-const quizStepEl = document.getElementById('quizStep');
-const quizResetEl = document.getElementById('quizReset');
-const quizQuestionEl = document.getElementById('quizQuestion');
-const quizOptionsEl = document.getElementById('quizOptions');
-const quizFeedbackEl = document.getElementById('quizFeedback');
+const stageEl = document.getElementById('previewStage');
 
-function textOf(v) {
-  return typeof v === 'string' ? v : v[lang];
-}
+const MODES = [
+  { id: 'journey', label: { en: 'Nrnik’s Journey', hy: '«Նռնիկի ճամփան»' } },
+  { id: 'cases', label: { en: '5 Textbook Cases', hy: '5 հոլովները' } },
+  { id: 'grades', label: { en: 'Grades 1–12', hy: '1–12 դասարան' } }
+];
 
 function renderTabs() {
-  if (!topicTabsEl) return;
-  topicTabsEl.innerHTML = '';
-  TOPICS.forEach((t, idx) => {
+  if (!modeTabsEl) return;
+  modeTabsEl.innerHTML = '';
+  MODES.forEach(m => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'pill-btn';
     btn.role = 'tab';
-    btn.setAttribute('aria-selected', String(idx === topicIndex));
-    btn.textContent = t.label[lang];
+    btn.setAttribute('aria-selected', String(m.id === mode));
+    btn.textContent = m.label[lang];
     btn.addEventListener('click', () => {
-      topicIndex = idx;
-      qIndex = 0;
-      score = 0;
-      answered = false;
+      mode = m.id;
       renderPreview();
     });
-    topicTabsEl.appendChild(btn);
+    modeTabsEl.appendChild(btn);
   });
+}
+
+function renderJourney() {
+  const total = VILLAGE_STEPS.length;
+  if (scoreEl) scoreEl.textContent = lang === 'hy' ? `★ ${score} / ${total}` : `★ Stars: ${score} / ${total}`;
+  stageEl.innerHTML = '';
+
+  const done = stepIdx >= total;
+  const banner = document.createElement('div');
+  banner.className = 'story-banner';
+  banner.innerHTML = `<p class="story-banner__label">${lang === 'hy' ? 'Հոլովների գյուղ · «Նռնիկի ճամփան»' : 'Village of Cases · «Նռնիկի ճամփան»'}</p>`;
+  const p = document.createElement('p');
+  p.className = 'story-banner__text';
+  p.textContent = done
+    ? (lang === 'hy' ? `Հրաշալի է։ Դու օգնեցիր Նռնիկին՝ ${total}-ից ${score} ճիշտ պատասխանով։` : `Well done! You guided Նռնիկ with ${score} out of ${total} right.`)
+    : VILLAGE_STEPS[stepIdx].text;
+  banner.appendChild(p);
+  stageEl.appendChild(banner);
+
+  const box = document.createElement('div');
+  box.className = 'quiz-box';
+  const meta = document.createElement('div');
+  meta.className = 'quiz-box__meta';
+  const stepSpan = document.createElement('span');
+  stepSpan.className = 'quiz-box__step';
+  stepSpan.textContent = done
+    ? (lang === 'hy' ? 'Ճամփան ավարտված է' : 'Journey complete')
+    : (lang === 'hy' ? `Քայլ ${stepIdx + 1} / ${total}` : `Step ${stepIdx + 1} of ${total}`);
+  meta.appendChild(stepSpan);
+
+  if (done) {
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'quiz-reset';
+    reset.textContent = lang === 'hy' ? 'Խաղալ նորից' : 'Play again';
+    reset.addEventListener('click', () => { stepIdx = 0; score = 0; answered = false; renderPreview(); });
+    meta.appendChild(reset);
+    box.appendChild(meta);
+    const fb = document.createElement('p');
+    fb.className = 'quiz-feedback is-correct';
+    fb.textContent = lang === 'hy' ? 'Դիտիր նաև «5 հոլովները» կամ «1–12 դասարան» բաժինները վերևում։' : 'Explore the 5 Textbook Cases or Grades 1–12 tabs above.';
+    box.appendChild(fb);
+    stageEl.appendChild(box);
+    return;
+  }
+
+  box.appendChild(meta);
+  const opts = document.createElement('div');
+  opts.className = 'quiz-options';
+  const fb = document.createElement('p');
+  fb.className = 'quiz-feedback';
+
+  const cur = VILLAGE_STEPS[stepIdx];
+  cur.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      opts.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === cur.answer) b.classList.add('is-correct');
+        else if (i === idx) b.classList.add('is-wrong');
+      });
+      const ok = idx === cur.answer;
+      if (ok) score += 1;
+      if (scoreEl) scoreEl.textContent = lang === 'hy' ? `★ ${score} / ${total}` : `★ Stars: ${score} / ${total}`;
+      fb.className = `quiz-feedback ${ok ? 'is-correct' : 'is-wrong'}`;
+      fb.textContent = ok
+        ? cur.explain[lang]
+        : (lang === 'hy' ? `Ճիշտ պատասխանն է՝ «${cur.options[cur.answer]}»։` : `The right answer is «${cur.options[cur.answer]}».`);
+      setTimeout(() => { stepIdx += 1; answered = false; renderPreview(); }, 1400);
+    });
+    opts.appendChild(btn);
+  });
+
+  box.appendChild(opts);
+  box.appendChild(fb);
+  stageEl.appendChild(box);
+}
+
+function renderCases() {
+  if (scoreEl) scoreEl.textContent = lang === 'hy' ? 'Գույներով հոլովներ' : 'Color-coded cases';
+  stageEl.innerHTML = '';
+
+  const banner = document.createElement('div');
+  banner.className = 'story-banner';
+  banner.innerHTML = `<p class="story-banner__label">${lang === 'hy' ? '«Հայոց լեզու 7» · Գոյականի 5 հոլովները' : '«Հայոց լեզու 7» · The 5 textbook cases'}</p>`;
+  const p = document.createElement('p');
+  p.className = 'story-banner__text';
+  p.textContent = lang === 'hy'
+    ? 'Ամեն հոլով հավելվածում ունի իր հաստատուն գույնը՝ աղյուսակներում և «Հոլովների զամբյուղներ» խաղում։'
+    : 'Every case keeps the same color across rule tables and the Case Sorter game — here shown with «գյուղ» (village):';
+  banner.appendChild(p);
+  stageEl.appendChild(banner);
+
+  const strip = document.createElement('div');
+  strip.className = 'case-strip';
+  FIVE_CASES.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'case-chip';
+    card.style.setProperty('--c', c.color);
+    card.innerHTML = `<b>${c.word}</b><small>${lang === 'hy' ? c.hy : `${c.en} · ${c.hy}`}</small>`;
+    strip.appendChild(card);
+  });
+  stageEl.appendChild(strip);
+}
+
+function renderGrades() {
+  if (scoreEl) scoreEl.textContent = lang === 'hy' ? '63 բաժին · 245 դաս' : '63 units · 245 lessons';
+  stageEl.innerHTML = '';
+
+  const tabs = document.createElement('div');
+  tabs.className = 'stage-tabs';
+  STAGES.forEach((s, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill-btn';
+    btn.setAttribute('aria-selected', String(idx === stageIdx));
+    btn.textContent = s.label[lang];
+    btn.addEventListener('click', () => { stageIdx = idx; renderGrades(); });
+    tabs.appendChild(btn);
+  });
+  stageEl.appendChild(tabs);
+
+  const curStage = STAGES[stageIdx];
+  const banner = document.createElement('div');
+  banner.className = 'story-banner';
+  banner.innerHTML = `<p class="story-banner__label">${curStage.label[lang]}</p><p class="story-banner__text">${curStage.note[lang]}</p>`;
+  stageEl.appendChild(banner);
+
+  const ul = document.createElement('ul');
+  ul.className = 'grade-list';
+  curStage.grades.forEach(g => {
+    const li = document.createElement('li');
+    li.className = 'grade-row';
+    const metaText = lang === 'hy' ? `${g.units} բաժին · ${g.lessons} դաս` : `${g.units} units · ${g.lessons} lessons`;
+    li.innerHTML = `
+      <span class="grade-row__num">${g.n}</span>
+      <div>
+        <div class="grade-row__title">${g.subject} ${g.n}</div>
+        <div class="grade-row__focus">${lang === 'hy' ? g.hy : g.en}</div>
+      </div>
+      <span class="grade-row__meta">${metaText}</span>`;
+    ul.appendChild(li);
+  });
+  stageEl.appendChild(ul);
 }
 
 function renderPreview() {
   renderTabs();
-  const topic = TOPICS[topicIndex];
-  const total = topic.questions.length;
-
-  if (scoreEl) {
-    scoreEl.textContent = lang === 'hy' ? `★ ${score} / ${total}` : `★ Score: ${score} / ${total}`;
-  }
-  if (ruleTitleEl) ruleTitleEl.textContent = topic.ruleTitle[lang];
-  if (ruleBodyEl) ruleBodyEl.textContent = topic.ruleBody[lang];
-  if (ruleExamplesEl) {
-    ruleExamplesEl.innerHTML = '';
-    topic.examples[lang].forEach(ex => {
-      const li = document.createElement('li');
-      li.textContent = ex;
-      ruleExamplesEl.appendChild(li);
-    });
-  }
-
-  const done = qIndex >= total;
-  if (quizResetEl) quizResetEl.hidden = !done;
-
-  if (done) {
-    if (quizStepEl) quizStepEl.textContent = lang === 'hy' ? 'Ավարտված է' : 'Lesson complete';
-    if (quizQuestionEl) {
-      quizQuestionEl.textContent = lang === 'hy'
-        ? `Հրաշալի է։ Դու պատասխանեցիր ${total}-ից ${score} հարցին։`
-        : `Well done! You got ${score} out of ${total} right.`;
-    }
-    if (quizOptionsEl) quizOptionsEl.innerHTML = '';
-    if (quizFeedbackEl) {
-      quizFeedbackEl.className = 'quiz-feedback is-correct';
-      quizFeedbackEl.textContent = lang === 'hy'
-        ? 'Փորձիր մյուս թեմաներից մեկը կամ սեղմիր «Փորձել նորից»։'
-        : 'Pick another grammar topic above or press Try again.';
-    }
-    return;
-  }
-
-  const item = topic.questions[qIndex];
-  if (quizStepEl) {
-    quizStepEl.textContent = lang === 'hy' ? `Հարց ${qIndex + 1} / ${total}` : `Question ${qIndex + 1} of ${total}`;
-  }
-  if (quizQuestionEl) quizQuestionEl.textContent = item.q[lang];
-  if (quizFeedbackEl) {
-    quizFeedbackEl.className = 'quiz-feedback';
-    quizFeedbackEl.textContent = '';
-  }
-
-  if (quizOptionsEl) {
-    quizOptionsEl.innerHTML = '';
-    item.options.forEach((opt, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'quiz-opt';
-      btn.textContent = textOf(opt);
-      btn.addEventListener('click', () => {
-        if (answered) return;
-        answered = true;
-        const buttons = quizOptionsEl.querySelectorAll('.quiz-opt');
-        buttons.forEach((b, i) => {
-          b.disabled = true;
-          if (i === item.answer) b.classList.add('is-correct');
-          else if (i === idx) b.classList.add('is-wrong');
-        });
-        const isCorrect = idx === item.answer;
-        if (isCorrect) score += 1;
-        if (scoreEl) {
-          scoreEl.textContent = lang === 'hy' ? `★ ${score} / ${total}` : `★ Score: ${score} / ${total}`;
-        }
-        if (quizFeedbackEl) {
-          quizFeedbackEl.className = `quiz-feedback ${isCorrect ? 'is-correct' : 'is-wrong'}`;
-          quizFeedbackEl.textContent = isCorrect
-            ? item.explain[lang]
-            : (lang === 'hy'
-              ? `Ոչինչ․ ճիշտ պատասխանն է՝ «${textOf(item.options[item.answer])}»։`
-              : `Not quite — the right answer is «${textOf(item.options[item.answer])}».`);
-        }
-        setTimeout(() => {
-          qIndex += 1;
-          answered = false;
-          renderPreview();
-        }, 1450);
-      });
-      quizOptionsEl.appendChild(btn);
-    });
-  }
+  if (mode === 'journey') renderJourney();
+  else if (mode === 'cases') renderCases();
+  else renderGrades();
 }
-
-quizResetEl?.addEventListener('click', () => {
-  qIndex = 0;
-  score = 0;
-  answered = false;
-  renderPreview();
-});
 
 function applyLang() {
   document.documentElement.lang = lang;

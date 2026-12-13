@@ -11,7 +11,7 @@ Apple software engineering portfolio for **Synthéa** (iOS, iPadOS, macOS, watch
 | Sound | The header's wave button plays *Calm Ocean* from Aethéa (ocean waves, a warm pad and wind chimes), synthesised live so it never loops or repeats. |
 | Hero | Apple Software Engineering positioning with a live, code-rendered Synthetic Pearl and direct links to Shipped Apps and Contact. |
 | Shipped on the App Store | Live Apple apps (**Aethéa** for Mac/iOS/iPad and **Sanivo Device Monitor** for iOS/Apple Watch) with direct App Store links, screenshots, and subsite links. |
-| Upcoming Releases | **Prep&Go**, **My Clean Mac**, **Դասացուցակ**, and **Joyful Armenian (Մայրենի 7)**, clearly marked upcoming with links to `/prep-and-go/`, `/my-clean-mac/`, `/dasacucak/`, and `/joyful-armenian/`. |
+| Upcoming Releases | **Prep&Go**, **My Clean Mac**, **Դասացուցակ**, and **Joyful Armenian (Մայրենի)**, clearly marked upcoming with links to `/prep-and-go/`, `/my-clean-mac/`, `/dasacucak/`, and `/joyful-armenian/`. |
 | Engineering Impact | Compact 4-point summary of commercial iOS/cross-platform experience, end-to-end Apple product ownership, multi-platform craft, and team collaboration. |
 | Contact & Footer | Direct email (`hello@syntheastudio.com`). |
 

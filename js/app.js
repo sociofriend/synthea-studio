@@ -21,6 +21,7 @@ const lightbox = $('lightbox');
 if ($('aetheaShots') && lightbox) new GalleryView({ root: $('aetheaShots'), dialog: lightbox });
 if ($('prepgoShots') && lightbox) new GalleryView({ root: $('prepgoShots'), dialog: lightbox });
 if ($('mycleanmacShots') && lightbox) new GalleryView({ root: $('mycleanmacShots'), dialog: lightbox });
+if ($('joyfulShots') && lightbox) new GalleryView({ root: $('joyfulShots'), dialog: lightbox });
 
 // Installable and available offline once visited (Cloudflare Pages serves over HTTPS).
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
