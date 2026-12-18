@@ -4,7 +4,6 @@ import html, pathlib, re, markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {  # source -> published path
-    'sanivo-support.md': 'sanivo/index.html',
     'sanivo-privacy.md': 'sanivo/privacy.html',
     'sanivo-terms.md': 'sanivo/terms.html',
     'my-clean-mac-privacy.md': 'my-clean-mac/privacy.html',

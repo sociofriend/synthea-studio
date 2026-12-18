@@ -19,6 +19,7 @@ new HeroView({ ground: $('heroGround'), stage: $('heroStage'), appearance });
 
 const lightbox = $('lightbox');
 if ($('aetheaShots') && lightbox) new GalleryView({ root: $('aetheaShots'), dialog: lightbox });
+if ($('sanivoShots') && lightbox) new GalleryView({ root: $('sanivoShots'), dialog: lightbox });
 if ($('prepgoShots') && lightbox) new GalleryView({ root: $('prepgoShots'), dialog: lightbox });
 if ($('mycleanmacShots') && lightbox) new GalleryView({ root: $('mycleanmacShots'), dialog: lightbox });
 if ($('dasacucakShots') && lightbox) new GalleryView({ root: $('dasacucakShots'), dialog: lightbox });
