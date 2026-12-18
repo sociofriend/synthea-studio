@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Catch The Cockroach — Kids Apple Watch Tap Game · Synthéa</title>
+<meta name="description" content="Catch The Cockroach is a standalone watchOS tap game made for kids’ Apple Watches: tap the speedy cockroach 5 to 7 times in 10 seconds with wrist haptics and 7 fun victory celebrations. Free, offline, zero ads or tracking.">
+<link rel="canonical" href="https://syntheastudio.com/kill-the-cockroach/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catch The Cockroach — Kids Apple Watch Tap Game">
+<meta property="og:description" content="Tap the speedy little cockroach 5–7 times before the 10-second timer runs out. 15 playful looks, wrist haptics, and 7 victory celebrations — 100% offline and safe for kids.">
+<meta property="og:url" content="https://syntheastudio.com/kill-the-cockroach/">
+<meta property="og:image" content="https://syntheastudio.com/kill-the-cockroach/icon.png">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  try { const t = localStorage.getItem('cockroach.appearance'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+</script>
+<script type="module" src="app.js"></script>
+<script data-goatcounter="https://synthea.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="home" href="/" aria-label="Synthéa home" title="Synthéa home">
+      <img class="on-dark" src="/assets/icons/emblem.svg" alt="" width="28" height="28">
+      <img class="on-light" src="/assets/icons/emblem-on-light.svg" alt="" width="28" height="28">
+    </a>
+    <a class="brand" href="./">
+      <img class="brand__icon" src="icon.png" alt="" width="28" height="28">
+      <span>Catch The Cockroach</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#play">Try on Watch</a>
+      <a href="#features">Features</a>
+      <a href="#support">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <div class="nav__controls">
+      <button class="icon-btn" type="button" id="appearanceToggle" aria-pressed="false" aria-label="Toggle light and dark appearance">
+        <svg class="icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <img class="hero__icon" src="icon.png" alt="Catch The Cockroach app icon" width="104" height="104">
+      <span class="badge"><span class="badge__dot" aria-hidden="true"></span><span>Apple Watch · Standalone watchOS · Free · 4+</span></span>
+      <h1>Quick smiles, right on your wrist.</h1>
+      <p class="hero__lead">A cheerful standalone Apple Watch tap game made for kids’ watches. Tap the speedy little cockroach 5 to 7 times before the 10-second timer runs out — with haptic feedback and 7 fun celebration animations.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="https://apps.apple.com/app/id6748966512" target="_blank" rel="noopener">Download on the App Store</a>
+        <a class="btn btn--ghost" href="#play">Play mini preview</a>
+      </div>
+      <ul class="hero__pills">
+        <li>Free · Zero ads</li>
+        <li>15 playful looks</li>
+        <li>7 victory celebrations</li>
+        <li>100% offline · Zero data collected</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--raised" id="play" aria-labelledby="playTitle">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Interactive preview</p>
+        <h2 id="playTitle">Try a 10-second round</h2>
+        <p>Tap the cockroach on the Apple Watch screen below before time runs out to trigger a celebration!</p>
+      </header>
+
+      <div class="watch-wrap">
+        <div class="watch-bezel" aria-label="Apple Watch interactive preview">
+          <div class="watch-crown" aria-hidden="true"></div>
+          <div class="watch-screen" id="watchScreen">
+            <div class="watch-celebration" id="watchCelebration" hidden aria-live="polite"></div>
+            <button class="roach-btn" type="button" id="roachBtn" aria-label="Tap to catch the cockroach">
+              <img src="icon.png" width="64" height="64" alt="">
+            </button>
+            <div class="watch-hud">
+              <span id="watchScore">0 / 6</span>
+              <span id="watchTimer">10s</span>
+            </div>
+          </div>
+        </div>
+        <div class="watch-controls">
+          <p class="watch-status" id="watchStatus" aria-live="polite">Tap the cockroach to start a 10-second round!</p>
+          <button class="btn btn--ghost" type="button" id="watchReset">New round</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">What’s inside</p>
+        <h2 id="featuresTitle">Built for quick, joyful wrist play</h2>
+      </header>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-card__emoji" aria-hidden="true">👆</span>
+          <h3>Tap to catch</h3>
+          <p>The friendly cockroach jumps to a new spot on every tap — reach the round’s target (5 to 7 taps) before the 10-second countdown ends.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__emoji" aria-hidden="true">🎭</span>
+          <h3>15 playful looks &amp; scenes</h3>
+          <p>Every round picks from 15 cute cartoon cockroach looks and colorful backgrounds so kids always get a fresh surprise.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__emoji" aria-hidden="true">🎉</span>
+          <h3>7 victory celebrations</h3>
+          <p>Win a round to unlock balloons, confetti, fireworks, heart bursts, rainbow waves, sparkles, or starbursts right on the Watch display.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__emoji" aria-hidden="true">⌚</span>
+          <h3>Wrist haptics &amp; instant restart</h3>
+          <p>Feel every catch and win with crisp Apple Watch haptics, and jump straight into the next round automatically.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__emoji" aria-hidden="true">✈️</span>
+          <h3>Standalone watchOS · 100% offline</h3>
+          <p>No iPhone companion needed, and zero internet, Bluetooth, or location access required. Runs completely on the Apple Watch.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__emoji" aria-hidden="true">🛡️</span>
+          <h3>Safe for kids by design</h3>
+          <p>Completely free with no ads, no accounts, no in-app purchases, and zero personal data collection.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--raised" id="support" aria-labelledby="supportTitle">
+    <div class="wrap support-box">
+      <p class="eyebrow">Support &amp; privacy</p>
+      <h2 id="supportTitle">Questions or feedback?</h2>
+      <p>Catch The Cockroach is a standalone watchOS game crafted under Synthéa. Reach out anytime for support or privacy questions.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="https://apps.apple.com/app/id6748966512" target="_blank" rel="noopener">App Store (Watch)</a>
+        <a class="btn btn--ghost" href="mailto:hello@syntheastudio.com">hello@syntheastudio.com</a>
+        <a class="btn btn--ghost" href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>© 2026 <a href="/">Synthéa</a> · Catch The Cockroach</p>
+    <p class="footer__links">
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@syntheastudio.com">hello@syntheastudio.com</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
