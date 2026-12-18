@@ -43,11 +43,20 @@ const COPY = {
     'preview.lead': 'Switch weekdays or school stages below to see how subject icons adapt to the child’s grade — keeping colors consistent for instant recognition.',
     'screens.eyebrow': 'Inside the app',
     'screens.h2': 'Designed to be joyful and effortless',
-    'screens.lead': 'Real screenshots from Դասացուցակ — Today’s timeline, Calendar & Weekly Schedule, Homework & Notes Hub, and Lesson Details.',
-    's1.cap': 'Today & live schedule',
-    's2.cap': 'Calendar & weekly editor',
-    's3.cap': 'Tasks, notes & media hub',
-    's4.cap': 'Lesson notes, photos & files',
+    'screens.lead': 'App Store promotional screenshots from Դասացուցակ — Today’s countdown, On-device OCR Scan, Weekly Schedule, Homework Hub, Lesson Details, and 10 Themes.',
+    's1.cap': 'Today & live countdown',
+    's2.cap': 'On-device camera & PDF scan',
+    's3.cap': 'Calendar & weekly schedule',
+    's4.cap': 'Homework, streaks & notes hub',
+    's5.cap': 'Lesson notes, photos & files',
+    's6.cap': '10 cheerful & calm themes',
+    'promo.ipadTitle': 'Designed for iPad too — Light & Midnight Dark',
+    'promo.ipad1': 'iPad · Today’s classes & live countdown',
+    'promo.ipad2': 'iPad · Midnight Dark theme',
+    'promo.bannersTitle': 'Highlights',
+    'promo.b1': 'Live countdown & daily backpack checklist',
+    'promo.b2': 'Scan timetables & keep study notes in one place',
+    'promo.b3': 'Built for school, university & 3 languages (ՀԱՅ · EN · РУ)',
     'features.eyebrow': 'Everything a student needs',
     'features.h2': 'Built for real Armenian school routines',
     'f1.title': 'Scan from camera, screenshot or PDF',
@@ -81,11 +90,20 @@ const COPY = {
     'preview.lead': 'Փոխիր օրը կամ դասարանի խումբը՝ տեսնելու համար, թե ինչպես են առարկաների պատկերակները հարմարվում երեխայի տարիքին։',
     'screens.eyebrow': 'Հավելվածի ներսում',
     'screens.h2': 'Գունեղ, պարզ և հաճելի օգտագործման համար',
-    'screens.lead': 'Իրական էկրաններ Դասացուցակից՝ Այսօրվա ժամանակացույցը, Օրացույցն ու շաբաթվա դասացուցակը, Անելիքներն ու գրառումները և Դասի էջը։',
+    'screens.lead': 'Դասացուցակի պաշտոնական էկրանները՝ Այսօրվա ժամանակացույցը, Տեղային սկանավորումը, Շաբաթվա դասացուցակը, Անելիքները, Դասի էջը և 10 թեմաները։',
     's1.cap': 'Այսօրվա դասերը և պայուսակը',
-    's2.cap': 'Օրացույց և շաբաթվա դասացուցակ',
-    's3.cap': 'Անելիքներ, գրառումներ և մեդիա',
-    's4.cap': 'Դասի գրառումներ, նկարներ և ֆայլեր',
+    's2.cap': 'Սկանավորում տեսախցիկից և PDF-ից',
+    's3.cap': 'Օրացույց և շաբաթվա դասացուցակ',
+    's4.cap': 'Տնայիններ, աստղեր և գրառումներ',
+    's5.cap': 'Դասի գրառումներ, նկարներ և ֆայլեր',
+    's6.cap': '10 գունեղ և հանգիստ թեմա',
+    'promo.ipadTitle': 'Նաև iPad-ի համար՝ Լուսավոր և Մութ ռեժիմով',
+    'promo.ipad1': 'iPad · Այսօրվա դասերը և ժամանակացույցը',
+    'promo.ipad2': 'iPad · Midnight Dark թեմա',
+    'promo.bannersTitle': 'Առավելությունները',
+    'promo.b1': 'Դասի հետհաշվարկ և պայուսակի ցուցակ',
+    'promo.b2': 'Դասացուցակի սկանավորում և դասի գրառումներ',
+    'promo.b3': 'Դպրոցի, համալսարանի և 3 լեզվի համար (ՀԱՅ · EN · РУ)',
     'features.eyebrow': 'Ամեն ինչ՝ մեկ հավելվածում',
     'features.h2': 'Ստեղծված հայկական դպրոցի առօրյայի համար',
     'f1.title': 'Սկանավորում տեսախցիկից, նկարից և PDF-ից',
@@ -115,6 +133,10 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (COPY[lang][key]) el.textContent = COPY[lang][key];
+  });
+  document.querySelectorAll('[data-lang-src]').forEach(img => {
+    const tpl = img.getAttribute('data-lang-src');
+    if (tpl) img.src = tpl.replace('{lang}', lang);
   });
   if (langBtn) langBtn.textContent = lang === 'en' ? 'ՀԱՅ' : 'EN';
   try { localStorage.setItem(STORAGE_LANG, lang); } catch {}

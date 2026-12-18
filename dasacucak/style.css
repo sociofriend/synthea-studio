@@ -220,19 +220,50 @@ img { display: block; max-width: 100%; }
   background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
 }
 
+/* Hero promo banner */
+.hero__banner {
+  margin: 34px auto 0; max-width: 920px;
+}
+.hero__banner img {
+  width: 100%; height: auto; border-radius: 24px;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+
 /* Screenshots showcase */
 .shots-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 18px;
 }
 .shot-card {
   margin: 0; text-align: center;
 }
 .shot-card img {
-  width: 100%; height: auto; border-radius: 26px;
+  width: 100%; height: auto; border-radius: 24px;
   border: 1px solid var(--line); box-shadow: var(--shadow);
   background: var(--bg-raised);
 }
 .shot-card figcaption {
+  margin-top: 10px; font-size: 0.86rem; font-weight: 700; color: var(--ink-muted);
+}
+
+/* Promotional banners & iPad showcase */
+.promo-subhead {
+  margin: 44px 0 18px; text-align: center; font-size: 1.15rem; letter-spacing: -0.01em;
+}
+.ipad-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;
+}
+.banner-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;
+}
+.promo-card {
+  margin: 0; text-align: center;
+}
+.promo-card img {
+  width: 100%; height: auto; border-radius: 20px;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+  background: var(--bg-raised);
+}
+.promo-card figcaption {
   margin-top: 10px; font-size: 0.86rem; font-weight: 700; color: var(--ink-muted);
 }
 
